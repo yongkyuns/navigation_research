@@ -1,0 +1,14 @@
+{
+  "comparison": "Corresponding retained branch order and source path verified; conditional state hashes do not quantify moment differences.",
+  "exact_published_cases": 60,
+  "fixture_endpoint_shift_m": 3.552713678800501e-15,
+  "internal_max_absolute_element_difference": {
+    "mixture_covariance": 5.684341886080802e-14,
+    "mixture_position": 2.2737367544323206e-13,
+    "pruned_mass": 1.1102230246251565e-15,
+    "route_weight": 3.3306690738754696e-16,
+    "second_weight": 8.582806648804608e-28,
+    "top_weight": 3.3306690738754696e-16
+  },
+  "retained_branch_state_hash_differences": 90
+}

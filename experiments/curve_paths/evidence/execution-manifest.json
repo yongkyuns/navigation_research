@@ -1,0 +1,128 @@
+{
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "machine": "x86_64",
+    "matplotlib": "3.11.2",
+    "numpy": "2.3.5",
+    "pytest": "9.0.2",
+    "python": "3.12.16",
+    "scipy": "1.17.0",
+    "system": "Linux"
+  },
+  "evidence_files": {
+    "evaluation.log": {
+      "bytes": 425,
+      "sha256": "8c29fb9e44b1022f4e4443790b729ea3eca8c044a0a3f1c83a0af234b87a618c"
+    },
+    "executed-data.tar.gz": {
+      "bytes": 11764202,
+      "sha256": "f625d2f284d2817c363fbdb4b835b54df6d20894a0e1daf9201b8b91117c41e6"
+    },
+    "invariance-checks.json": {
+      "bytes": 1996,
+      "sha256": "5b03391da17b752848d016f7ce3d3a198c38c6db6e467f3c5d65ea9342081c05"
+    },
+    "normalization-audit.json": {
+      "bytes": 599,
+      "sha256": "8a6f34fdc8201f66d1bfc71eeb172b53bb7b1ee211cc47bbdc66ecc393d464a6"
+    },
+    "per-case-metrics.json": {
+      "bytes": 402020,
+      "sha256": "09f9fd693cbffde4e7936937271cbb532778e84158fd44c0d4e7828f854a6d87"
+    },
+    "snapshot-verification.json": {
+      "bytes": 2754,
+      "sha256": "fb0f1f1e64734730c4fbd2e6f8cf25d68a9341f3194aa37b1d61bf8b636885fe"
+    },
+    "straight-exit-metrics.json": {
+      "bytes": 5051,
+      "sha256": "2b9a02c5939ff0061e2e0e5b4a3b6f8534463be2b9936178161351b3afe95cdc"
+    },
+    "summary.json": {
+      "bytes": 7110,
+      "sha256": "9c97871da1fc433ecf35b84b21786f5e978972104c4e1abd3a1f34ab9da0b236"
+    },
+    "tests.log": {
+      "bytes": 3816,
+      "sha256": "fa33954d57e9f11fc22cbfb241f3da2bf10ba8a242f6920622aa3420ddcb06dd"
+    },
+    "turn_handoff.png": {
+      "bytes": 100239,
+      "sha256": "46417296eeb088c1a8cda4a7fb38077457dcd70cc188009589f80b354a3c956a"
+    }
+  },
+  "executed_commands": {
+    "evaluation": "time OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python experiments/curve_paths/evaluate.py --output runs/curve-path-invariance > runs/curve-path-invariance.log 2>&1",
+    "figure": ".venv/bin/python experiments/curve_paths/plot.py --evidence runs/curve-path-invariance --output experiments/curve_paths/evidence/turn_handoff.png",
+    "snapshot": ".venv/bin/python scripts/verify_snapshot.py",
+    "tests": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:routefusion_prototype .venv/bin/python -m pytest -q -s routefusion_prototype/tests benchmarks/map_matching/tests experiments/planar_paths/tests experiments/curve_paths/tests tests"
+  },
+  "execution_timing": {
+    "full_sweep_real_s": 64.337,
+    "scope": "Complete instrumented replay/evidence-writing sweep; not a target performance benchmark",
+    "system_s": 0.727,
+    "user_s": 63.457
+  },
+  "geometry_contract": {
+    "angle_numerical_margin_radians": 1e-12,
+    "exact_endpoint_join": true,
+    "max_adjacent_heading_degrees": 30,
+    "max_unwrapped_heading_range_degrees": 90,
+    "opt_in": true,
+    "unique_nearest_projection_proven": false
+  },
+  "normalization": {
+    "comparison": "Corresponding retained branch order and source path verified; conditional state hashes do not quantify moment differences.",
+    "exact_published_cases": 60,
+    "fixture_endpoint_shift_m": 3.552713678800501e-15,
+    "internal_max_absolute_element_difference": {
+      "mixture_covariance": 5.684341886080802e-14,
+      "mixture_position": 2.2737367544323206e-13,
+      "pruned_mass": 1.1102230246251565e-15,
+      "route_weight": 3.3306690738754696e-16,
+      "second_weight": 8.582806648804608e-28,
+      "top_weight": 3.3306690738754696e-16
+    },
+    "retained_branch_state_hash_differences": 90
+  },
+  "parent_commit": "6147774e43c8fd799b07b94454e1434e4e726d21",
+  "prepared_at_utc": "2026-12-02T13:44:00.397860+00:00",
+  "reference": {
+    "core_commit": "17d7eded1f13cd0a943a009f6cc164321a3afaf7",
+    "numpy": "2.3.5",
+    "pr17_adapter_sha256": "2a0b93eb1f2f62f6fdb289357992c71e97d07081fe65338242f967b431b34ff2",
+    "pr17_commit": "6147774e43c8fd799b07b94454e1434e4e726d21",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "retained_evidence": "experiments/planar_paths/evidence/executed-data.tar.gz",
+    "retained_evidence_sha256": "1f3adda371f9c5017955b9825957653eadc5c2cf92d53d4c2cd3b0796c5aa2d0"
+  },
+  "schema": 1,
+  "source_sha256": {
+    "experiments/curve_paths/evaluate.py": "0c94f928964d64dada7384183644fbf0a05d8b1f4c015a58639388083c146595",
+    "experiments/curve_paths/plot.py": "8ec3e487898cf76483f8623a0ab4d0657b8ea5bc0cf86f1b2efcb0293b9ab6d8",
+    "experiments/curve_paths/tests/test_curves.py": "e0eaae8b05d7f29458ba4d4d809d58abfdee0279ae190da6948e14cc5d7379cb",
+    "experiments/curve_paths/tests/test_straight_exit.py": "83df6d8406230f1611c45d6c6fafcc4781355d65631754e5c94e5ec7ef569515",
+    "experiments/planar_paths/adapter.py": "82e02768514c8d3281d7f83c007aca22e031869acf51ddd40af54b32a009df5d",
+    "experiments/planar_paths/evaluate.py": "faa6eae1d2f733fc53555c455ad6f0a098fdebfdb04373f940ed0d67e7657712",
+    "routefusion_prototype/routefusion/filter.py": "7575eaa7b019be17d6dff59098b0479a33ee7403ea8dac5bfc85c73c41a2c26c",
+    "routefusion_prototype/routefusion/simulate.py": "a54115623935f84004665a56b960fcc8a034007c70fd7bcb597776b1311e7ea3",
+    "routefusion_prototype/routefusion/tiles.py": "bd0f35dc52abfbcaa48b29c024daa163a91287e485f6d804fda36c178a3e8473",
+    "routefusion_prototype/routefusion/tracker.py": "75742c9d789398591060672b222f43495ffb73b63cb46baf5c67716df914d453"
+  },
+  "verification": {
+    "archive_members_readback_verified": 65,
+    "archive_payload_hashes_verified": 64,
+    "curve_partition_comparisons": 10,
+    "curve_partition_seed": 100,
+    "extra_wrong_latch_epochs_straight_controls": 0,
+    "main_raw_state_covariance_event_checks": 93600,
+    "main_three_arm_cases": 60,
+    "new_curve_tests": 22,
+    "original_native_benchmark_and_pr17_evidence_unchanged": true,
+    "retained_pr17_exact_matches": 60,
+    "straight_exit_negative_controls": 10,
+    "straight_exit_raw_state_covariance_event_checks": 7200,
+    "tests_passed": 97
+  }
+}

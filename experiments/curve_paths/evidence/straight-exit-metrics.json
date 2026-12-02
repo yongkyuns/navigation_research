@@ -1,0 +1,222 @@
+[
+  {
+    "arms": {
+      "control": {
+        "correct_latched": 109,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 7.759823816953713,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      },
+      "joined": {
+        "correct_latched": 109,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 7.759823816953713,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      }
+    },
+    "raw_bit_checks": 720,
+    "seed": 100
+  },
+  {
+    "arms": {
+      "control": {
+        "correct_latched": 109,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 8.778530105336818,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      },
+      "joined": {
+        "correct_latched": 109,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 8.778530105336818,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      }
+    },
+    "raw_bit_checks": 720,
+    "seed": 101
+  },
+  {
+    "arms": {
+      "control": {
+        "correct_latched": 109,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 9.43580085294038,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      },
+      "joined": {
+        "correct_latched": 109,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 9.43580085294038,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      }
+    },
+    "raw_bit_checks": 720,
+    "seed": 102
+  },
+  {
+    "arms": {
+      "control": {
+        "correct_latched": 110,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 7.088054231998622,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      },
+      "joined": {
+        "correct_latched": 110,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 7.088054231998622,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      }
+    },
+    "raw_bit_checks": 720,
+    "seed": 103
+  },
+  {
+    "arms": {
+      "control": {
+        "correct_latched": 109,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 8.349708533241905,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      },
+      "joined": {
+        "correct_latched": 109,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 8.349708533241905,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      }
+    },
+    "raw_bit_checks": 720,
+    "seed": 104
+  },
+  {
+    "arms": {
+      "control": {
+        "correct_latched": 108,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 9.598429716653598,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      },
+      "joined": {
+        "correct_latched": 108,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 9.598429716653598,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      }
+    },
+    "raw_bit_checks": 720,
+    "seed": 105
+  },
+  {
+    "arms": {
+      "control": {
+        "correct_latched": 109,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 8.36782890824064,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      },
+      "joined": {
+        "correct_latched": 109,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 8.36782890824064,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      }
+    },
+    "raw_bit_checks": 720,
+    "seed": 106
+  },
+  {
+    "arms": {
+      "control": {
+        "correct_latched": 108,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 9.163302209089837,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      },
+      "joined": {
+        "correct_latched": 108,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 9.163302209089837,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      }
+    },
+    "raw_bit_checks": 720,
+    "seed": 107
+  },
+  {
+    "arms": {
+      "control": {
+        "correct_latched": 109,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 10.38411514528772,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      },
+      "joined": {
+        "correct_latched": 109,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 10.38411514528772,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      }
+    },
+    "raw_bit_checks": 720,
+    "seed": 108
+  },
+  {
+    "arms": {
+      "control": {
+        "correct_latched": 109,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 10.306375603580165,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      },
+      "joined": {
+        "correct_latched": 109,
+        "off_map_status": 0,
+        "offroad_latched": 0,
+        "rmse_m": 10.306375603580165,
+        "wrong_latch_epochs": [],
+        "wrong_latched": 0
+      }
+    },
+    "raw_bit_checks": 720,
+    "seed": 109
+  }
+]
