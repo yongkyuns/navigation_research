@@ -20,6 +20,12 @@ replays. [Reproduction instructions](benchmarks/map_matching/README.md), pinned
 evidence and a [focused next-step design](benchmarks/map_matching/NEXT.md) cover
 causal history, native filter aiding and equivalent road segmentation.
 
+The separate [planar path experiment](experiments/planar_paths/README.md) makes
+equivalent straight-road partitions use the same path geometry and factor cells,
+while preserving original source-edge coverage and branch ownership through tile
+outages. Its [validation report](experiments/planar_paths/REPORT.md) compares all
+60 synthetic cases with the unchanged tracker.
+
 ## Original planar study
 
 | Resource | Contents |
