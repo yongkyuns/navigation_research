@@ -12,6 +12,14 @@ The [evaluation report](integration/imu_gnss/REPORT.md) covers 35 accepted datas
 
 **Reference agreement is not independently established absolute accuracy.** Default output remains map-free/shadow mode. Clean reference-bearing drives show essentially no coordinate gain; an injected outage improves modestly, while an injected persistent position bias barely improves. Initialization delays, conditional branch loss and memory cost are documented rather than hidden.
 
+## External map-matcher benchmark
+
+The [executed benchmark](benchmarks/map_matching/REPORT.md) compares actual
+Valhalla/Meili, OSRM Match and Ferrostar route snapping with the existing research
+replays. [Reproduction instructions](benchmarks/map_matching/README.md), pinned
+evidence and a [focused next-step design](benchmarks/map_matching/NEXT.md) cover
+causal history, native filter aiding and equivalent road segmentation.
+
 ## Original planar study
 
 | Resource | Contents |
