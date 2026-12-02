@@ -1,0 +1,13 @@
+parallel_bias: 10 paired replays
+turn_outage: 10 paired replays
+offroad_leave: 10 paired replays
+ambiguous_parallel: 10 paired replays
+map_offset: 10 paired replays
+missing_tiles: 10 paired replays
+parallel_bias: 9 equivalent split representations checked
+turn_outage: 9 equivalent split representations checked
+offroad_leave: 9 equivalent split representations checked
+ambiguous_parallel: 9 equivalent split representations checked
+map_offset: 9 equivalent split representations checked
+missing_tiles: 9 equivalent split representations checked
+{"paired_cases": 60, "paired_raw_bit_checks": 43200, "invariance_comparisons": 54, "invariance_passes": 54, "passed": true}

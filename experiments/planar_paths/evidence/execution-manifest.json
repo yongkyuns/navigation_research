@@ -1,0 +1,82 @@
+{
+  "baseline_commit": "17d7eded1f13cd0a943a009f6cc164321a3afaf7",
+  "benchmark_parent_commit": "bb58961526130e996ebc7b171665ae1d24fe150f",
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "pytest": "9.0.2",
+    "python": "3.12.16",
+    "scipy": "1.17.0",
+    "system": "Linux"
+  },
+  "evidence_files": {
+    "evaluation.log": {
+      "bytes": 670,
+      "sha256": "73fadd4386aaa87345b63b8f1e8ed5fc59ac8fc1a48b7cf47859e322cd180e20"
+    },
+    "executed-data.tar.gz": {
+      "bytes": 11163640,
+      "sha256": "1f3adda371f9c5017955b9825957653eadc5c2cf92d53d4c2cd3b0796c5aa2d0"
+    },
+    "invariance-checks.json": {
+      "bytes": 11474,
+      "sha256": "20f18fdc0ff771dc1a3a6e7adbbbc8b19046c1c0a105b3bf5356cb6bb0f63bb8"
+    },
+    "per-case-metrics.json": {
+      "bytes": 86969,
+      "sha256": "3809014b5c5e06b8226ab8da90d1dffa438e29e69eed0b6e86b551f03fecb67f"
+    },
+    "snapshot-verification.json": {
+      "bytes": 2754,
+      "sha256": "fb0f1f1e64734730c4fbd2e6f8cf25d68a9341f3194aa37b1d61bf8b636885fe"
+    },
+    "summary.json": {
+      "bytes": 3967,
+      "sha256": "2ad65b8dd34134e3484a099b17f510b45cd07ae73393e1214f2a47c7fa593028"
+    },
+    "tests.log": {
+      "bytes": 99,
+      "sha256": "deda72e52d4061418ebb962160d9353f10392a6e62acea0e816ceeab8e2581be"
+    }
+  },
+  "executed_commands": {
+    "evaluation": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python experiments/planar_paths/evaluate.py --output runs/planar-path-invariance > runs/planar-path-invariance.log 2>&1",
+    "snapshot": ".venv/bin/python scripts/verify_snapshot.py",
+    "tests": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:routefusion_prototype .venv/bin/python -m pytest -q routefusion_prototype/tests benchmarks/map_matching/tests experiments/planar_paths/tests tests"
+  },
+  "limitations": [
+    "Existing synthetic regression scenarios; no field qualification or native change.",
+    "Partition invariance evaluated at seed100 for each scenario; baseline comparison covers100..109.",
+    "Whole-path conservative coverage; retained branch history remains bounded.",
+    "Map displacement and symmetric road ambiguity remain unresolved; prior offroad delay remains."
+  ],
+  "prepared_at_utc": "2026-12-02T13:07:56.160965+00:00",
+  "schema": 1,
+  "source_sha256": {
+    "experiments/planar_paths/adapter.py": "2a0b93eb1f2f62f6fdb289357992c71e97d07081fe65338242f967b431b34ff2",
+    "experiments/planar_paths/evaluate.py": "faa6eae1d2f733fc53555c455ad6f0a098fdebfdb04373f940ed0d67e7657712",
+    "experiments/planar_paths/tests/test_adapter.py": "9a2b053435fbf85906bad42bf882873a49ec29deca5e11a649da087bd93053e5",
+    "routefusion_prototype/routefusion/filter.py": "7575eaa7b019be17d6dff59098b0479a33ee7403ea8dac5bfc85c73c41a2c26c",
+    "routefusion_prototype/routefusion/simulate.py": "a54115623935f84004665a56b960fcc8a034007c70fd7bcb597776b1311e7ea3",
+    "routefusion_prototype/routefusion/tiles.py": "bd0f35dc52abfbcaa48b29c024daa163a91287e485f6d804fda36c178a3e8473",
+    "routefusion_prototype/routefusion/tracker.py": "75742c9d789398591060672b222f43495ffb73b63cb46baf5c67716df914d453"
+  },
+  "timing": "No end-to-end replay timing recorded. Simulator runtime_s removed for deterministic metrics; tests.log retains test elapsed time.",
+  "verification": {
+    "archive_members_readback_verified": 70,
+    "archive_payload_file_hashes_verified": 69,
+    "new_adapter_tests": 24,
+    "original_vs_unsplit_checks": 6,
+    "paired_cases": 60,
+    "partition_comparisons": 54,
+    "partition_passes": 54,
+    "partition_seed": 100,
+    "per_case_wrong_road_offroad_count_increases": 0,
+    "preserved_reference_and_native_sources_unchanged": true,
+    "prior_benchmark_unchanged": true,
+    "raw_state_covariance_event_checks": 86400,
+    "tests_passed": 65
+  }
+}
