@@ -9,6 +9,10 @@ The implementation is deliberately separate from `routefusion_prototype/` and
 `integration/imu_gnss/`. It does not change either default estimator or the
 preserved reference results.
 
+The straight-only policy remains the default. The separate
+[opt-in curve extension](../curve_paths/README.md) concatenates eligible curved
+degree-2 chains and retains exact comparisons against this experiment's evidence.
+
 ## What changes
 
 `PathMap` compiles explicit straight degree-2 continuations into canonical paths.

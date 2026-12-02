@@ -1,0 +1,8 @@
+parallel_bias: 10 three-arm replays
+turn_outage: 10 three-arm replays
+offroad_leave: 10 three-arm replays
+ambiguous_parallel: 10 three-arm replays
+map_offset: 10 three-arm replays
+missing_tiles: 10 three-arm replays
+turn_outage: 10 equivalent curve representations checked
+{"paired_cases": 60, "paired_raw_bit_checks": 86400, "retained_pr17_passes": 60, "invariance_comparisons": 10, "invariance_passes": 10, "passed": true}

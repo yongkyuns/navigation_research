@@ -25,6 +25,9 @@ equivalent straight-road partitions use the same path geometry and factor cells,
 while preserving original source-edge coverage and branch ownership through tile
 outages. Its [validation report](experiments/planar_paths/REPORT.md) compares all
 60 synthetic cases with the unchanged tracker.
+The [opt-in curve extension](experiments/curve_paths/REPORT.md) removes a second
+representation-induced dropout after a turn, while preserving genuine fork
+ambiguity and the existing default behavior.
 
 ## Original planar study
 

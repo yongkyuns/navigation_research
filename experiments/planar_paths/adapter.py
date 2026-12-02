@@ -1,4 +1,4 @@
-"""Experimental straight-path representation around the unchanged planar tracker.
+"""Experimental path representation around the unchanged planar tracker.
 
 Geometry is a fixed, versioned snapshot. Coverage remains owned by the source
 TileStore. A path needs its entire bounding-tile footprint and every original
@@ -33,6 +33,20 @@ def _canonical_points(points):
             result.pop()
         result.append(point)
     return np.array(result, dtype=float)
+
+
+def _check_curve(points):
+    """Restrict the opt-in experiment to gently turning, nonreturning paths.
+
+    A 90-degree heading cone makes progress along its bisector monotone, excluding
+    crossings and return legs. It does not prove a unique nearest projection.
+    Test the whole canonical polyline so a source split cannot bypass the limits.
+    """
+    delta = np.diff(points, axis=0)
+    headings = np.unwrap(np.arctan2(delta[:, 1], delta[:, 0]))
+    if (np.any(np.abs(np.diff(headings)) > np.pi / 6 + 1e-12)
+            or np.ptp(headings) > np.pi / 2 + 1e-12):
+        raise ValueError("Curved paths require chord turns <=30 degrees and a heading range <=90 degrees")
 
 
 def _cycle_edges(edges, incoming):
@@ -73,13 +87,15 @@ def _cycle_edges(edges, incoming):
 class PathMap:
     """Immutable canonical paths with live, conservative source coverage.
 
-    Only explicit straight degree-2 chains with equal semantics are joined.
+    By default, only straight degree-2 chains with equal semantics are joined.
+    join_curves opts into exact polyline concatenation with _check_curve limits;
+    this does not qualify the tracker's nearest-segment approximation generally.
     Source IDs and redundant straight splits do not enter path/cell identity.
     Callers must change the source version when editing geometry or topology.
     An observed version/grid/origin change permanently invalidates this instance.
     """
 
-    def __init__(self, source: TileStore):
+    def __init__(self, source: TileStore, *, join_curves=False):
         self.source = source
         self.version = source.version
         self.tile_size = source.tile_size
@@ -93,24 +109,27 @@ class PathMap:
             if (eid != edge.id or not np.isfinite(edge.points).all()
                     or not math.isfinite(edge.half_width)):
                 raise ValueError("Invalid source edge identity or geometry")
-            points[eid] = _canonical_points(edge.points)
+            # Simplify a curved chain once, after concatenation. Floating-point
+            # collinearity simplification is not associative across source seams.
+            points[eid] = edge.points.copy() if join_curves else _canonical_points(edge.points)
             for successor in edge.successors:
                 if successor in incoming:
                     incoming[successor].add(eid)
         cyclic = _cycle_edges(source.edges, incoming)
         continuation = {}
         for eid, first in source.edges.items():
-            if eid in cyclic or len(first.successors) != 1 or len(points[eid]) != 2:
+            if (eid in cyclic or len(first.successors) != 1
+                    or (not join_curves and len(points[eid]) != 2)):
                 continue
             sid = first.successors[0]
             last = source.edges.get(sid)
             if (last is None or sid in cyclic or incoming[sid] != {eid}
-                    or len(points[sid]) != 2
+                    or (not join_curves and len(points[sid]) != 2)
                     or (first.group, first.half_width, first.layer)
                     != (last.group, last.half_width, last.layer)
                     or not np.array_equal(points[eid][-1], points[sid][0])
-                    or not _forward_collinear(points[eid][-1] - points[eid][0],
-                                              points[sid][-1] - points[sid][0])):
+                    or (not join_curves and not _forward_collinear(
+                        points[eid][-1] - points[eid][0], points[sid][-1] - points[sid][0]))):
                 continue
             continuation[eid] = sid
 
@@ -123,8 +142,13 @@ class PathMap:
             while members[-1] in continuation:
                 members.append(continuation[members[-1]])
             first = source.edges[start]
-            geometry = (np.array([points[start][0], points[members[-1]][-1]])
-                        if len(members) > 1 else points[start])
+            if join_curves:
+                geometry = _canonical_points(np.concatenate(
+                    [points[start]] + [points[eid][1:] for eid in members[1:]]))
+                _check_curve(geometry)
+            else:
+                geometry = (np.array([points[start][0], points[members[-1]][-1]])
+                            if len(members) > 1 else points[start])
             # Normalise signed zero so equivalent numeric endpoints share an ID.
             geometry[geometry == 0] = 0.0
             identity = dict(points=geometry.tolist(), group=first.group,
@@ -222,8 +246,8 @@ class PlanarPathTracker(RouteTracker):
     Factor memory retains the original per-branch bounded-history contract.
     """
 
-    def __init__(self, nav, source: TileStore, config=TrackerConfig()):
-        super().__init__(nav, PathMap(source), config)
+    def __init__(self, nav, source: TileStore, config=TrackerConfig(), *, join_curves=False):
+        super().__init__(nav, PathMap(source, join_curves=join_curves), config)
 
     def _expand(self, branch):
         self.tiles.require_path(branch.edge_id)
