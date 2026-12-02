@@ -1,0 +1,81 @@
+{
+  "archive": {
+    "compressed_bytes": 9187939,
+    "file": "executed-data.tar.gz",
+    "sha256": "5fe9ef2dc9ab69c859c41b0a300ea96312be2c50a29097ff9e872d5a80fe6540",
+    "uncompressed_payload_bytes": 53421600,
+    "verified_files": 333
+  },
+  "attribution": "Map data \u00a9 OpenStreetMap contributors, ODbL1.0; original response provenance retained.",
+  "checks": {
+    "analyzer_source_hash_verified": true,
+    "core_sources_unchanged": true,
+    "engine_input_and_output_hashes_verified": true,
+    "existing_algorithm_tests_passed": 24,
+    "figures_visually_inspected": 2,
+    "native_aiding_delivered_source_hash_verified": true,
+    "native_initialized_epochs": 1738,
+    "new_segmentation_regressions_passed": 11,
+    "sensor_event_bit_identity_checks_per_native_replay": 197583
+  },
+  "corpus": {
+    "additional_segmentation_paired_cases": 20,
+    "cases": 66,
+    "recorded_cases": 6,
+    "samples": 8938,
+    "synthetic_cases": 60,
+    "synthetic_seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ]
+  },
+  "excluded": "Installed packages, compiled binaries and graph caches. Raw sensor recordings remain in the pinned upstream repository.",
+  "execution_note": "Every component stage executed. Consolidated run.sh reviewed and syntax checked, not rerun as a single shell invocation.",
+  "ferrostar_driver_binary_sha256": "ef189ab107e52717c69fee8d56f962b6c21dd9f8ab091fd085a1c6c7dd6ac250",
+  "ferrostar_upstream_commit": "689d77d25b7266f007b367f25bc6fa1252b77ef0",
+  "inputs_sha256": "e32df4642faa5b3dd1606939c032a333f59ae9d6ed742465a0315b23797e442d",
+  "meili_upstream_commit": "5c7f918e61306521d79cc4496d40c19c5305fa4b",
+  "native_library_sha256": "af3cdfd281421806e97d8ac7d68a216c6c13b9d6a6761fc36e0f4198127eb109",
+  "native_upstream_commit": "8a34212c7befe30f8d3eae4ad708cc0dcd4aa0d6",
+  "osrm_upstream_commit": "26a73bd16dd0fba18dc4adc92b5c022bcc40cabe",
+  "recovery_note": "Earlier unpublished local commit6fe3eb7/archive were lost on workspace reset. This is a reconstructed harness with freshly executed evidence, not byte-identical recovery. Native filter binary and Meili/OSRM native modules match earlier recorded hashes. Ferrostar transitive lock newly resolved and pinned.",
+  "research_base_commit": "17d7eded1f13cd0a943a009f6cc164321a3afaf7",
+  "runtime": {
+    "engine_execution": "Official Meili and OSRM native wheels in separate Python3.12 environments; reports retained.",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.3.5",
+      "osmium": "4.3.2",
+      "pyproj": "3.8.0",
+      "pytest": "9.0.2",
+      "scipy": "1.17.0"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "rust_toolchain": "1.90.0"
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "benchmarks/map_matching/analyze.py": "a2d9786f5b8cb0bcd45670056bdcd4eaf1ae41850ceadda602920377c1db5af3",
+    "benchmarks/map_matching/ferrostar_driver/Cargo.lock": "39515762117815264b439b9d2bf9cfabba9508df51b6706eeea352b68b97b49b",
+    "benchmarks/map_matching/ferrostar_driver/Cargo.toml": "97dba6fab18d3b154824e32e442f7c65e3a8a25c9df3e0f7f42a5e5958c2a07b",
+    "benchmarks/map_matching/ferrostar_driver/src/main.rs": "6b99a705463aecfb0a2688326a7d909211190d8d3719c09f168404407ed16de5",
+    "benchmarks/map_matching/prepare.py": "f14b31f76039459929db9b28289edb54072cdfdb9690ae40cb1bdec075bd3872",
+    "benchmarks/map_matching/probe_segmentation.py": "a9f35944c54768d171e980332e88d74b6a16a4600e41b471105be74d353f3823",
+    "benchmarks/map_matching/replay_aiding.py": "8aa1c15bcec4b59319421ddbbfe7f083cf7f762a5e6a59ea82d03341e17892b9",
+    "benchmarks/map_matching/requirements.txt": "76c62378247b2c6eb2d122f4a7484e8d2d56565c6a52074ab62593100322f32c",
+    "benchmarks/map_matching/run.sh": "2e1d4642ec313c8c0da2a3c44079546c5b44f42a4d7cce5495025e608fd78856",
+    "benchmarks/map_matching/run_ferrostar.py": "be2a762c9b557d4aff92a1cc6a62d78df5ad337ab6c8f7902e9a0286823cc849",
+    "benchmarks/map_matching/run_meili.py": "0055eb2265890e610b486dd49ccc31b6b73a5cdf71c78a9259922dd1f04fdb3b",
+    "benchmarks/map_matching/run_osrm.py": "f38b87325f87041095f982ae1dfbcf91a4cbce6c1ed5206f3d40ed1b4d208940",
+    "benchmarks/map_matching/tests/test_segmentation_probe.py": "1368a1edf5ca42b59cd9a66980f526d1224a33e924247f332293611449b3a9b4"
+  }
+}
