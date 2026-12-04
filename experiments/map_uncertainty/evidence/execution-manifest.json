@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "session_date": "2026-12-03",
+  "base_commit": "c12edd7b46d938b89641eb7a3ae676829d2a88f9",
+  "commands": [
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python experiments/map_uncertainty/evaluate.py --output runs/map-uncertainty-full",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:routefusion_prototype python -m pytest -q routefusion_prototype/tests benchmarks/map_matching/tests experiments/planar_paths/tests experiments/curve_paths/tests experiments/map_uncertainty/tests tests",
+    "python scripts/verify_snapshot.py",
+    "python experiments/map_uncertainty/plot.py --evidence runs/map-uncertainty-full --output experiments/map_uncertainty/evidence/map_prior_tradeoff.png",
+    "python experiments/map_uncertainty/package.py --input runs/map-uncertainty-full --output experiments/map_uncertainty/evidence/executed-traces.tar.xz"
+  ],
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pytest": "9.0.2",
+    "matplotlib": "3.10.8",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "source_sha256": {
+    "experiments/map_uncertainty/evaluate.py": "08730ad499a7005660c73d51305405a9eaf245df9e31c79c59cce1a6019242c3",
+    "experiments/map_uncertainty/observability.py": "c6a9727cd2f4095ec2950b20be8e2a452485ba04ba00bf2d00d5bcbd961b5d19",
+    "experiments/map_uncertainty/package.py": "04ce824153b8a92d9854617f7cf649f8cdfec0f7120b633100aa5e5071a0b801",
+    "experiments/map_uncertainty/plot.py": "954efca559fb5e8ba3a9c150c65b5646c2a321a82e31d6832099212959a81975",
+    "experiments/map_uncertainty/study.py": "7b9b5b853ba1c06a1c539aa2f1da9000c42937d0f9de0ee4eb76b3a6cbd4dbe4",
+    "experiments/map_uncertainty/tests/test_observability.py": "fc259c06d76582cccd7574c12552927b4f5d5abc5fbf3b0d95e98fe6e46fba68",
+    "experiments/map_uncertainty/tests/test_study.py": "d7b4c981d2c7d9bc086c9bf147c1ba563d93bbcd52ec6915e002ebdd8287f0eb",
+    "experiments/map_uncertainty/PLAN.md": "de97342325e213a7d65162f74c1dbe0756077fb6aa7b5c44c0c75bf688e763fd",
+    "experiments/map_uncertainty/README.md": "c14b6b642188564619fa379d3671d6104456c5f2bdefd07cab2092568a3939c2",
+    "experiments/map_uncertainty/REPORT.md": "8e2e3389b941ce910c1b351a42fee2984338b41f5cb5cfc3f4fe37d9eefd82e6",
+    "README.md": "dbad08706fbce9b030cf6713b9ecb79f5dcaa4568e2c7cdcd437a763f45592a7"
+  },
+  "evaluated_sources_unchanged": true,
+  "prior_project_paths_unchanged": [
+    "routefusion_prototype",
+    "integration/imu_gnss",
+    "docs",
+    "web",
+    "benchmarks",
+    "experiments/planar_paths",
+    "experiments/curve_paths",
+    ".github"
+  ],
+  "replay_counts": {
+    "replays": 600,
+    "retained_pr18_passes": 60,
+    "raw_bit_checks": 345600,
+    "matched_motion_stream_checks": 420,
+    "observation_equivalent_world_pairs": 60
+  },
+  "tests": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:routefusion_prototype python -m pytest -q routefusion_prototype/tests benchmarks/map_matching/tests experiments/planar_paths/tests experiments/curve_paths/tests experiments/map_uncertainty/tests tests",
+    "exit_code": 0,
+    "passed": 122,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_s": 18.5,
+    "record": "Fresh local execution after restoring the recorded source; complete output in tests.log."
+  },
+  "packaging": {
+    "archive_bytes": 37615072,
+    "archive_sha256": "fce5c2b5f40996edb3a14ad64133101580df6911b2714760d99d67804613bf76",
+    "logical_payload_bytes": 892270327,
+    "original_bytes": 68590577,
+    "original_file_count": 206,
+    "readback_count": 207
+  },
+  "artifact_sha256": {
+    "equivalent-worlds.json": "cb4d5603fa5837a95fa2d56a60faad6fe6a59d64d174c11a2f874c445a20f3dc",
+    "evaluation.log": "63660bb2aa38f8568eb4845b96e792a0c9c60126d52951f254643c23f869d3c9",
+    "executed-traces.tar.xz.part-00": "d1c1c6a3ba4afa01bbce2b57443fcc408b038aeca130df62344c97b9590948c2",
+    "executed-traces.tar.xz.part-01": "ec86b83640eeb4ec2d827a807193b0a9daf2f38e18995981c16caa3f0a355c87",
+    "executed-traces.tar.xz.part-02": "4d4b76336f9e1211159f198659fa45d4101cd83ea137c45ba93dce2aa0fba262",
+    "executed-traces.tar.xz.part-03": "c50ed556e3207e53142ce724556084999bb8b8c79539dea635bc135e779f0969",
+    "executed-traces.tar.xz.part-04": "c1dd6dcc9c84e45f3db7e9a5dc0e0b5acb066154ce07fdde34784b0bb4770dd9",
+    "map_prior_tradeoff.png": "bf2b4d7e1dddfa8b0b064d5a157e94d9d94d278daec6add26e30001322a4f8c2",
+    "observability.json": "1bb44d836ad8fdc25c25cef895a6abcdedda0100f7b28e0aa590cfc6575ae624",
+    "per-case-metrics.json": "2fa163890434605c4d756f2e67869bad1856a9192f1c2fe659d9dfdcd2ef91f6",
+    "restored-results-verification.json": "c0a00244a82234e91e0f2fd28f85077316d49b1f4bfb897e2ac8c6defd8fae4d",
+    "retained-pr18-checks.json": "c29afdcdc81eb83eac0b8a6064c269f9968dba7aa6611e16b1ac977fd5400c9b",
+    "snapshot-verification.json": "fb0f1f1e64734730c4fbd2e6f8cf25d68a9341f3194aa37b1d61bf8b636885fe",
+    "summary.json": "9d55acc977b5c02ec527edf69d624864d782d871383dbda0f84f9ca3efa713af",
+    "tests.json": "d6d4840355dda898a2e87f739c1a181fbbf09b0c41acde5d828c5d1f59939533",
+    "tests.log": "ac11f32362f89ba4fa954a27677682579a02eab35bff0ae1f9cd067637f567ee",
+    "trace-archive.json": "559f851475df6bb9fa97483176ab011c01b4ff1b1600e119e1ead30fe5e8527b"
+  },
+  "recovery": {
+    "previous_unpublished_commit": "5b4aa6be2fe49d488ee805df3913d4883ec3497e",
+    "reason": "The local checkout was no longer available when publication approval arrived. Source was restored from the recorded changes and all evaluation evidence regenerated.",
+    "prior_report_groups_verified": 60,
+    "prior_report_rmse_tolerance_m": 5.1e-07,
+    "prior_report_latch_counts_exact": true
+  },
+  "review": "Independent source/experiment and report reviews completed in the original execution; restored source passes the full test suite, exact PR18 comparisons, and earlier reported aggregate results.",
+  "publication_layout": {
+    "manifest": "trace-archive.json",
+    "parts": 5,
+    "part_bytes": 8388606,
+    "assembled_archive_sha256": "fce5c2b5f40996edb3a14ad64133101580df6911b2714760d99d67804613bf76",
+    "verified_against_original_archive": true
+  }
+}

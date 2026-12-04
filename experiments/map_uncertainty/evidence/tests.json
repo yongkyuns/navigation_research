@@ -1,0 +1,9 @@
+{
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.:routefusion_prototype python -m pytest -q routefusion_prototype/tests benchmarks/map_matching/tests experiments/planar_paths/tests experiments/curve_paths/tests experiments/map_uncertainty/tests tests",
+  "exit_code": 0,
+  "passed": 122,
+  "failed": 0,
+  "skipped": 0,
+  "elapsed_s": 18.5,
+  "record": "Fresh local execution after restoring the recorded source; complete output in tests.log."
+}
