@@ -1,0 +1,27 @@
+regression parallel_bias: 10 seeds x 3 priors; PR18 hashes match
+regression turn_outage: 10 seeds x 3 priors; PR18 hashes match
+regression offroad_leave: 10 seeds x 3 priors; PR18 hashes match
+regression ambiguous_parallel: 10 seeds x 3 priors; PR18 hashes match
+regression map_offset: 10 seeds x 3 priors; PR18 hashes match
+regression missing_tiles: 10 seeds x 3 priors; PR18 hashes match
+matched continuous seed 300: 7 signed cases x 3 priors; controlled inputs verified
+matched continuous seed 301: 7 signed cases x 3 priors; controlled inputs verified
+matched continuous seed 302: 7 signed cases x 3 priors; controlled inputs verified
+matched continuous seed 303: 7 signed cases x 3 priors; controlled inputs verified
+matched continuous seed 304: 7 signed cases x 3 priors; controlled inputs verified
+matched continuous seed 305: 7 signed cases x 3 priors; controlled inputs verified
+matched continuous seed 306: 7 signed cases x 3 priors; controlled inputs verified
+matched continuous seed 307: 7 signed cases x 3 priors; controlled inputs verified
+matched continuous seed 308: 7 signed cases x 3 priors; controlled inputs verified
+matched continuous seed 309: 7 signed cases x 3 priors; controlled inputs verified
+matched outage seed 300: 7 signed cases x 3 priors; controlled inputs verified
+matched outage seed 301: 7 signed cases x 3 priors; controlled inputs verified
+matched outage seed 302: 7 signed cases x 3 priors; controlled inputs verified
+matched outage seed 303: 7 signed cases x 3 priors; controlled inputs verified
+matched outage seed 304: 7 signed cases x 3 priors; controlled inputs verified
+matched outage seed 305: 7 signed cases x 3 priors; controlled inputs verified
+matched outage seed 306: 7 signed cases x 3 priors; controlled inputs verified
+matched outage seed 307: 7 signed cases x 3 priors; controlled inputs verified
+matched outage seed 308: 7 signed cases x 3 priors; controlled inputs verified
+matched outage seed 309: 7 signed cases x 3 priors; controlled inputs verified
+{"replays": 600, "retained_pr18_passes": 60, "raw_bit_checks": 345600, "matched_motion_stream_checks": 420, "numerical_and_preservation_checks_passed": true}

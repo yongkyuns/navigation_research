@@ -1,0 +1,548 @@
+{
+  "passed": true,
+  "comparison": "Earlier reviewed result tables at six decimal places; exact full-state trace identity is only claimed against the retained PR18 reference.",
+  "groups": 60,
+  "tolerance_m": 5.1e-07,
+  "checks": [
+    {
+      "family": "matched",
+      "case_id": "continuous_map+0_gnss+0",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+0_gnss+0",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+0_gnss+0",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+0_gnss+6",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+0_gnss+6",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+0_gnss+6",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+0_gnss-6",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+0_gnss-6",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+0_gnss-6",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+6_gnss+0",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+6_gnss+0",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+6_gnss+0",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+6_gnss+6",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+6_gnss+6",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+6_gnss+6",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+6_gnss-6",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+6_gnss-6",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map+6_gnss-6",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map-6_gnss+0",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map-6_gnss+0",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "continuous_map-6_gnss+0",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+0_gnss+0",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+0_gnss+0",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+0_gnss+0",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+0_gnss+6",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+0_gnss+6",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+0_gnss+6",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+0_gnss-6",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+0_gnss-6",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+0_gnss-6",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+6_gnss+0",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+6_gnss+0",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+6_gnss+0",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+6_gnss+6",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+6_gnss+6",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+6_gnss+6",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+6_gnss-6",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+6_gnss-6",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map+6_gnss-6",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map-6_gnss+0",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map-6_gnss+0",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "matched",
+      "case_id": "outage_map-6_gnss+0",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "ambiguous_parallel",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "ambiguous_parallel",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "ambiguous_parallel",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "map_offset",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "map_offset",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "map_offset",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "missing_tiles",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "missing_tiles",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "missing_tiles",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "offroad_leave",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "offroad_leave",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "offroad_leave",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "parallel_bias",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "parallel_bias",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "parallel_bias",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "turn_outage",
+      "map_sigma_m": 3.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "turn_outage",
+      "map_sigma_m": 6.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    },
+    {
+      "family": "regression",
+      "case_id": "turn_outage",
+      "map_sigma_m": 12.0,
+      "aided_rmse_matches": true,
+      "raw_rmse_matches": true,
+      "latch_count_matches": true,
+      "wrong_road_count_matches": true
+    }
+  ]
+}

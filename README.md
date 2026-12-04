@@ -29,6 +29,14 @@ The [opt-in curve extension](experiments/curve_paths/REPORT.md) removes a second
 representation-induced dropout after a turn, while preserving genuine fork
 ambiguity and the existing default behavior.
 
+The [map-uncertainty study](experiments/map_uncertainty/REPORT.md) follows those
+representation fixes by testing how the existing filter assigns a map/GNSS
+disagreement to vehicle position, receiver bias and persistent map error. Its
+[fixed plan](experiments/map_uncertainty/PLAN.md) uses signed matched inputs and
+three map priors, reporting coordinate error and association abstention
+separately. [Reproduction](experiments/map_uncertainty/README.md) remains opt-in;
+the study does not select a new default or change the native estimator.
+
 ## Original planar study
 
 | Resource | Contents |

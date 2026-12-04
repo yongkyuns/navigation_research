@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "archive_file": "executed-traces.tar.xz",
+  "archive_bytes": 37615072,
+  "archive_sha256": "fce5c2b5f40996edb3a14ad64133101580df6911b2714760d99d67804613bf76",
+  "part_bytes": 8388606,
+  "parts": [
+    {
+      "file": "executed-traces.tar.xz.part-00",
+      "bytes": 8388606,
+      "sha256": "d1c1c6a3ba4afa01bbce2b57443fcc408b038aeca130df62344c97b9590948c2",
+      "git_blob_sha": "00a9e5b6a2cb7f377b52df9ed0274c9f6a423d4d"
+    },
+    {
+      "file": "executed-traces.tar.xz.part-01",
+      "bytes": 8388606,
+      "sha256": "ec86b83640eeb4ec2d827a807193b0a9daf2f38e18995981c16caa3f0a355c87",
+      "git_blob_sha": "39eebeba532fb02a89ed3f3f8f46511a7a634890"
+    },
+    {
+      "file": "executed-traces.tar.xz.part-02",
+      "bytes": 8388606,
+      "sha256": "4d4b76336f9e1211159f198659fa45d4101cd83ea137c45ba93dce2aa0fba262",
+      "git_blob_sha": "b8060929d066ce4a5a09a641a208822a3195a9cb"
+    },
+    {
+      "file": "executed-traces.tar.xz.part-03",
+      "bytes": 8388606,
+      "sha256": "c50ed556e3207e53142ce724556084999bb8b8c79539dea635bc135e779f0969",
+      "git_blob_sha": "5b91a552028e15e8fc3fd365e6462835bb35ac65"
+    },
+    {
+      "file": "executed-traces.tar.xz.part-04",
+      "bytes": 4060648,
+      "sha256": "c1dd6dcc9c84e45f3db7e9a5dc0e0b5acb066154ce07fdde34784b0bb4770dd9",
+      "git_blob_sha": "bfafb76efe5e22f82b8001097a6a7d92cc8a9ff9"
+    }
+  ],
+  "reason": "The connected GitHub app accepts requests smaller than16MiB. These byte-exact parts preserve the entire verified archive. Concatenate in listed order and verify archive_sha256 before reading it."
+}
