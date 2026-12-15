@@ -1,0 +1,32 @@
+Estimator review validation record
+
+Working tree: /workspace/scratch/bdc8bd8a7c90/navigation_research/.cache/fusion-current
+Upstream pin: 54c46be42e56a877b046d8de00d6f52f7c27682b
+Scope: research-only road finite-support fix and covariance/replay lifecycle review.
+
+Command:
+PATH=/home/agent/.cargo/bin:$PATH cargo +1.90.0 test --locked -p sensor_fusion
+Result: exit 0. Observed test-summary counts (not a verbatim full stdout capture):
+- sensor_fusion lib: 59 passed; 0 failed
+- navigation_output: 1 passed; 0 failed
+- navigation_theory: 16 passed; 0 failed; 1 existing runtime profiler ignored
+- pseudo_cadence: 4 passed; 0 failed
+- road_corridor: 6 passed; 0 failed
+- streaming_navigation: 30 passed; 0 failed
+- doc tests: 0 tests
+Total: 116 passed; 0 failed; 1 ignored.
+
+Added passing tests:
+- finite_support_uses_sensor_conditioned_mean_and_withholds_endpoint_crossing
+- finite_support_requires_a_valid_orthogonal_map_tangent
+- finite_support_rejection_and_failed_aperture_preserve_map_history_and_pending_covariance
+Expanded absent_or_withheld_map_keeps_exact_original_covariance_cadence to include longitudinal support rejection.
+
+Command:
+PATH=/home/agent/.cargo/bin:$PATH cargo +1.90.0 check --locked -p sensor_fusion --no-default-features --features portable-math
+Result: exit 0. Final stdout/stderr chunk (earlier output only reported a build-directory lock wait):
+    Checking sensor_fusion v0.1.0 (/workspace/scratch/bdc8bd8a7c90/navigation_research/.cache/fusion-current/sensor_fusion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 43.75s
+
+
+Scope limit: algebra, boundary applicability and transaction checks only; no covariance statistical calibration, road-identity correctness, target memory/latency measurement or hardware qualification.

@@ -1,0 +1,58 @@
+{
+  "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+  "query": "[out:json][timeout:60];\nway[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|living_street|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$\"](43.440000,-79.750000,43.492000,-79.656000)->.roads;\nrelation(bw.roads)[\"type\"=\"restriction\"]->.restrictions;\n(.roads;.restrictions;);\n(._;>;);\nout body;\n",
+  "retrieved_utc": "2026-12-14T21:49:34.134531+00:00",
+  "response_sha256": "769412fbfb7ce1b34ea5e0678ba8d5f564a858fd25183ffa1c1f520f9acad691",
+  "bbox_south_west_north_east": [
+    43.44,
+    -79.75,
+    43.492,
+    -79.656
+  ],
+  "osm_base": {
+    "timestamp_osm_base": "2026-12-13T21:20:59Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": 30036,
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "purpose": "Independent OSM geometry for current-fusion research; no reference-derived roads or route pruning",
+  "selection_basis": {
+    "historical_bbox_south_west_north_east": [
+      43.462,
+      -79.744,
+      43.486,
+      -79.676
+    ],
+    "historical_response_sha256": "b47a3bf3e88fb37bce8f0cb3c96e0041b4eaf04b63008e276c005fcb0c8fec16",
+    "recording_id": "covered-parking-urban-drive-gnss-outage-001",
+    "raw_gnss_archive_sha256": "aac22e84e37e6b829d6aaa33cbb3d5c852732315a8e326012fec14d44bb96816",
+    "raw_gnss_bbox_south_west_north_east": [
+      43.4460166,
+      -79.6937204,
+      43.4813182,
+      -79.662731
+    ],
+    "margin": "Fixed rectangle containing the historical box and raw-GNSS extent, with about 0.5–0.7km neighboring margin; all matching road classes in the box are requested",
+    "reference_files_used": false
+  },
+  "restrictions_requested": true,
+  "earlier_acquisition_errors": [
+    {
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "method": "POST",
+      "error": "HTTP 503 Service Unavailable"
+    },
+    {
+      "endpoint": "https://overpass.private.coffee/api/interpreter",
+      "method": "POST",
+      "error": "Non-JSON response"
+    },
+    {
+      "endpoint": "https://overpass.private.coffee/api/interpreter",
+      "method": "GET",
+      "error": "HTTP 200 text/html OSM3S runtime error: map database socket unavailable"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Command: cargo +1.90.0 check --locked -p fusion_tools --bin visualizer --features portable-math --target wasm32-unknown-unknown
+# Final 2,048-cell source tree: 5d2fc8165a2d34d2134f5ad367534fbf10aa4db3
+# Exit status: 0. Captured completion lines; earlier dependency output omitted.
+    Checking sensor_fusion v0.1.0 (/workspace/scratch/bdc8bd8a7c90/navigation_research/.cache/fusion-current/sensor_fusion)
+    Checking fusion_tools v0.1.0 (/workspace/scratch/bdc8bd8a7c90/navigation_research/.cache/fusion-current/tools)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 50.91s

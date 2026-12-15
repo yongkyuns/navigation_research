@@ -1,0 +1,72 @@
+{
+  "archive_name": "road_segment_fusion_paired_exports_2026-12-14.zip",
+  "archive_bytes": 115873572,
+  "archive_sha256": "e98f3e74c58f049722ffdd076ec979bca7b261805e4a1d03397f26628dd605d5",
+  "schema": "road-segment-paired-exports-v1",
+  "meaning": "Full-resolution native evaluator paired outputs. Recording inputs and repository source code are not duplicated. The default-profile phone rejection is documented in the research report; its 200 ms matched replay is included here.",
+  "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+  "research_patch_sha256": "0d266b014b7ad52daf0c3bd8d15436282b6ced6dbb820dec2c0153986a9e9cf1",
+  "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+  "files": [
+    {
+      "file": "default-100ms/urban-short-turn-loop-nominal-001/paired.json",
+      "bytes": 19376111,
+      "sha256": "a6659ee3d80a47fa4d9384a4888bffbb0144ffee5d07c4adf389dbe1a7aeb975",
+      "navigation_epochs": 16115
+    },
+    {
+      "file": "default-100ms/urban-short-turn-loop-nominal-001/paired.csv",
+      "bytes": 4459364,
+      "sha256": "17a89f04f28a7197c0b811ccaa6d6ee556eb2f4f42d64b41015f385e3612f02d",
+      "navigation_epochs": 16115
+    },
+    {
+      "file": "default-100ms/urban-short-turn-loop-nominal-002/paired.json",
+      "bytes": 21963562,
+      "sha256": "d90e7c41ab3f61ddd5cbd176823b78a7062367155de38a690475eb77acd854a4",
+      "navigation_epochs": 18257
+    },
+    {
+      "file": "default-100ms/urban-short-turn-loop-nominal-002/paired.csv",
+      "bytes": 5052456,
+      "sha256": "9fbbae7f7d5fd9336629dd4eb5d48f5cedee235bb2beea07435b77fd254205b6",
+      "navigation_epochs": 18257
+    },
+    {
+      "file": "default-100ms/urban-stop-go-tight-turns-nominal-001/paired.json",
+      "bytes": 63305797,
+      "sha256": "29be93c9a4c7aa2fdbbc7f79dcc09014ebb5fe9ff024c1a67d18840109506b1c",
+      "navigation_epochs": 52641
+    },
+    {
+      "file": "default-100ms/urban-stop-go-tight-turns-nominal-001/paired.csv",
+      "bytes": 14614440,
+      "sha256": "b69478147fcdec7388cbe92a00ff3668cc525e335d8084398b51ecb1e73c8067",
+      "navigation_epochs": 52641
+    },
+    {
+      "file": "default-100ms/covered-parking-urban-drive-gnss-outage-001/paired.json",
+      "bytes": 239642582,
+      "sha256": "3003de2f720149fdf225ebfa48fe07550e42f8f4bf1a50475aa350ca25727d79",
+      "navigation_epochs": 201718
+    },
+    {
+      "file": "default-100ms/covered-parking-urban-drive-gnss-outage-001/paired.csv",
+      "bytes": 56027198,
+      "sha256": "22a6761d2b214486f353b5d5b9b2e565d1ee06c35e604a5eedb1d49cc51d14fd",
+      "navigation_epochs": 201718
+    },
+    {
+      "file": "phone-200ms/ios-mixed-road-drive-001/paired.json",
+      "bytes": 74952984,
+      "sha256": "0fc62e4a64c9a69c0cf2675fc9deb585ce3717a88d5de8402df52482e330d622",
+      "navigation_epochs": 64645
+    },
+    {
+      "file": "phone-200ms/ios-mixed-road-drive-001/paired.csv",
+      "bytes": 15467546,
+      "sha256": "11d4f0334690f8cdcfef7047e788d00b452887fc356493efd21a2eb95db87297",
+      "navigation_epochs": 64645
+    }
+  ]
+}

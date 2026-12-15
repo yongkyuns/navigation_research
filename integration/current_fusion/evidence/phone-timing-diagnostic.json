@@ -1,0 +1,9 @@
+{
+  "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+  "profile": "FusionTuningConfig::default(); create_filter(None)",
+  "diagnostic_source_sha256": "9641e236921bd00b2cca422a20de5d8f578bc9b9e975689e5ef669536a52c347",
+  "result_exit_code": 1,
+  "source_and_recording_modified": false,
+  "binary_linkage": "Existing current-control target/release/deps rlibs, compiled with rustc +1.90.0 --edition 2024 -C opt-level=3; no estimator implementation copied",
+  "log": "/workspace/scratch/77ce5b36dd89/navigation_research/runs/current-preflight/phone-timing-diagnostic.log"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "current-fusion-cases-v1",
+  "cases": [
+    {"dataset": "urban-short-turn-loop-nominal-001", "purpose": "Historical short-turn comparison", "reference_windows_s": []},
+    {"dataset": "urban-short-turn-loop-nominal-002", "purpose": "Historical short-turn comparison", "reference_windows_s": []},
+    {"dataset": "urban-stop-go-tight-turns-nominal-001", "purpose": "Historical stop-go and intersection comparison", "reference_windows_s": []},
+    {"dataset": "ios-mixed-road-drive-001", "purpose": "Historical phone recording; no reference position", "reference_windows_s": []},
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "purpose": "Expanded geographic coverage and natural GNSS outages",
+      "reference_windows_s": [[1122.5, 1250.0], [1447.0, 1506.0]]
+    }
+  ]
+}
