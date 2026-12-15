@@ -1,0 +1,74 @@
+{
+  "schema": "road-residual-inputs-v1",
+  "upstream_repository": "yongkyuns/imu_gnss_fusion",
+  "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+  "research_base": "361c2cf21564d4b6ad962dc3cf18f8c547e81034",
+  "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+  "datasets": [
+    {
+      "dataset": "urban-short-turn-loop-nominal-001",
+      "reference": {
+        "source_path": "web/datasets/urban-short-turn-loop-nominal-001/reference_position.csv.gz",
+        "git_blob_sha": "0d63f550184feeb837580e54e8372eafc390efa7",
+        "sha256": "53d871801d686ee053ee1f22e4e79785afc154ae96dc98629a53058e9e9041e5",
+        "bytes": 141003
+      },
+      "manifest": {
+        "source_path": "web/datasets/urban-short-turn-loop-nominal-001/manifest.json",
+        "git_blob_sha": "687603e649103a09f07abe5b19d2b48d0c10cea7",
+        "sha256": "edc26371d7298265ff1d20e3cb263d581e05f667012122fda7adfccf403d27f7",
+        "bytes": 3455
+      }
+    },
+    {
+      "dataset": "urban-short-turn-loop-nominal-002",
+      "reference": {
+        "source_path": "web/datasets/urban-short-turn-loop-nominal-002/reference_position.csv.gz",
+        "git_blob_sha": "db34f57f95e816ca6f4d8ecced5494322ac4b63c",
+        "sha256": "f8d9d8e19ab821a8957c9b34e610ee7820326ab67f109c0f6896f9aff3b7b1a2",
+        "bytes": 155080
+      },
+      "manifest": {
+        "source_path": "web/datasets/urban-short-turn-loop-nominal-002/manifest.json",
+        "git_blob_sha": "34a5a613f72a098f5d4ab706951ee5b9b68288fe",
+        "sha256": "20c6a083bb8b9497c49344e863c7eac9ce133a77a82b62c1e75af1cb607e098c",
+        "bytes": 3450
+      }
+    },
+    {
+      "dataset": "urban-stop-go-tight-turns-nominal-001",
+      "reference": {
+        "source_path": "web/datasets/urban-stop-go-tight-turns-nominal-001/reference_position.csv.gz",
+        "git_blob_sha": "a53925ddc81ab250f56941e93a6fa1a69f0f1247",
+        "sha256": "581c48de45431b2c638c1d9b8111e8e754795fba20a609c548256ba6f2165e2b",
+        "bytes": 324164
+      },
+      "manifest": {
+        "source_path": "web/datasets/urban-stop-go-tight-turns-nominal-001/manifest.json",
+        "git_blob_sha": "2da2851c50b71d8fd09e5ce61d4b1b52a78b5c52",
+        "sha256": "8724cbdb8d5ead4baf717a21687db1e5f155a87b9204d0251f725656323d335b",
+        "bytes": 3469
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "reference": {
+        "source_path": "web/datasets/covered-parking-urban-drive-gnss-outage-001/reference_position.csv.gz",
+        "git_blob_sha": "6079ff9d3ef5329ba681beecfebc7d35f6f235d9",
+        "sha256": "b2a58d5508fff6dd5df725af8bfa3196e8e9939dd63f5558230344499be7e289",
+        "bytes": 1574513
+      },
+      "manifest": {
+        "source_path": "web/datasets/covered-parking-urban-drive-gnss-outage-001/manifest.json",
+        "git_blob_sha": "9a2dfc8347c6a256e97dd9e734627547ef2e1e35",
+        "sha256": "8c21098a86cf21a966cbd2173d4a8d232d7531fdb1a3c57ab2b6b92ae1f92d66",
+        "bytes": 3490
+      }
+    }
+  ],
+  "excluded_existing_case": {
+    "dataset": "ios-mixed-road-drive-001",
+    "reason": "No reference_position file"
+  },
+  "reference_accuracy_and_independence_qualified": false
+}

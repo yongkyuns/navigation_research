@@ -1,0 +1,59 @@
+{
+  "schema": "road-residual-artifacts-v1",
+  "files": {
+    "README.md": {
+      "bytes": 3044,
+      "sha256": "eacaf7248797e43be702d8fe46fd94cfc6b46cd31915005770cc885acd2e45b8"
+    },
+    "association-counterexamples.json": {
+      "bytes": 3747,
+      "sha256": "0d9b7cd9e84a527c53db4d6ef19a596e40fc190c4aa7c9c98ef7153569d043bd"
+    },
+    "cell-visits-nearest-agreement.jsonl.gz": {
+      "bytes": 202623,
+      "sha256": "d06ff80b44078b63d74a61a232f6500a55855c5b28500ee37d91c451f4bf919f"
+    },
+    "cell-visits.jsonl.gz": {
+      "bytes": 230493,
+      "sha256": "6ef70f81f3117a952e82e265ee72c286f02fd2cb493a4c878599569d9f6fae54"
+    },
+    "covered-parking-urban-drive-gnss-outage-001.jsonl.gz": {
+      "bytes": 10461983,
+      "sha256": "6f9a2fca416ca03756097e13207e5e3cff02243e9f9eb9e16d5d92b61d1b8464"
+    },
+    "residual-study.png": {
+      "bytes": 361558,
+      "sha256": "f43d3c96f0baf8c124f8851db8481d41751aa8cd9fe21d219f70421037282858"
+    },
+    "residual-study.svg": {
+      "bytes": 212465,
+      "sha256": "b0fd5ec4dc801f3c3991d566dbbd2ade65289f4bb502f5442ccf232c9330c3e0"
+    },
+    "summary.json.gz": {
+      "bytes": 580177,
+      "sha256": "98bf8897b7cb933b0db5fb0da19e1f5b556f904e2da73dde129cad48dcb67a71"
+    },
+    "urban-short-turn-loop-nominal-001.jsonl.gz": {
+      "bytes": 820772,
+      "sha256": "233b5353be66ffdf602777e61b25ff1098f26cf3349b8cda5e11cbfa5e295c36"
+    },
+    "urban-short-turn-loop-nominal-002.jsonl.gz": {
+      "bytes": 831338,
+      "sha256": "0c23deb3d653b007bfbfdb873b9f70adefe44a7babd78a5b031872221a2f7b04"
+    },
+    "urban-stop-go-tight-turns-nominal-001.jsonl.gz": {
+      "bytes": 2005663,
+      "sha256": "0f0d2eaca37d098f08f79d876a1b05429eed50519e9d5597408d20b491e1e55f"
+    },
+    "validation.log": {
+      "bytes": 13183,
+      "sha256": "05c6065920467107d0546780d17b29aba9730987ed92f3341ac505eeb7424d56"
+    }
+  },
+  "figure_source_sha256": "8c584a2b64da91547d48f910c8f64e840a5e2d15d6b528d9c9544e275d2d94be",
+  "figure_runtime": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5"
+  },
+  "summary_uncompressed_sha256": "80ea6cbc1760d615b0dc486687d3e0b223d7114741d93d3c3df931777f2f1d3f"
+}

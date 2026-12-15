@@ -16,6 +16,12 @@ comparisons and an independently checked consistency lab. It is a separate
 patch layer, with its own [executed report](benchmark/REPORT.md); the POC results
 and patch below remain preserved.
 
+The [residual study](residuals/README.md) examines full reference-to-map lateral
+residuals, physical-cell revisits, spatial differences and guarded explanatory
+mean models. Its [executed report](residuals/REPORT.md) keeps association selection,
+travel direction and unqualified reference error explicit before changing a
+navigation uncertainty model.
+
 ## Source boundary
 
 [`upstream.json`](upstream.json) pins upstream commit

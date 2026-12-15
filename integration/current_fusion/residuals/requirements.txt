@@ -1,0 +1,4 @@
+# Host research only; no embedded dependencies.
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
