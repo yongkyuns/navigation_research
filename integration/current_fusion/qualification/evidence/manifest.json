@@ -1,0 +1,29 @@
+{
+  "source_run": "runs/reference-road-qualification",
+  "files": {
+    "review-intervals.jsonl.gz": {
+      "bytes": 25802,
+      "sha256": "c9c7bb091c689f1972965239e9b4a54281b0128d820f27febf109f282e7830cd"
+    },
+    "summary.json": {
+      "bytes": 47356,
+      "sha256": "ef477e6f51e0426ed5439f267d4ff8790da631712c4479a20654241620fcb45b"
+    },
+    "urban-short-turn-loop-nominal-001-receiver-fields.jsonl.gz": {
+      "bytes": 283379,
+      "sha256": "b5ac765610047925e3e7a056bc7be7757406e363549e84062d9b9ef4f88fccc2"
+    },
+    "urban-short-turn-loop-nominal-002-receiver-fields.jsonl.gz": {
+      "bytes": 306454,
+      "sha256": "a1302cbbc993fb4557ab81bbbcd9294100b5fd725fe72e4a9f930c271bdf65c7"
+    },
+    "urban-stop-go-tight-turns-nominal-001-receiver-fields.jsonl.gz": {
+      "bytes": 730280,
+      "sha256": "90dd492858491577573fedc07d523ba16e671bbe5c09d2f2f1123b7f04875071"
+    },
+    "validation.log": {
+      "bytes": 17807,
+      "sha256": "c46cd728b3b163fc7711ef73de03b0dadaea5cc226cdf3acad3a8aa8786b538c"
+    }
+  }
+}

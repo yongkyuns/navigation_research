@@ -1,0 +1,67 @@
+{
+  "schema": "reference-road-qualification-sources-v1",
+  "research_base": "1ee743dbcb51b231a5f6d0065b0301913d26e451",
+  "upstream_repository": "yongkyuns/imu_gnss_fusion",
+  "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+  "retained_files": {
+    "residuals/inputs.json": "96b46b09238e5465b4cc72025d582684c93dc3e990b3e8f0fcc24730a2110c4d",
+    "residuals/evidence/manifest.json": "e70f31e30467b2b472713807f1530a3a6eda95719e31eee60c1a200dcfe1784a",
+    "cases.json": "1b48e16cdcc6c7f7ff3bd3296bfcedeec337257885deb067990d40d037874d98",
+    "maps/osm-roads.json.gz": "c87a2ff264dc1981eb6ebd0230f3c25120f8b680dc0234b1bac5e3bd1861ba83",
+    "maps/provenance.json": "88a3970ced477a6a396c512da2d698633a9aded209507f1e4242104a673f0472"
+  },
+  "raw_archive": {
+    "url": "https://github.com/yongkyuns/imu_gnss_fusion/releases/download/sf-baseline-data-v1/logger-data.tar.gz",
+    "bytes": 169259580,
+    "sha256": "865d0721855d85da63c76794623025ba3bf9fd5ae0674ec15a68dccccd896747",
+    "examined_bin_members": 39,
+    "publication_date": "2026-04-01",
+    "publication_date_is_capture_time": false
+  },
+  "datasets": [
+    {
+      "dataset": "urban-short-turn-loop-nominal-001",
+      "member": "data/ubx_raw_20260312_170548.bin",
+      "bytes": 4069640,
+      "sha256": "53725397ece763c09efb2a3548d5b7f4a6a9530a2a5d0f70ebc29d8247a5b0a2"
+    },
+    {
+      "dataset": "urban-short-turn-loop-nominal-002",
+      "member": "data/ubx_raw_20260312_170901.bin",
+      "bytes": 4366740,
+      "sha256": "16125301a8c5c1f036df2bb003749943b3d0b2f80c1b5c12c820b56c4520fe8f"
+    },
+    {
+      "dataset": "urban-stop-go-tight-turns-nominal-001",
+      "member": "data/ubx_raw_20260326_221113.bin",
+      "bytes": 12066396,
+      "sha256": "7954090bf35f2b20b8575fd8fb401f5b935b6d8907fb645d52cfa32b0db70331"
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "member": null,
+      "source_status": "No matched raw source in the examined public release and repository history"
+    }
+  ],
+  "independent_membership_evidence": [],
+  "source_history": {
+    "generic_export_commit": "1cf605fc78cb66425ca7a1eddf03772fe26f2018",
+    "generic_export_parent": "760f474e12c967fbaa58845c29b93baa1650d998",
+    "examined_ubx_input_converter_revision": "ea550140bc8730da500df72acc22273ddc59dac4",
+    "examined_ubx_input_converter_paths": [
+      "sim/src/bin/convert_ubx_to_generic_replay.rs",
+      "sim/src/datasets/ubx_replay.rs",
+      "sim/src/ubxlog.rs",
+      "sim/src/visualizer/pipeline/tag_time.rs",
+      "sim/src/visualizer/pipeline/timebase.rs"
+    ],
+    "original_reference_exporter_recovered": false,
+    "scope": "Numerical field reconstruction from verified raw bytes is separate from recovering original export commands."
+  },
+  "protocol_references": [
+    "https://content.u-blox.com/sites/default/files/documents/u-blox-F9-HPS-1.40_InterfaceDescription_UBXDOC-963802114-13138.pdf",
+    "https://content.u-blox.com/sites/default/files/documents/M9-ADR-5.15_InterfaceDescription_UBX-22037101.pdf"
+  ],
+  "membership_search_scope": "Tracked research repository files and selected upstream dataset manifests/source history; no supplied independent timed road labels, route video or surveyed trajectory found",
+  "qualification_boundary": "Byte identity and numerical channel reconstruction do not establish sensor independence, calibrated reference covariance, surveyed road membership or true off-map travel."
+}

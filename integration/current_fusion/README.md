@@ -22,6 +22,11 @@ mean models. Its [executed report](residuals/REPORT.md) keeps association select
 travel direction and unqualified reference error explicit before changing a
 navigation uncertainty model.
 
+The [reference and road evidence audit](qualification/README.md) reconstructs
+three recordings from their pinned raw receiver messages and makes the exported
+accuracy-field scaling explicit. It retains unresolved parking provenance and
+road membership as separate limits on covariance and map-error conclusions.
+
 ## Source boundary
 
 [`upstream.json`](upstream.json) pins upstream commit
