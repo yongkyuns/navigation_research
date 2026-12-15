@@ -1,0 +1,61 @@
+name: Qualify causal road-aiding benchmark
+on:
+  pull_request:
+    paths: ['integration/current_fusion/**', '.github/workflows/qualify-road-benchmark.yml']
+  push:
+    branches: [main]
+    paths: ['integration/current_fusion/**', '.github/workflows/qualify-road-benchmark.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: yongkyuns/imu_gnss_fusion
+          ref: 54c46be42e56a877b046d8de00d6f52f7c27682b
+          path: .cache/upstream
+          persist-credentials: false
+      - name: Install the pinned research tools
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r integration/current_fusion/requirements-benchmark.txt
+          sudo apt-get update
+          sudo apt-get install -y pkg-config mesa-vulkan-drivers
+          rustup toolchain install 1.90.0 --profile minimal --component rustfmt --target wasm32-unknown-unknown
+          rustup default 1.90.0
+      - name: Check labels, actual Leuven behavior and conditional moments
+        run: |
+          .venv/bin/python -m unittest discover -s integration/current_fusion/tests -v
+          .venv/bin/python -m unittest discover -s integration/current_fusion/benchmark/tests -v
+      - name: Prepare the separate benchmark layer
+        run: .venv/bin/python integration/current_fusion/benchmark/build.py --upstream .cache/upstream --output .cache/benchmark
+      - name: Verify native timing, label gates and shared build
+        working-directory: .cache/benchmark
+        run: |
+          cargo fmt --all -- --check
+          cargo test --release --locked -p fusion_tools --lib
+          cargo test --release --locked -p fusion_tools --test visualizer_replay_equivalence
+          cargo check --locked -p fusion_tools --bin visualizer --features portable-math --target wasm32-unknown-unknown
+      - name: Run the reproducible benchmark and native equation check
+        run: |
+          .venv/bin/python integration/current_fusion/benchmark/run.py \
+            --build .cache/benchmark --output runs/road-benchmark \
+            --case outdoor_15s --trials 1024
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: road-benchmark-${{ github.run_id }}
+          path: |
+            runs/road-benchmark
+            !runs/road-benchmark/bin/**
+          retention-days: 30
+          if-no-files-found: warn

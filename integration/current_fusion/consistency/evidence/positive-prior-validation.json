@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "rows": 51,
+  "scenario_rows": {
+    "single_offset_interval": 1,
+    "shared_translation_straight": 16,
+    "shared_translation_turn": 16,
+    "persistent_cell_revisit": 16,
+    "rejected_far": 1,
+    "uninformative_wide": 1
+  },
+  "statuses": {
+    "Applied": 34,
+    "DuplicateCell": 15,
+    "InconsistentCorridor": 1,
+    "NoInformation": 1
+  },
+  "maximum_mean_difference_m": 4.354330762623704e-08,
+  "maximum_covariance_difference_m2": 4.7417185733422684e-07,
+  "tolerance": {
+    "absolute": 1e-05,
+    "relative": 2e-06
+  },
+  "reference": "Independent physical-unit Simpson integration and zero-map-gain Joseph form",
+  "scope": "Actual public-API position/map subblocks, not full navigation coverage",
+  "validation_context": {
+    "compiler": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+    "target": "x86_64-linux",
+    "profile": "release",
+    "instrumented_library": false,
+    "probe_sha256": "c097f921140598eeb2a50e7b9f4bb3b9c2e1262b832a5135e526c8700ddd0f91",
+    "native_source_sha256": {
+      "sensor_fusion/src/research_road.rs": "f1d8714fcf824de4ea66c48d270cfb0eae7916b45651df2e10e5f075698a26b4",
+      "sensor_fusion/src/navigation/dense.rs": "1fd4f99141e9d37da6e0e80e907b26f691ef1856150bdbe7b1fda18919ca8cdd",
+      "sensor_fusion/src/navigation/filter.rs": "717ce8283e68ed3a221acfae8a54e21566437e71dfaab8ebb24ddf1e55f6fc3e",
+      "sensor_fusion/src/fusion_types.rs": "f2a7a21e1cf22f79c3c20fbaf45197444f7e9d5aee6910bd998e2291929f710e"
+    },
+    "independent_checker_sha256": "d3f6ede3f4fc2808610c4470c05785d87b52d0d32d2fa77c07e9615a73a9d3bd",
+    "native_trace_sha256": "48f0641e818cd7fc6ca4e3feae0031fc6fb16e2f59ab068f09e3751a00830a22",
+    "executable_sha256": "68278e3f0551cd78aa7fd167b4ef074aba1aedca2c23d08e4609fed0049987e2",
+    "help_check_passed": true,
+    "invalid_argument_exit_codes": [
+      2,
+      2,
+      2
+    ]
+  }
+}

@@ -10,6 +10,12 @@ See the [executed comparison](REPORT.md) for measured results, exact baseline
 checks, the phone timing-profile exception, and the limits of available parking
 geometry.
 
+The follow-up [causal benchmark](benchmark/README.md) adds fixed outdoor outages,
+provisional supplied-road diagnostics, actual incremental/offline Leuven
+comparisons and an independently checked consistency lab. It is a separate
+patch layer, with its own [executed report](benchmark/REPORT.md); the POC results
+and patch below remain preserved.
+
 ## Source boundary
 
 [`upstream.json`](upstream.json) pins upstream commit

@@ -1,0 +1,65 @@
+[
+  {
+    "name": "fmt",
+    "command": [
+      "/home/agent/.cargo/bin/cargo",
+      "+1.90.0",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "returncode": 0,
+    "wall_seconds": 0.7140480419984669
+  },
+  {
+    "name": "native-lib",
+    "command": [
+      "/home/agent/.cargo/bin/cargo",
+      "+1.90.0",
+      "test",
+      "--release",
+      "--locked",
+      "-p",
+      "fusion_tools",
+      "--lib"
+    ],
+    "returncode": 0,
+    "wall_seconds": 21.08658350100086
+  },
+  {
+    "name": "replay-equivalence",
+    "command": [
+      "/home/agent/.cargo/bin/cargo",
+      "+1.90.0",
+      "test",
+      "--release",
+      "--locked",
+      "-p",
+      "fusion_tools",
+      "--test",
+      "visualizer_replay_equivalence"
+    ],
+    "returncode": 0,
+    "wall_seconds": 12.916782472002524
+  },
+  {
+    "name": "wasm",
+    "command": [
+      "/home/agent/.cargo/bin/cargo",
+      "+1.90.0",
+      "check",
+      "--locked",
+      "-p",
+      "fusion_tools",
+      "--bin",
+      "visualizer",
+      "--features",
+      "portable-math",
+      "--target",
+      "wasm32-unknown-unknown"
+    ],
+    "returncode": 0,
+    "wall_seconds": 56.514553218999936
+  }
+]

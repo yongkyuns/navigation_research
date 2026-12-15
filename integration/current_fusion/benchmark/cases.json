@@ -1,0 +1,70 @@
+{
+  "schema": "road-benchmark-cases-v1",
+  "selection": "Outage durations and outdoor windows fixed from map/reference support before running benchmark estimators; no parameter selection from outcome. The 30s and 60s cases overlap and are not independent trials.",
+  "cases": [
+    {
+      "name": "outdoor_15s",
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "mask_s": [
+        160,
+        175
+      ],
+      "until_s": 200,
+      "labels": "labels/parking_reference_diagnostic.json",
+      "label_kind": "provisional_reference_diagnostic",
+      "reference_label_samples": 29,
+      "reference_supported_samples": 29,
+      "supported_label_duration_s": 14.188000000000017,
+      "supported_label_fraction": 0.9458666666666677,
+      "max_navigation_gap_s": 0.05
+    },
+    {
+      "name": "outdoor_30s",
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "mask_s": [
+        180,
+        210
+      ],
+      "until_s": 240,
+      "labels": "labels/parking_reference_diagnostic.json",
+      "label_kind": "provisional_reference_diagnostic",
+      "reference_label_samples": 57,
+      "reference_supported_samples": 57,
+      "supported_label_duration_s": 28.403999999999996,
+      "supported_label_fraction": 0.9467999999999999,
+      "max_navigation_gap_s": 0.05
+    },
+    {
+      "name": "outdoor_60s",
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "mask_s": [
+        180,
+        240
+      ],
+      "until_s": 270,
+      "labels": "labels/parking_reference_diagnostic.json",
+      "label_kind": "provisional_reference_diagnostic",
+      "reference_label_samples": 114,
+      "reference_supported_samples": 96,
+      "supported_label_duration_s": 48.22200000000001,
+      "supported_label_fraction": 0.8037000000000002,
+      "max_navigation_gap_s": 0.05
+    },
+    {
+      "name": "outdoor_120s",
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "mask_s": [
+        700,
+        820
+      ],
+      "until_s": 850,
+      "labels": "labels/parking_reference_diagnostic.json",
+      "label_kind": "provisional_reference_diagnostic",
+      "reference_label_samples": 227,
+      "reference_supported_samples": 134,
+      "supported_label_duration_s": 67.144,
+      "supported_label_fraction": 0.5595333333333333,
+      "max_navigation_gap_s": 0.05
+    }
+  ]
+}
