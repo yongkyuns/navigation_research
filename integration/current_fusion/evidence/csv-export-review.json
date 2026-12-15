@@ -1,0 +1,755 @@
+{
+  "schema": "current-fusion-csv-export-review-v1",
+  "complete": true,
+  "passed": true,
+  "prior_runs_archive": {
+    "file": ".cache/review-before-csv-fix.zip",
+    "bytes": 670704937,
+    "sha256": "1f59ff34d7f558bd6c0ecbef25643ff16c7f38e77c045291d2052d5e08628721"
+  },
+  "method": "SHA-256 comparison of all arm JSON and successful baseline bitstreams; streaming comparison of every CSV row and column; exact-epoch CSV/JSON update-event and status-count checks.",
+  "scope": "Only stale forward-filled corridor_status values may be removed from CSV rows. Navigation states, associations, JSON update events, metrics, input files, physical profiles and the expected default phone rejection must remain unchanged.",
+  "empty_status_key": "The empty string in CSV status counts denotes a navigation row with no road-update event.",
+  "summary_comparisons": [
+    {
+      "profile": "default-100ms",
+      "old_run": "current-fusion-full-history",
+      "new_run": "runs/current-fusion-csv-review",
+      "old_summary_sha256": "3495a3bff39abbc25d90b70b2bd9e55e24249e51ff0358524c55f151e93ed8b4",
+      "new_summary_sha256": "745ea9926e967c46050b5136833184e8fe830588f0f478c74c6f5117737063c4",
+      "old_source": {
+        "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+        "research_patch_sha256": "0d266b014b7ad52daf0c3bd8d15436282b6ced6dbb820dec2c0153986a9e9cf1",
+        "research_source_tree": "5d2fc8165a2d34d2134f5ad367534fbf10aa4db3",
+        "control_source_tree": "36bb9447278fc88b1fee9942b40c6cfa35f38632",
+        "evaluator_sha256": "318e290cbcfc707872092429b307e341aed76e64fbe51749984d2d2fb27f53cc",
+        "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8"
+      },
+      "new_source": {
+        "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+        "research_patch_sha256": "79327f1c971446bee5b924152dbe1bd50944baf758d5f4ae1e1167b67850e680",
+        "research_source_tree": "7060d835ebc77876be0c3700580e2dc4823dd981",
+        "control_source_tree": "36bb9447278fc88b1fee9942b40c6cfa35f38632",
+        "evaluator_sha256": "1ea68a78694c630e7bdd417eda601965020e86d11b19ba642eacb84f95216342",
+        "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8"
+      },
+      "qualification_passed_before_and_after": false,
+      "all_case_fields_except_execution_times_identical": true,
+      "cases": [
+        {
+          "dataset": "urban-short-turn-loop-nominal-001",
+          "qualification_passed": true,
+          "input_hashes_identical": true,
+          "metrics_checks_settings_windows_identical": true,
+          "command_outcomes_identical": true
+        },
+        {
+          "dataset": "urban-short-turn-loop-nominal-002",
+          "qualification_passed": true,
+          "input_hashes_identical": true,
+          "metrics_checks_settings_windows_identical": true,
+          "command_outcomes_identical": true
+        },
+        {
+          "dataset": "urban-stop-go-tight-turns-nominal-001",
+          "qualification_passed": true,
+          "input_hashes_identical": true,
+          "metrics_checks_settings_windows_identical": true,
+          "command_outcomes_identical": true
+        },
+        {
+          "dataset": "ios-mixed-road-drive-001",
+          "qualification_passed": false,
+          "input_hashes_identical": true,
+          "metrics_checks_settings_windows_identical": true,
+          "command_outcomes_identical": true
+        },
+        {
+          "dataset": "covered-parking-urban-drive-gnss-outage-001",
+          "qualification_passed": true,
+          "input_hashes_identical": true,
+          "metrics_checks_settings_windows_identical": true,
+          "command_outcomes_identical": true
+        }
+      ]
+    },
+    {
+      "profile": "phone-200ms",
+      "old_run": "phone-buffer-200ms",
+      "new_run": "runs/phone-buffer-200ms-csv-review",
+      "old_summary_sha256": "a1d8ca4f4e22532940e7ebbed49c993c20eef8d39f591d9346b0d4373c05c0ca",
+      "new_summary_sha256": "80391868f0f5cd40b009e4b6d6056b26dd97c629c9e2fa061b7f3a7e9f09769e",
+      "old_source": {
+        "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+        "research_patch_sha256": "0d266b014b7ad52daf0c3bd8d15436282b6ced6dbb820dec2c0153986a9e9cf1",
+        "research_source_tree": "5d2fc8165a2d34d2134f5ad367534fbf10aa4db3",
+        "control_source_tree": "36bb9447278fc88b1fee9942b40c6cfa35f38632",
+        "evaluator_sha256": "318e290cbcfc707872092429b307e341aed76e64fbe51749984d2d2fb27f53cc",
+        "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8"
+      },
+      "new_source": {
+        "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+        "research_patch_sha256": "79327f1c971446bee5b924152dbe1bd50944baf758d5f4ae1e1167b67850e680",
+        "research_source_tree": "7060d835ebc77876be0c3700580e2dc4823dd981",
+        "control_source_tree": "36bb9447278fc88b1fee9942b40c6cfa35f38632",
+        "evaluator_sha256": "1ea68a78694c630e7bdd417eda601965020e86d11b19ba642eacb84f95216342",
+        "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+        "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8"
+      },
+      "qualification_passed_before_and_after": true,
+      "all_case_fields_except_execution_times_identical": true,
+      "cases": [
+        {
+          "dataset": "ios-mixed-road-drive-001",
+          "qualification_passed": true,
+          "input_hashes_identical": true,
+          "metrics_checks_settings_windows_identical": true,
+          "command_outcomes_identical": true
+        }
+      ]
+    }
+  ],
+  "arm_comparisons": [
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-short-turn-loop-nominal-001",
+      "arm": "none",
+      "json": {
+        "old_sha256": "16ab09c9262dba141d7e970e6765051ab18f0f04467ee00b7412690b35e05c96",
+        "new_sha256": "16ab09c9262dba141d7e970e6765051ab18f0f04467ee00b7412690b35e05c96",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "9b56ce252584f5a8c38aba96d12a396002e39f05aa7b09942e76caa77db4afb1",
+        "new_sha256": "9b56ce252584f5a8c38aba96d12a396002e39f05aa7b09942e76caa77db4afb1",
+        "rows_compared": 16115,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 0,
+        "old_csv_status_counts": {
+          "": 16115
+        },
+        "new_csv_status_counts": {
+          "": 16115
+        },
+        "json_update_status_counts": {},
+        "reference_windows": []
+      }
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-short-turn-loop-nominal-001",
+      "arm": "observe",
+      "json": {
+        "old_sha256": "7e65c572ce3367c7c0ce6eee3ef3cf5cf123fa2a9cfe6146a9ec9e4c1f8c3afd",
+        "new_sha256": "7e65c572ce3367c7c0ce6eee3ef3cf5cf123fa2a9cfe6146a9ec9e4c1f8c3afd",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "23eef6c7d5f77465da46fad6b78c71e12e4682f8e8eeb0da880d3a0c69127e75",
+        "new_sha256": "23eef6c7d5f77465da46fad6b78c71e12e4682f8e8eeb0da880d3a0c69127e75",
+        "rows_compared": 16115,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 0,
+        "old_csv_status_counts": {
+          "": 16115
+        },
+        "new_csv_status_counts": {
+          "": 16115
+        },
+        "json_update_status_counts": {},
+        "reference_windows": []
+      }
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-short-turn-loop-nominal-001",
+      "arm": "assist",
+      "json": {
+        "old_sha256": "a6659ee3d80a47fa4d9384a4888bffbb0144ffee5d07c4adf389dbe1a7aeb975",
+        "new_sha256": "a6659ee3d80a47fa4d9384a4888bffbb0144ffee5d07c4adf389dbe1a7aeb975",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "17a89f04f28a7197c0b811ccaa6d6ee556eb2f4f42d64b41015f385e3612f02d",
+        "new_sha256": "5b1bc76c31e6db0ae989ea5c8438d79cdd46d5e4a909d9cd621c6706096455e0",
+        "rows_compared": 16115,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 14395,
+        "old_csv_status_counts": {
+          "": 120,
+          "Applied": 1570,
+          "DuplicateCell": 14425
+        },
+        "new_csv_status_counts": {
+          "": 14515,
+          "Applied": 157,
+          "DuplicateCell": 1443
+        },
+        "json_update_status_counts": {
+          "Applied": 157,
+          "DuplicateCell": 1443
+        },
+        "reference_windows": []
+      }
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-short-turn-loop-nominal-002",
+      "arm": "none",
+      "json": {
+        "old_sha256": "632273304a4c88ac40d6172221fda81035fcce2efc60c3e9c7ae71e8e8cb17b8",
+        "new_sha256": "632273304a4c88ac40d6172221fda81035fcce2efc60c3e9c7ae71e8e8cb17b8",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "7dc05507e46a18126b28fd69beefa4ee9288d667805a21a3804ae3ade17f5929",
+        "new_sha256": "7dc05507e46a18126b28fd69beefa4ee9288d667805a21a3804ae3ade17f5929",
+        "rows_compared": 18257,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 0,
+        "old_csv_status_counts": {
+          "": 18257
+        },
+        "new_csv_status_counts": {
+          "": 18257
+        },
+        "json_update_status_counts": {},
+        "reference_windows": []
+      }
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-short-turn-loop-nominal-002",
+      "arm": "observe",
+      "json": {
+        "old_sha256": "22a59c9df4b0ac3b08eaa25741e6d1200b4fae2dbcd535f4044b1503e6e4d8c6",
+        "new_sha256": "22a59c9df4b0ac3b08eaa25741e6d1200b4fae2dbcd535f4044b1503e6e4d8c6",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "61583b2025edfea7c4c9607ee94b4d0fc883687a92defaadabc2c5e4845398d3",
+        "new_sha256": "61583b2025edfea7c4c9607ee94b4d0fc883687a92defaadabc2c5e4845398d3",
+        "rows_compared": 18257,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 0,
+        "old_csv_status_counts": {
+          "": 18257
+        },
+        "new_csv_status_counts": {
+          "": 18257
+        },
+        "json_update_status_counts": {},
+        "reference_windows": []
+      }
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-short-turn-loop-nominal-002",
+      "arm": "assist",
+      "json": {
+        "old_sha256": "d90e7c41ab3f61ddd5cbd176823b78a7062367155de38a690475eb77acd854a4",
+        "new_sha256": "d90e7c41ab3f61ddd5cbd176823b78a7062367155de38a690475eb77acd854a4",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "9fbbae7f7d5fd9336629dd4eb5d48f5cedee235bb2beea07435b77fd254205b6",
+        "new_sha256": "b469db6bf164ff03ce5b0fb465dfe33b03ae28e7cd8912cf5a87cc7099238273",
+        "rows_compared": 18257,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 16314,
+        "old_csv_status_counts": {
+          "": 130,
+          "Applied": 1470,
+          "DuplicateCell": 16657
+        },
+        "new_csv_status_counts": {
+          "": 16444,
+          "Applied": 147,
+          "DuplicateCell": 1666
+        },
+        "json_update_status_counts": {
+          "Applied": 147,
+          "DuplicateCell": 1666
+        },
+        "reference_windows": []
+      }
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-stop-go-tight-turns-nominal-001",
+      "arm": "none",
+      "json": {
+        "old_sha256": "32dc72360c08b821c2dcf0c936a4325bf10cc73d1788aea2abddb51059c8211f",
+        "new_sha256": "32dc72360c08b821c2dcf0c936a4325bf10cc73d1788aea2abddb51059c8211f",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "fdd1d8f25821a97c879666b75b4727c8cf2cc9f9e5d99f1483d3d19518e7ae8e",
+        "new_sha256": "fdd1d8f25821a97c879666b75b4727c8cf2cc9f9e5d99f1483d3d19518e7ae8e",
+        "rows_compared": 52641,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 0,
+        "old_csv_status_counts": {
+          "": 52641
+        },
+        "new_csv_status_counts": {
+          "": 52641
+        },
+        "json_update_status_counts": {},
+        "reference_windows": []
+      }
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-stop-go-tight-turns-nominal-001",
+      "arm": "observe",
+      "json": {
+        "old_sha256": "3ecd2cd3604d651e72f32ef5c2520067440920d91e377b7c13a81c6292dbe2b0",
+        "new_sha256": "3ecd2cd3604d651e72f32ef5c2520067440920d91e377b7c13a81c6292dbe2b0",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "2b56f4a1a040b727d118135086efc0216d8c4898b530ef3cbf0ffbb124541e46",
+        "new_sha256": "2b56f4a1a040b727d118135086efc0216d8c4898b530ef3cbf0ffbb124541e46",
+        "rows_compared": 52641,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 0,
+        "old_csv_status_counts": {
+          "": 52641
+        },
+        "new_csv_status_counts": {
+          "": 52641
+        },
+        "json_update_status_counts": {},
+        "reference_windows": []
+      }
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-stop-go-tight-turns-nominal-001",
+      "arm": "assist",
+      "json": {
+        "old_sha256": "29be93c9a4c7aa2fdbbc7f79dcc09014ebb5fe9ff024c1a67d18840109506b1c",
+        "new_sha256": "29be93c9a4c7aa2fdbbc7f79dcc09014ebb5fe9ff024c1a67d18840109506b1c",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "b69478147fcdec7388cbe92a00ff3668cc525e335d8084398b51ecb1e73c8067",
+        "new_sha256": "ed34d404ba3d4f3aa5aded2d7c00e765f275b0030752f94d73739fad4977cd96",
+        "rows_compared": 52641,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 45945,
+        "old_csv_status_counts": {
+          "": 1591,
+          "Applied": 3410,
+          "DuplicateCell": 47640
+        },
+        "new_csv_status_counts": {
+          "": 47536,
+          "Applied": 341,
+          "DuplicateCell": 4764
+        },
+        "json_update_status_counts": {
+          "Applied": 341,
+          "DuplicateCell": 4764
+        },
+        "reference_windows": []
+      }
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "arm": "none",
+      "json": {
+        "old_sha256": "be5e2e1e842bbab0d5ead080d24afb14555d0ada8610a85dd9ec03c3655bb5a7",
+        "new_sha256": "be5e2e1e842bbab0d5ead080d24afb14555d0ada8610a85dd9ec03c3655bb5a7",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "9f959b795a7162050cc6653a87fa0e1e6e1faa0a192c27c6c2e6da9bad245d19",
+        "new_sha256": "9f959b795a7162050cc6653a87fa0e1e6e1faa0a192c27c6c2e6da9bad245d19",
+        "rows_compared": 201718,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 0,
+        "old_csv_status_counts": {
+          "": 201718
+        },
+        "new_csv_status_counts": {
+          "": 201718
+        },
+        "json_update_status_counts": {},
+        "reference_windows": [
+          {
+            "start_s": 1122.5,
+            "end_s": 1250.0,
+            "navigation_rows": 12687,
+            "old_csv_status_counts": {
+              "": 12687
+            },
+            "new_csv_status_counts": {
+              "": 12687
+            },
+            "json_update_status_counts": {},
+            "applied_events": 0
+          },
+          {
+            "start_s": 1447.0,
+            "end_s": 1506.0,
+            "navigation_rows": 5871,
+            "old_csv_status_counts": {
+              "": 5871
+            },
+            "new_csv_status_counts": {
+              "": 5871
+            },
+            "json_update_status_counts": {},
+            "applied_events": 0
+          }
+        ]
+      }
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "arm": "observe",
+      "json": {
+        "old_sha256": "2002caa0b383462007e724e735fdb813e5bbd65d053c89c1d6a7ed75aba27d18",
+        "new_sha256": "2002caa0b383462007e724e735fdb813e5bbd65d053c89c1d6a7ed75aba27d18",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "878f2c759f20fe9b32c2bf7b9f932ef524ac9dec8b0e834f01e8e2cc7ebe7505",
+        "new_sha256": "878f2c759f20fe9b32c2bf7b9f932ef524ac9dec8b0e834f01e8e2cc7ebe7505",
+        "rows_compared": 201718,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 0,
+        "old_csv_status_counts": {
+          "": 201718
+        },
+        "new_csv_status_counts": {
+          "": 201718
+        },
+        "json_update_status_counts": {},
+        "reference_windows": [
+          {
+            "start_s": 1122.5,
+            "end_s": 1250.0,
+            "navigation_rows": 12687,
+            "old_csv_status_counts": {
+              "": 12687
+            },
+            "new_csv_status_counts": {
+              "": 12687
+            },
+            "json_update_status_counts": {},
+            "applied_events": 0
+          },
+          {
+            "start_s": 1447.0,
+            "end_s": 1506.0,
+            "navigation_rows": 5871,
+            "old_csv_status_counts": {
+              "": 5871
+            },
+            "new_csv_status_counts": {
+              "": 5871
+            },
+            "json_update_status_counts": {},
+            "applied_events": 0
+          }
+        ]
+      }
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "arm": "assist",
+      "json": {
+        "old_sha256": "3003de2f720149fdf225ebfa48fe07550e42f8f4bf1a50475aa350ca25727d79",
+        "new_sha256": "3003de2f720149fdf225ebfa48fe07550e42f8f4bf1a50475aa350ca25727d79",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "22a6761d2b214486f353b5d5b9b2e565d1ee06c35e604a5eedb1d49cc51d14fd",
+        "new_sha256": "8ce5b6850c55154e9ced9055d5dce4ec6388c9d008313cbe062ccfad0f28dcd8",
+        "rows_compared": 201718,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 158076,
+        "old_csv_status_counts": {
+          "": 26078,
+          "Applied": 12290,
+          "DuplicateCell": 163350
+        },
+        "new_csv_status_counts": {
+          "": 184154,
+          "Applied": 1229,
+          "DuplicateCell": 16335
+        },
+        "json_update_status_counts": {
+          "Applied": 1229,
+          "DuplicateCell": 16335
+        },
+        "reference_windows": [
+          {
+            "start_s": 1122.5,
+            "end_s": 1250.0,
+            "navigation_rows": 12687,
+            "old_csv_status_counts": {
+              "": 12525,
+              "DuplicateCell": 162
+            },
+            "new_csv_status_counts": {
+              "": 12670,
+              "DuplicateCell": 17
+            },
+            "json_update_status_counts": {
+              "DuplicateCell": 17
+            },
+            "applied_events": 0
+          },
+          {
+            "start_s": 1447.0,
+            "end_s": 1506.0,
+            "navigation_rows": 5871,
+            "old_csv_status_counts": {
+              "": 5765,
+              "DuplicateCell": 106
+            },
+            "new_csv_status_counts": {
+              "": 5860,
+              "DuplicateCell": 11
+            },
+            "json_update_status_counts": {
+              "DuplicateCell": 11
+            },
+            "applied_events": 0
+          }
+        ]
+      }
+    },
+    {
+      "profile": "phone-200ms",
+      "dataset": "ios-mixed-road-drive-001",
+      "arm": "none",
+      "json": {
+        "old_sha256": "abd6f2e7c6b343f81b9a2650ad1976b41cc1b95d7696f5163996f36d36aa86d3",
+        "new_sha256": "abd6f2e7c6b343f81b9a2650ad1976b41cc1b95d7696f5163996f36d36aa86d3",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "3fac85eeb7372778373b9e37f4f4efd9f7fbee1d665c97aeced70ef445d1c2c6",
+        "new_sha256": "3fac85eeb7372778373b9e37f4f4efd9f7fbee1d665c97aeced70ef445d1c2c6",
+        "rows_compared": 64645,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 0,
+        "old_csv_status_counts": {
+          "": 64645
+        },
+        "new_csv_status_counts": {
+          "": 64645
+        },
+        "json_update_status_counts": {},
+        "reference_windows": []
+      }
+    },
+    {
+      "profile": "phone-200ms",
+      "dataset": "ios-mixed-road-drive-001",
+      "arm": "observe",
+      "json": {
+        "old_sha256": "4da35a581c285834e34c7027f84d3ffb5dbf6df80750f58722eaab1fe401a3eb",
+        "new_sha256": "4da35a581c285834e34c7027f84d3ffb5dbf6df80750f58722eaab1fe401a3eb",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "db199bd8ef9690d58658728745720af00e82ce462fd4abf9f640881dd2ece3e5",
+        "new_sha256": "db199bd8ef9690d58658728745720af00e82ce462fd4abf9f640881dd2ece3e5",
+        "rows_compared": 64645,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 0,
+        "old_csv_status_counts": {
+          "": 64645
+        },
+        "new_csv_status_counts": {
+          "": 64645
+        },
+        "json_update_status_counts": {},
+        "reference_windows": []
+      }
+    },
+    {
+      "profile": "phone-200ms",
+      "dataset": "ios-mixed-road-drive-001",
+      "arm": "assist",
+      "json": {
+        "old_sha256": "0fc62e4a64c9a69c0cf2675fc9deb585ce3717a88d5de8402df52482e330d622",
+        "new_sha256": "0fc62e4a64c9a69c0cf2675fc9deb585ce3717a88d5de8402df52482e330d622",
+        "byte_identical": true
+      },
+      "csv": {
+        "old_sha256": "11d4f0334690f8cdcfef7047e788d00b452887fc356493efd21a2eb95db87297",
+        "new_sha256": "663c144de29e93fdd20ab0214866d6ddc99df8cfe72f388619675983934cb947",
+        "rows_compared": 64645,
+        "all_non_status_columns_identical": true,
+        "timestamps_identical_to_json": true,
+        "statuses_match_exact_json_epochs": true,
+        "status_counts_match_json_events": true,
+        "changed_status_cells": 56502,
+        "old_csv_status_counts": {
+          "": 1865,
+          "Applied": 7880,
+          "DuplicateCell": 54640,
+          "OutsideSegmentSupport": 260
+        },
+        "new_csv_status_counts": {
+          "": 58367,
+          "Applied": 788,
+          "DuplicateCell": 5464,
+          "OutsideSegmentSupport": 26
+        },
+        "json_update_status_counts": {
+          "Applied": 788,
+          "DuplicateCell": 5464,
+          "OutsideSegmentSupport": 26
+        },
+        "reference_windows": []
+      }
+    }
+  ],
+  "baseline_probe_comparisons": [
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-short-turn-loop-nominal-001",
+      "probe": "control",
+      "old_sha256": "9ebfeef7be540ac3021bce1e26ce12ad084af5f403162f0244ad3533b9b053c8",
+      "new_sha256": "9ebfeef7be540ac3021bce1e26ce12ad084af5f403162f0244ad3533b9b053c8",
+      "byte_identical": true
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-short-turn-loop-nominal-001",
+      "probe": "research",
+      "old_sha256": "9ebfeef7be540ac3021bce1e26ce12ad084af5f403162f0244ad3533b9b053c8",
+      "new_sha256": "9ebfeef7be540ac3021bce1e26ce12ad084af5f403162f0244ad3533b9b053c8",
+      "byte_identical": true
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-short-turn-loop-nominal-002",
+      "probe": "control",
+      "old_sha256": "f021de7b2d500c7d963c747416a3a44c2590f407e5ed4f7e2df0d561e232aed3",
+      "new_sha256": "f021de7b2d500c7d963c747416a3a44c2590f407e5ed4f7e2df0d561e232aed3",
+      "byte_identical": true
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-short-turn-loop-nominal-002",
+      "probe": "research",
+      "old_sha256": "f021de7b2d500c7d963c747416a3a44c2590f407e5ed4f7e2df0d561e232aed3",
+      "new_sha256": "f021de7b2d500c7d963c747416a3a44c2590f407e5ed4f7e2df0d561e232aed3",
+      "byte_identical": true
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-stop-go-tight-turns-nominal-001",
+      "probe": "control",
+      "old_sha256": "23c633a274fec78be56fbb52e89b107f9f29ce7c00de44261383be7ecea90c57",
+      "new_sha256": "23c633a274fec78be56fbb52e89b107f9f29ce7c00de44261383be7ecea90c57",
+      "byte_identical": true
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "urban-stop-go-tight-turns-nominal-001",
+      "probe": "research",
+      "old_sha256": "23c633a274fec78be56fbb52e89b107f9f29ce7c00de44261383be7ecea90c57",
+      "new_sha256": "23c633a274fec78be56fbb52e89b107f9f29ce7c00de44261383be7ecea90c57",
+      "byte_identical": true
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "probe": "control",
+      "old_sha256": "080436cbaf4fc9f13c32745ff3e054fdf40e5783669fb6365bfc673da37e9e86",
+      "new_sha256": "080436cbaf4fc9f13c32745ff3e054fdf40e5783669fb6365bfc673da37e9e86",
+      "byte_identical": true
+    },
+    {
+      "profile": "default-100ms",
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "probe": "research",
+      "old_sha256": "080436cbaf4fc9f13c32745ff3e054fdf40e5783669fb6365bfc673da37e9e86",
+      "new_sha256": "080436cbaf4fc9f13c32745ff3e054fdf40e5783669fb6365bfc673da37e9e86",
+      "byte_identical": true
+    },
+    {
+      "profile": "phone-200ms",
+      "dataset": "ios-mixed-road-drive-001",
+      "probe": "control",
+      "old_sha256": "5f4535c2c32284a9efdac6546e9a219532b573a771e6efeab9bc9ec3aac27bb9",
+      "new_sha256": "5f4535c2c32284a9efdac6546e9a219532b573a771e6efeab9bc9ec3aac27bb9",
+      "byte_identical": true
+    },
+    {
+      "profile": "phone-200ms",
+      "dataset": "ios-mixed-road-drive-001",
+      "probe": "research",
+      "old_sha256": "5f4535c2c32284a9efdac6546e9a219532b573a771e6efeab9bc9ec3aac27bb9",
+      "new_sha256": "5f4535c2c32284a9efdac6546e9a219532b573a771e6efeab9bc9ec3aac27bb9",
+      "byte_identical": true
+    }
+  ],
+  "verified_at_utc": "2026-12-15T02:12:43.839119+00:00",
+  "totals": {
+    "byte_identical_arm_json_files": 15,
+    "byte_identical_baseline_bitstreams": 10,
+    "csv_rows_compared": 1060128,
+    "csv_files_with_only_status_corrections": 5,
+    "removed_stale_status_cells": 291232,
+    "default_phone_rejection_unchanged": true
+  }
+}

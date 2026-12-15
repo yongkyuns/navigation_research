@@ -7,9 +7,9 @@
     "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
     "upstream_tree": "36bb9447278fc88b1fee9942b40c6cfa35f38632",
     "rust_toolchain": "1.90.0",
-    "research_patch_sha256": "0d266b014b7ad52daf0c3bd8d15436282b6ced6dbb820dec2c0153986a9e9cf1",
+    "research_patch_sha256": "79327f1c971446bee5b924152dbe1bd50944baf758d5f4ae1e1167b67850e680",
     "cargo_lock_sha256": "dcea6105e979de9eedcd631d814b492e39f8eea3b07b8e2f07123f079deb77ff",
-    "prepared_tree": "5d2fc8165a2d34d2134f5ad367534fbf10aa4db3",
+    "prepared_tree": "7060d835ebc77876be0c3700580e2dc4823dd981",
     "baseline": false
   },
   "control": {
@@ -23,17 +23,17 @@
     "baseline": true
   },
   "verified_source_trees": {
-    "research": "5d2fc8165a2d34d2134f5ad367534fbf10aa4db3",
+    "research": "7060d835ebc77876be0c3700580e2dc4823dd981",
     "control": "36bb9447278fc88b1fee9942b40c6cfa35f38632"
   },
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8",
-  "evaluator_sha256": "318e290cbcfc707872092429b307e341aed76e64fbe51749984d2d2fb27f53cc",
+  "evaluator_sha256": "1ea68a78694c630e7bdd417eda601965020e86d11b19ba642eacb84f95216342",
   "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
   "case_manifest_sha256": "1b48e16cdcc6c7f7ff3bd3296bfcedeec337257885deb067990d40d037874d98",
   "qualification_source_sha256": {
     "prepare.py": "c0de65719aa58ce5691ef8162e7fb5e393d6ff716fcbefb16786958134333c83",
-    "evaluate.py": "142e986203c075cc7e3b93adbadfb0559f55d3c82ca639b9871c8e14c41d8244",
+    "evaluate.py": "8af2d19fb3e2f5f6f4aa1958c6fec48a2ff277c7e1127abcd2060ee5c8ce03e3",
     "baseline_probe.rs": "ec44228f661cdafe231ef47f17b9df2b75f78abf2c5093ee679a35d967b0b97e",
     "prepare_map.py": "fa79f95e9561e894f36b652951e9dd0f1617b3ae33c5a8cf7f2f7654d0612290",
     "upstream.json": "444f21e4578afea6a614aeef07d3f81704b0fe9f767212ef34f27abbd4cd4a75"
@@ -99,31 +99,31 @@
           "stage": "control-baseline",
           "log": "urban-short-turn-loop-nominal-001/control-baseline.log",
           "returncode": 0,
-          "wall_seconds": 0.26496856800076785
+          "wall_seconds": 0.252577907001978
         },
         {
           "stage": "research-baseline",
           "log": "urban-short-turn-loop-nominal-001/research-baseline.log",
           "returncode": 0,
-          "wall_seconds": 0.2731879819984897
+          "wall_seconds": 0.2751174719996925
         },
         {
           "stage": "none",
           "log": "urban-short-turn-loop-nominal-001/none.log",
           "returncode": 0,
-          "wall_seconds": 0.3897925769997528
+          "wall_seconds": 0.6358135219998076
         },
         {
           "stage": "observe",
           "log": "urban-short-turn-loop-nominal-001/observe.log",
           "returncode": 0,
-          "wall_seconds": 0.840568900001017
+          "wall_seconds": 0.5527670970004692
         },
         {
           "stage": "assist",
           "log": "urban-short-turn-loop-nominal-001/assist.log",
           "returncode": 0,
-          "wall_seconds": 0.8094351220006502
+          "wall_seconds": 0.7918085929995868
         }
       ],
       "upstream_probe_sha256": "9ebfeef7be540ac3021bce1e26ce12ad084af5f403162f0244ad3533b9b053c8",
@@ -213,9 +213,9 @@
       },
       "reference_windows": [],
       "wall_seconds": {
-        "none": 0.3897925769997528,
-        "observe": 0.840568900001017,
-        "assist": 0.8094351220006502
+        "none": 0.6358135219998076,
+        "observe": 0.5527670970004692,
+        "assist": 0.7918085929995868
       },
       "settings": {
         "gnss_outages": {
@@ -577,31 +577,31 @@
           "stage": "control-baseline",
           "log": "urban-short-turn-loop-nominal-002/control-baseline.log",
           "returncode": 0,
-          "wall_seconds": 0.45006044799993106
+          "wall_seconds": 0.31159940300130984
         },
         {
           "stage": "research-baseline",
           "log": "urban-short-turn-loop-nominal-002/research-baseline.log",
           "returncode": 0,
-          "wall_seconds": 0.345315649999975
+          "wall_seconds": 0.3196427319999202
         },
         {
           "stage": "none",
           "log": "urban-short-turn-loop-nominal-002/none.log",
           "returncode": 0,
-          "wall_seconds": 0.43444320500020694
+          "wall_seconds": 0.42915083799744025
         },
         {
           "stage": "observe",
           "log": "urban-short-turn-loop-nominal-002/observe.log",
           "returncode": 0,
-          "wall_seconds": 0.5898200970004837
+          "wall_seconds": 0.9790265390001878
         },
         {
           "stage": "assist",
           "log": "urban-short-turn-loop-nominal-002/assist.log",
           "returncode": 0,
-          "wall_seconds": 0.7579814840009931
+          "wall_seconds": 0.9136324199971568
         }
       ],
       "upstream_probe_sha256": "f021de7b2d500c7d963c747416a3a44c2590f407e5ed4f7e2df0d561e232aed3",
@@ -691,9 +691,9 @@
       },
       "reference_windows": [],
       "wall_seconds": {
-        "none": 0.43444320500020694,
-        "observe": 0.5898200970004837,
-        "assist": 0.7579814840009931
+        "none": 0.42915083799744025,
+        "observe": 0.9790265390001878,
+        "assist": 0.9136324199971568
       },
       "settings": {
         "gnss_outages": {
@@ -1055,31 +1055,31 @@
           "stage": "control-baseline",
           "log": "urban-stop-go-tight-turns-nominal-001/control-baseline.log",
           "returncode": 0,
-          "wall_seconds": 1.5760837010002433
+          "wall_seconds": 0.9845485410005494
         },
         {
           "stage": "research-baseline",
           "log": "urban-stop-go-tight-turns-nominal-001/research-baseline.log",
           "returncode": 0,
-          "wall_seconds": 1.2610918280006445
+          "wall_seconds": 1.1203919409999799
         },
         {
           "stage": "none",
           "log": "urban-stop-go-tight-turns-nominal-001/none.log",
           "returncode": 0,
-          "wall_seconds": 1.9512354069993307
+          "wall_seconds": 1.298460015997989
         },
         {
           "stage": "observe",
           "log": "urban-stop-go-tight-turns-nominal-001/observe.log",
           "returncode": 0,
-          "wall_seconds": 1.6970239189995482
+          "wall_seconds": 1.8996148980004364
         },
         {
           "stage": "assist",
           "log": "urban-stop-go-tight-turns-nominal-001/assist.log",
           "returncode": 0,
-          "wall_seconds": 1.9396227019988146
+          "wall_seconds": 2.4665098840014252
         }
       ],
       "upstream_probe_sha256": "23c633a274fec78be56fbb52e89b107f9f29ce7c00de44261383be7ecea90c57",
@@ -1169,9 +1169,9 @@
       },
       "reference_windows": [],
       "wall_seconds": {
-        "none": 1.9512354069993307,
-        "observe": 1.6970239189995482,
-        "assist": 1.9396227019988146
+        "none": 1.298460015997989,
+        "observe": 1.8996148980004364,
+        "assist": 2.4665098840014252
       },
       "settings": {
         "gnss_outages": {
@@ -1504,14 +1504,14 @@
           "stage": "control-baseline",
           "log": "ios-mixed-road-drive-001/control-baseline.log",
           "returncode": 1,
-          "wall_seconds": 0.8964547299983678,
+          "wall_seconds": 1.1138783909991616,
           "log_tail": "navigation_profile={\"antennaFixedCar\":[0.0,0.0,0.0],\"bufferLatencyS\":0.1,\"constraints\":{\"gyroTurn\":true,\"minTurnRateRadps\":0.029999999329447746,\"rearAxle\":true,\"turnConfidenceSigma\":3.0,\"turnQualificationS\":1.0},\"harshBehaviorPreset\":\"balanced\",\"initialization\":{\"antennaHeightM\":0.0,\"coarseTiltSigmaRad\":0.0872664600610733,\"coarseYawSigmaRad\":0.13962633907794952,\"delayS\":0.0,\"gravityDurationS\":1.0,\"gravityResidualStdMps2\":0.10000000149011612,\"headingPriorRad\":null,\"initialMotionForward\":true,\"minimumTurnAngleRad\":0.3499999940395355,\"motionWindowMaxS\":10.0,\"motionYawSigmaRad\":0.3499999940395355,\"priorStd\":[10.0,10.0,15.0,1.0,1.0,1.0,0.09000000357627869,0.09000000357627869,0.18000000715255737,0.15000000596046448,0.15000000596046448,0.15000000596046448,0.0020000000949949026,0.0020000000949949026,0.0020000000949949026,0.15000000596046448,0.15000000596046448,0.18000000715255737,0.009999999776482582,0.25,0.5],\"rearAxleDistanceM\":0.0,\"stationaryGyroChangeGate\":16.266237258911133},\"maxIntervalS\":0.10000000149011612,\"noise\":{\"biasClock\":[[9.999999439624929e-11,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,9.999999439624929e-11,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,9.999999439624929e-11,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,1.000000082740371e-9,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,1.000000082740371e-9,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,1.000000082740371e-9,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,9.999999439624929e-11]],\"gyroTurn\":[[9.999999747378752e-6,0.0],[0.0,9.999999747378752e-6]],\"imu\":[[0.00009999999747378752,0.0,0.0,0.0,0.0,0.0],[0.0,0.00009999999747378752,0.0,0.0,0.0,0.0],[0.0,0.0,0.00009999999747378752,0.0,0.0,0.0],[0.0,0.0,0.0,9.999999406318238e-8,0.0,0.0],[0.0,0.0,0.0,0.0,9.999999406318238e-8,0.0],[0.0,0.0,0.0,0.0,0.0,9.999999406318238e-8]],\"rearAxle\":[[0.04999999701976776,0.0],[0.0,0.04999999701976776]]},\"pseudoMeasurementStride\":10,\"rearFixedCar\":[0.0,0.0,0.0]}\ntype_size sensor_fusion=12104 navigation_filter=2480\nError: navigation rejected GNSS fix at 543.612842560 s: ObservationTooLate\n"
         },
         {
           "stage": "research-baseline",
           "log": "ios-mixed-road-drive-001/research-baseline.log",
           "returncode": 1,
-          "wall_seconds": 0.9477405630004796,
+          "wall_seconds": 0.8294138289966213,
           "log_tail": "navigation_profile={\"antennaFixedCar\":[0.0,0.0,0.0],\"bufferLatencyS\":0.1,\"constraints\":{\"gyroTurn\":true,\"minTurnRateRadps\":0.029999999329447746,\"rearAxle\":true,\"turnConfidenceSigma\":3.0,\"turnQualificationS\":1.0},\"harshBehaviorPreset\":\"balanced\",\"initialization\":{\"antennaHeightM\":0.0,\"coarseTiltSigmaRad\":0.0872664600610733,\"coarseYawSigmaRad\":0.13962633907794952,\"delayS\":0.0,\"gravityDurationS\":1.0,\"gravityResidualStdMps2\":0.10000000149011612,\"headingPriorRad\":null,\"initialMotionForward\":true,\"minimumTurnAngleRad\":0.3499999940395355,\"motionWindowMaxS\":10.0,\"motionYawSigmaRad\":0.3499999940395355,\"priorStd\":[10.0,10.0,15.0,1.0,1.0,1.0,0.09000000357627869,0.09000000357627869,0.18000000715255737,0.15000000596046448,0.15000000596046448,0.15000000596046448,0.0020000000949949026,0.0020000000949949026,0.0020000000949949026,0.15000000596046448,0.15000000596046448,0.18000000715255737,0.009999999776482582,0.25,0.5],\"rearAxleDistanceM\":0.0,\"stationaryGyroChangeGate\":16.266237258911133},\"maxIntervalS\":0.10000000149011612,\"noise\":{\"biasClock\":[[9.999999439624929e-11,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,9.999999439624929e-11,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,9.999999439624929e-11,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,1.000000082740371e-9,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,1.000000082740371e-9,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,1.000000082740371e-9,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,9.999999439624929e-11]],\"gyroTurn\":[[9.999999747378752e-6,0.0],[0.0,9.999999747378752e-6]],\"imu\":[[0.00009999999747378752,0.0,0.0,0.0,0.0,0.0],[0.0,0.00009999999747378752,0.0,0.0,0.0,0.0],[0.0,0.0,0.00009999999747378752,0.0,0.0,0.0],[0.0,0.0,0.0,9.999999406318238e-8,0.0,0.0],[0.0,0.0,0.0,0.0,9.999999406318238e-8,0.0],[0.0,0.0,0.0,0.0,0.0,9.999999406318238e-8]],\"rearAxle\":[[0.04999999701976776,0.0],[0.0,0.04999999701976776]]},\"pseudoMeasurementStride\":10,\"rearFixedCar\":[0.0,0.0,0.0]}\ntype_size sensor_fusion=27800 navigation_filter=19192\nError: navigation rejected GNSS fix at 543.612842560 s: ObservationTooLate\n"
         }
       ],
@@ -1585,31 +1585,31 @@
           "stage": "control-baseline",
           "log": "covered-parking-urban-drive-gnss-outage-001/control-baseline.log",
           "returncode": 0,
-          "wall_seconds": 4.942544728000939
+          "wall_seconds": 4.438704156000313
         },
         {
           "stage": "research-baseline",
           "log": "covered-parking-urban-drive-gnss-outage-001/research-baseline.log",
           "returncode": 0,
-          "wall_seconds": 4.202585471999555
+          "wall_seconds": 4.434436428997287
         },
         {
           "stage": "none",
           "log": "covered-parking-urban-drive-gnss-outage-001/none.log",
           "returncode": 0,
-          "wall_seconds": 5.745368611998856
+          "wall_seconds": 5.723677212001348
         },
         {
           "stage": "observe",
           "log": "covered-parking-urban-drive-gnss-outage-001/observe.log",
           "returncode": 0,
-          "wall_seconds": 6.601038147999134
+          "wall_seconds": 6.364221006999287
         },
         {
           "stage": "assist",
           "log": "covered-parking-urban-drive-gnss-outage-001/assist.log",
           "returncode": 0,
-          "wall_seconds": 8.389990743999078
+          "wall_seconds": 8.97604449299979
         }
       ],
       "upstream_probe_sha256": "080436cbaf4fc9f13c32745ff3e054fdf40e5783669fb6365bfc673da37e9e86",
@@ -1758,9 +1758,9 @@
         }
       ],
       "wall_seconds": {
-        "none": 5.745368611998856,
-        "observe": 6.601038147999134,
-        "assist": 8.389990743999078
+        "none": 5.723677212001348,
+        "observe": 6.364221006999287,
+        "assist": 8.97604449299979
       },
       "settings": {
         "gnss_outages": {

@@ -8,6 +8,7 @@ full-resolution exports. Reference positions are used only for reporting.
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 import hashlib
 import json
@@ -145,6 +146,31 @@ def paired_window(epochs: list[dict], start: float, end: float) -> dict:
             "assisted": stats([e["assisted_reference_error_m"] for e in pairs])}
 
 
+def validate_csv_export(path: Path, result: dict) -> None:
+    """CSV update statuses are events at exact epochs, never held display values."""
+    updates = {sample["epoch_s"]: sample["update"]["status"]
+               for sample in result["associations"] if sample.get("update") is not None}
+    error = f"CSV export consistency error in {path}"
+    with path.open(newline="") as stream:
+        rows = csv.DictReader(stream)
+        if not {"epoch_s", "corridor_status"}.issubset(rows.fieldnames or []):
+            raise ValueError(f"{error}: missing timestamp/status columns")
+        for index, epoch in enumerate(result["epochs"], 1):
+            row = next(rows, None)
+            if row is None:
+                raise ValueError(f"{error}: fewer rows than JSON epochs")
+            try:
+                timestamp = float(row["epoch_s"])
+            except (TypeError, ValueError) as cause:
+                raise ValueError(f"{error}: invalid timestamp at row {index}") from cause
+            if not math.isfinite(timestamp) or timestamp != epoch["epoch_s"]:
+                raise ValueError(f"{error}: timestamp differs at row {index}")
+            if row["corridor_status"] != updates.get(epoch["epoch_s"], ""):
+                raise ValueError(f"{error}: status differs from exact-epoch update at row {index}")
+        if next(rows, None) is not None:
+            raise ValueError(f"{error}: more rows than JSON epochs")
+
+
 def validate_arms(arms: dict[str, dict]) -> dict:
     baseline = arms["none"]["epochs"]
     if not baseline:
@@ -235,6 +261,7 @@ def qualify_case(build: Path, control: Path, output: Path, graph: Path, case: di
         if elapsed is not None:
             durations[mode] = elapsed
             arms[mode] = json.loads((work / f"{mode}.json").read_text())
+            validate_csv_export(work / f"{mode}.csv", arms[mode])
     record["wall_seconds"] = durations
     record["metrics"] = {mode: value["metrics"] for mode, value in arms.items()}
     if len(arms) != 3:

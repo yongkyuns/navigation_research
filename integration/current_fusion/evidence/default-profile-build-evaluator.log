@@ -1,4 +1,4 @@
-   Compiling sensor_fusion v0.1.0 (/workspace/scratch/77ce5b36dd89/navigation_research/.cache/current-research-full-history/sensor_fusion)
-   Compiling road_events v0.1.0 (/workspace/scratch/77ce5b36dd89/navigation_research/.cache/current-research-full-history/road_events)
-   Compiling fusion_tools v0.1.0 (/workspace/scratch/77ce5b36dd89/navigation_research/.cache/current-research-full-history/tools)
-    Finished `release` profile [optimized] target(s) in 15.40s
+   Compiling road_events v0.1.0 (/workspace/scratch/77ce5b36dd89/navigation_research/.cache/current-research-csv-review/road_events)
+   Compiling sensor_fusion v0.1.0 (/workspace/scratch/77ce5b36dd89/navigation_research/.cache/current-research-csv-review/sensor_fusion)
+   Compiling fusion_tools v0.1.0 (/workspace/scratch/77ce5b36dd89/navigation_research/.cache/current-research-csv-review/tools)
+    Finished `release` profile [optimized] target(s) in 15.60s

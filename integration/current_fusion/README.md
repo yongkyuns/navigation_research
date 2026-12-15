@@ -88,6 +88,10 @@ edited recording cannot silently become a new baseline.
 
 The complete run retains input hashes, the effective navigation profile,
 full-resolution JSON/CSV exports, diagnostic logs, window metrics and checksums.
+CSV `corridor_status` is a discrete update at its exact navigation epoch; it is
+empty on rows without an update. `road_edge` and `association_reason` retain the
+last observed association context. Qualification checks CSV row counts,
+timestamps and update statuses against the JSON events before accepting an arm.
 An aided failure remains in the report with its epoch and reason; missing aided
 epochs make `qualification_passed` false even if all experiments ran to completion.
 Replay-command failures are retained per case while later cases continue.

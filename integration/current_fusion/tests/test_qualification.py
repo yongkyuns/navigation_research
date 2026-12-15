@@ -1,6 +1,7 @@
 """Checks that prevent partial or mismatched evidence from being certified."""
 
 from copy import deepcopy
+import csv
 import gzip
 import hashlib
 import json
@@ -88,6 +89,38 @@ class QualificationTests(unittest.TestCase):
         self.assertAlmostEqual(result["baseline_all_reference_epochs"]["rmse_m"], 17 ** .5)
         self.assertEqual(result["baseline"]["rmse_m"], 3.)
         self.assertEqual(result["assisted"]["rmse_m"], 4.)
+
+    def test_csv_statuses_match_exact_events_and_preserve_empty_intermediate_rows(self):
+        result = {"epochs": [{"epoch_s": t} for t in (1., 1.01, 1.02, 1.1, 1.11, 1.2)],
+                  "associations": [
+                      {"epoch_s": 1., "update": {"status": "Applied"}},
+                      {"epoch_s": 1.1, "update": {"status": "DuplicateCell"}},
+                      {"epoch_s": 1.2, "update": None},
+                  ]}
+        valid = [[1., "Applied"], [1.01, ""], [1.02, ""],
+                 [1.1, "DuplicateCell"], [1.11, ""], [1.2, ""]]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "assist.csv"
+            def write_rows(rows):
+                with path.open("w", newline="") as stream:
+                    writer = csv.writer(stream)
+                    writer.writerow(["epoch_s", "corridor_status"])
+                    writer.writerows(rows)
+            write_rows(valid)
+            evaluate.validate_csv_export(path, result)
+            changes = [(1, 1, "Applied"), (4, 1, "DuplicateCell"),
+                       (5, 1, "Applied"), (3, 1, ""), (2, 0, 1.021)]
+            for row, column, value in changes:
+                with self.subTest(row=row, column=column, value=value):
+                    changed = deepcopy(valid)
+                    changed[row][column] = value
+                    write_rows(changed)
+                    with self.assertRaisesRegex(ValueError, "CSV export consistency error"):
+                        evaluate.validate_csv_export(path, result)
+            for changed in (valid[:-1], valid + [[1.2, ""]]):
+                write_rows(changed)
+                with self.assertRaisesRegex(ValueError, "rows than JSON epochs"):
+                    evaluate.validate_csv_export(path, result)
 
     def test_prepare_uses_committed_sources_and_refuses_existing_output(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -204,7 +237,7 @@ class QualificationTests(unittest.TestCase):
                     source.mkdir(parents=True)
                     (source / "imu.csv").write_bytes(payload)
                     (source / "manifest.json").write_text(json.dumps(manifest))
-            mismatch, profiles_seen = False, []
+            mismatch, bad_csv, profiles_seen = False, False, []
 
             def subprocess_stub(args, **kwargs):
                 executable = Path(args[0])
@@ -226,9 +259,13 @@ class QualificationTests(unittest.TestCase):
                     epoch = {"epoch_s": 1., "baseline_state": [0., 2.],
                              "assisted_state": [0., 2.] if prefix.name == "assist" else None}
                     result = {"schema": "road-replay-v1", "mode": prefix.name, "display_reduced": False,
-                              "metrics": {"navigation_epochs": 1}, "epochs": [epoch],
+                              "metrics": {"navigation_epochs": 1}, "epochs": [epoch], "associations": [],
                               "settings": {"navigation": json.loads(profile_path.read_text()) if profile_path else {}}}
                     prefix.with_suffix(".json").write_text(json.dumps(result))
+                    with prefix.with_suffix(".csv").open("w", newline="") as stream:
+                        writer = csv.writer(stream)
+                        writer.writerow(["epoch_s", "corridor_status"])
+                        writer.writerow([1., "Applied" if bad_csv else ""])
                 return subprocess.CompletedProcess(args, 0)
 
             with patch.object(evaluate, "ROOT", runner), \
@@ -267,6 +304,12 @@ class QualificationTests(unittest.TestCase):
                 self.assertFalse(partial["complete"])
                 self.assertFalse(partial["qualification_passed"])
                 self.assertIsNone(partial["navigation_profile_override"])
+                mismatch, bad_csv = False, True
+                with self.assertRaisesRegex(ValueError, "CSV export consistency error"):
+                    evaluate.qualify(build, control, root / "bad-export", ["following"])
+                partial = json.loads((root / "bad-export/summary.json").read_text())
+                self.assertFalse(partial["complete"])
+                self.assertFalse(partial["qualification_passed"])
 
 
 if __name__ == "__main__":

@@ -7,9 +7,9 @@
     "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
     "upstream_tree": "36bb9447278fc88b1fee9942b40c6cfa35f38632",
     "rust_toolchain": "1.90.0",
-    "research_patch_sha256": "0d266b014b7ad52daf0c3bd8d15436282b6ced6dbb820dec2c0153986a9e9cf1",
+    "research_patch_sha256": "79327f1c971446bee5b924152dbe1bd50944baf758d5f4ae1e1167b67850e680",
     "cargo_lock_sha256": "dcea6105e979de9eedcd631d814b492e39f8eea3b07b8e2f07123f079deb77ff",
-    "prepared_tree": "5d2fc8165a2d34d2134f5ad367534fbf10aa4db3",
+    "prepared_tree": "7060d835ebc77876be0c3700580e2dc4823dd981",
     "baseline": false
   },
   "control": {
@@ -23,17 +23,17 @@
     "baseline": true
   },
   "verified_source_trees": {
-    "research": "5d2fc8165a2d34d2134f5ad367534fbf10aa4db3",
+    "research": "7060d835ebc77876be0c3700580e2dc4823dd981",
     "control": "36bb9447278fc88b1fee9942b40c6cfa35f38632"
   },
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8",
-  "evaluator_sha256": "318e290cbcfc707872092429b307e341aed76e64fbe51749984d2d2fb27f53cc",
+  "evaluator_sha256": "1ea68a78694c630e7bdd417eda601965020e86d11b19ba642eacb84f95216342",
   "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
   "case_manifest_sha256": "1b48e16cdcc6c7f7ff3bd3296bfcedeec337257885deb067990d40d037874d98",
   "qualification_source_sha256": {
     "prepare.py": "c0de65719aa58ce5691ef8162e7fb5e393d6ff716fcbefb16786958134333c83",
-    "evaluate.py": "142e986203c075cc7e3b93adbadfb0559f55d3c82ca639b9871c8e14c41d8244",
+    "evaluate.py": "8af2d19fb3e2f5f6f4aa1958c6fec48a2ff277c7e1127abcd2060ee5c8ce03e3",
     "baseline_probe.rs": "ec44228f661cdafe231ef47f17b9df2b75f78abf2c5093ee679a35d967b0b97e",
     "prepare_map.py": "fa79f95e9561e894f36b652951e9dd0f1617b3ae33c5a8cf7f2f7654d0612290",
     "upstream.json": "444f21e4578afea6a614aeef07d3f81704b0fe9f767212ef34f27abbd4cd4a75"
@@ -281,31 +281,31 @@
           "stage": "control-baseline",
           "log": "ios-mixed-road-drive-001/control-baseline.log",
           "returncode": 0,
-          "wall_seconds": 1.4914140349992522
+          "wall_seconds": 1.2380158369996934
         },
         {
           "stage": "research-baseline",
           "log": "ios-mixed-road-drive-001/research-baseline.log",
           "returncode": 0,
-          "wall_seconds": 1.0329413050003495
+          "wall_seconds": 1.3397659350011963
         },
         {
           "stage": "none",
           "log": "ios-mixed-road-drive-001/none.log",
           "returncode": 0,
-          "wall_seconds": 1.6683462510009122
+          "wall_seconds": 1.3397835309988295
         },
         {
           "stage": "observe",
           "log": "ios-mixed-road-drive-001/observe.log",
           "returncode": 0,
-          "wall_seconds": 1.9374251250010275
+          "wall_seconds": 1.7512508740001067
         },
         {
           "stage": "assist",
           "log": "ios-mixed-road-drive-001/assist.log",
           "returncode": 0,
-          "wall_seconds": 3.0470642159998533
+          "wall_seconds": 2.492765872997552
         }
       ],
       "upstream_probe_sha256": "5f4535c2c32284a9efdac6546e9a219532b573a771e6efeab9bc9ec3aac27bb9",
@@ -360,9 +360,9 @@
       },
       "reference_windows": [],
       "wall_seconds": {
-        "none": 1.6683462510009122,
-        "observe": 1.9374251250010275,
-        "assist": 3.0470642159998533
+        "none": 1.3397835309988295,
+        "observe": 1.7512508740001067,
+        "assist": 2.492765872997552
       },
       "settings": {
         "gnss_outages": {

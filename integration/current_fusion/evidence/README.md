@@ -28,11 +28,13 @@ identify the original execution environment and are not required for reproductio
   recorded-reference errors. Neither parking window receives a new road factor.
 
 The full-resolution paired JSON/CSV outputs are preserved separately in
-`road_segment_fusion_paired_exports_2026-12-14.zip` (115,873,572 bytes).
+`road_segment_fusion_paired_exports_2026-12-14.zip` (115,806,981 bytes; corrected revision 2).
 [Its manifest](paired-export-archive.json) records the archive and member hashes.
 Each paired JSON includes both baseline and aided state series, association
-samples, errors where a reference exists, and the effective settings. Source
-code and recording inputs are not duplicated in that archive. The normal
+samples, errors where a reference exists, and the effective settings. The [CSV correction record](csv-export-review.json) verifies that only event-status
+reporting changed; the [earlier archive manifest](paired-export-archive-before-csv-fix.json)
+identifies the superseded CSVs. Source code and recording inputs are not duplicated
+in that archive. The normal
 qualification command can regenerate all arms from the pinned inputs.
 
 ## Diagnostic and preflight records

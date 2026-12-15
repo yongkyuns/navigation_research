@@ -3472,10 +3472,10 @@ index 0000000000000000000000000000000000000000..521454eaad0143b05976c510ca2ccd82
 +}
 diff --git a/tools/src/visualizer/road_replay.rs b/tools/src/visualizer/road_replay.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..b74d8fdf5f1307d555a3d2a551024ed9c03566cb
+index 0000000000000000000000000000000000000000..2b5619a7f4563bde091b51fb1b1facb0eb37fb7e
 --- /dev/null
 +++ b/tools/src/visualizer/road_replay.rs
-@@ -0,0 +1,875 @@
+@@ -0,0 +1,955 @@
 +//! Paired research measurements attached to the ordinary evaluation pipeline.
 +//! Reference positions are read only after replay, for agreement scoring.
 +use super::math::lla_to_ecef;
@@ -4184,7 +4184,9 @@ index 0000000000000000000000000000000000000000..b74d8fdf5f1307d555a3d2a551024ed9
 +            .and_then(|s| s.association.selected_edge_id.as_deref())
 +            .unwrap_or("");
 +        let reason = sample.map(|s| s.association.reason.as_str()).unwrap_or("");
++        // Keep the last association context, but emit an update only at its own epoch.
 +        let status = sample
++            .filter(|s| s.association.epoch_s == epoch.epoch_s)
 +            .and_then(|s| s.update.as_ref())
 +            .map(|u| u.status.as_str())
 +            .unwrap_or("");
@@ -4341,6 +4343,84 @@ index 0000000000000000000000000000000000000000..b74d8fdf5f1307d555a3d2a551024ed9
 +        assert!(output.epochs.len() <= 11);
 +        assert_eq!(last, output.epochs.last().unwrap().epoch_s);
 +        assert_eq!(metrics, serde_json::to_value(&output.metrics).unwrap());
++    }
++    #[cfg(not(target_arch = "wasm32"))]
++    #[test]
++    fn csv_export_emits_corridor_status_only_at_update_epoch() -> Result<()> {
++        let output = RoadReplayOutput {
++            schema: "road-replay-v1".into(),
++            mode: "assist".into(),
++            settings: serde_json::json!({}),
++            map: None,
++            metrics: RoadMetrics::default(),
++            epochs: [1.0, 1.01, 1.1, 1.11, 1.2, 1.21]
++                .into_iter()
++                .map(|epoch_s| RoadEpoch {
++                    epoch_s,
++                    baseline_state: [0.0; 23],
++                    assisted_state: None,
++                    baseline_reference_error_m: None,
++                    assisted_reference_error_m: None,
++                })
++                .collect(),
++            associations: [(1.0, "Applied"), (1.1, "DuplicateCell"), (1.2, "Applied")]
++                .into_iter()
++                .map(|(epoch_s, status)| RoadAssociationSample {
++                    association: RoadAssociation {
++                        epoch_s,
++                        reason: "supported road corridor".into(),
++                        selected_edge_id: Some("test".into()),
++                        ..RoadAssociation::default()
++                    },
++                    update: Some(RoadUpdate {
++                        status: status.into(),
++                        ..RoadUpdate::default()
++                    }),
++                    corridor_lonlat: None,
++                    baseline_position_enu_m: [0.0; 2],
++                    baseline_position_covariance_enu_m2: [[0.0; 2]; 2],
++                })
++                .collect(),
++            geometry: Vec::new(),
++            display_reduced: false,
++            association_failure: None,
++            assisted_failure: None,
++        };
++        let unique = std::time::SystemTime::now()
++            .duration_since(std::time::UNIX_EPOCH)?
++            .as_nanos();
++        let directory = std::env::temp_dir().join(format!(
++            "road-replay-export-{}-{unique}",
++            std::process::id()
++        ));
++        export_run(&output, &directory.join("run"))?;
++        let csv = std::fs::read_to_string(directory.join("run.csv"))?;
++        std::fs::remove_dir_all(directory)?;
++        let statuses: Vec<_> = csv
++            .lines()
++            .skip(1)
++            .map(|row| row.rsplit(',').next().unwrap().trim_matches('"'))
++            .collect();
++        let applied = output
++            .associations
++            .iter()
++            .filter(|sample| {
++                sample
++                    .update
++                    .as_ref()
++                    .is_some_and(|u| u.status == "Applied")
++            })
++            .count();
++        assert_eq!(statuses.len(), output.epochs.len());
++        assert_eq!(
++            statuses.iter().filter(|&&s| s == "Applied").count(),
++            applied
++        );
++        assert_eq!(
++            statuses,
++            ["Applied", "", "DuplicateCell", "", "Applied", ""]
++        );
++        Ok(())
 +    }
 +    #[test]
 +    fn reference_scoring_never_extrapolates_or_bridges_large_gaps() {
