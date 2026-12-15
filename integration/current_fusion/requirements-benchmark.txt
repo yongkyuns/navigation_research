@@ -1,0 +1,4 @@
+# Versions used for the host comparison. No dependency is added to embedded Rust.
+leuvenmapmatching==1.1.4
+numpy==2.3.5
+scipy==1.17.0

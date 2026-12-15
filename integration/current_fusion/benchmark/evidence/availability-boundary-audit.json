@@ -1,0 +1,453 @@
+{
+  "schema": "road-outage-availability-audit-v1",
+  "old_definition": "Physical epochs inside the acquisition mask, including states published after GNSS returned",
+  "corrected_definition": "Both state publications inside the acquisition mask; reference evaluated at physical epoch",
+  "old_summary_sha256": "b6e3e64cd559d13544bc787d78001edc607554b263c74f5bdecd131827b7b93c",
+  "new_summary_sha256": "87e6511257c5fe3292008f90b1743af9290b0f5062862114f5d380c0d44ef7b3",
+  "cases": [
+    {
+      "case": "outdoor_15s",
+      "mask_s": [
+        160,
+        175
+      ],
+      "arms": {
+        "current_outage": {
+          "old_epoch_window_errors": {
+            "baseline": {
+              "count": 1493,
+              "rmse": 4.468357235980127,
+              "p95": 8.08496355225784,
+              "max": 8.730139041222255
+            },
+            "paired_baseline": {
+              "count": 1493,
+              "rmse": 4.468357235980127,
+              "p95": 8.08496355225784,
+              "max": 8.730139041222255
+            },
+            "assisted": {
+              "count": 1493,
+              "rmse": 4.524348274707434,
+              "p95": 8.193687210785544,
+              "max": 8.852083295251044
+            },
+            "paired_endpoint_baseline_m": 8.730139041222255,
+            "paired_endpoint_assisted_m": 8.852083295251044
+          },
+          "publication_window_errors": {
+            "baseline": {
+              "count": 1493,
+              "rmse": 4.411646551058058,
+              "p95": 7.9680974435002545,
+              "max": 8.641870071589121
+            },
+            "paired_baseline": {
+              "count": 1493,
+              "rmse": 4.411646551058058,
+              "p95": 7.9680974435002545,
+              "max": 8.641870071589121
+            },
+            "assisted": {
+              "count": 1493,
+              "rmse": 4.466750300953524,
+              "p95": 8.071930172162986,
+              "max": 8.763406740173435
+            },
+            "paired_endpoint_baseline_m": 8.641870071589121,
+            "paired_endpoint_assisted_m": 8.763406740173435
+          },
+          "publication_endpoint_time": {
+            "epoch_s": 174.89411882030964,
+            "baseline_published_at_s": 174.99461523103713,
+            "assisted_published_at_s": 174.99461523103713
+          }
+        },
+        "known_outage": {
+          "old_epoch_window_errors": {
+            "baseline": {
+              "count": 1493,
+              "rmse": 4.468357235980127,
+              "p95": 8.08496355225784,
+              "max": 8.730139041222255
+            },
+            "paired_baseline": {
+              "count": 1493,
+              "rmse": 4.468357235980127,
+              "p95": 8.08496355225784,
+              "max": 8.730139041222255
+            },
+            "assisted": {
+              "count": 1493,
+              "rmse": 4.5243563610166,
+              "p95": 8.193699501827195,
+              "max": 8.852089116015767
+            },
+            "paired_endpoint_baseline_m": 8.730139041222255,
+            "paired_endpoint_assisted_m": 8.852089116015767
+          },
+          "publication_window_errors": {
+            "baseline": {
+              "count": 1493,
+              "rmse": 4.411646551058058,
+              "p95": 7.9680974435002545,
+              "max": 8.641870071589121
+            },
+            "paired_baseline": {
+              "count": 1493,
+              "rmse": 4.411646551058058,
+              "p95": 7.9680974435002545,
+              "max": 8.641870071589121
+            },
+            "assisted": {
+              "count": 1493,
+              "rmse": 4.46675840459637,
+              "p95": 8.071942734933284,
+              "max": 8.763413562961315
+            },
+            "paired_endpoint_baseline_m": 8.641870071589121,
+            "paired_endpoint_assisted_m": 8.763413562961315
+          },
+          "publication_endpoint_time": {
+            "epoch_s": 174.89411882030964,
+            "baseline_published_at_s": 174.99461523103713,
+            "assisted_published_at_s": 174.99461523103713
+          }
+        }
+      }
+    },
+    {
+      "case": "outdoor_30s",
+      "mask_s": [
+        180,
+        210
+      ],
+      "arms": {
+        "current_outage": {
+          "old_epoch_window_errors": {
+            "baseline": {
+              "count": 2985,
+              "rmse": 4.161179315314609,
+              "p95": 9.598992943290343,
+              "max": 11.313294244226332
+            },
+            "paired_baseline": {
+              "count": 2985,
+              "rmse": 4.161179315314609,
+              "p95": 9.598992943290343,
+              "max": 11.313294244226332
+            },
+            "assisted": {
+              "count": 2985,
+              "rmse": 4.541430269853474,
+              "p95": 10.260667405752756,
+              "max": 11.963829671560234
+            },
+            "paired_endpoint_baseline_m": 11.313294244226332,
+            "paired_endpoint_assisted_m": 11.963829671560234
+          },
+          "publication_window_errors": {
+            "baseline": {
+              "count": 2985,
+              "rmse": 4.109564996145627,
+              "p95": 9.546044541540839,
+              "max": 11.26989725364747
+            },
+            "paired_baseline": {
+              "count": 2985,
+              "rmse": 4.109564996145627,
+              "p95": 9.546044541540839,
+              "max": 11.26989725364747
+            },
+            "assisted": {
+              "count": 2985,
+              "rmse": 4.488570868343345,
+              "p95": 10.205585631992715,
+              "max": 11.915542806229293
+            },
+            "paired_endpoint_baseline_m": 11.26989725364747,
+            "paired_endpoint_assisted_m": 11.915542806229293
+          },
+          "publication_endpoint_time": {
+            "epoch_s": 209.89701868379117,
+            "baseline_published_at_s": 209.99751509451866,
+            "assisted_published_at_s": 209.99751509451866
+          }
+        },
+        "known_outage": {
+          "old_epoch_window_errors": {
+            "baseline": {
+              "count": 2985,
+              "rmse": 4.161179315314609,
+              "p95": 9.598992943290343,
+              "max": 11.313294244226332
+            },
+            "paired_baseline": {
+              "count": 2985,
+              "rmse": 4.161179315314609,
+              "p95": 9.598992943290343,
+              "max": 11.313294244226332
+            },
+            "assisted": {
+              "count": 2985,
+              "rmse": 4.541430269853474,
+              "p95": 10.260667405752756,
+              "max": 11.963829671560234
+            },
+            "paired_endpoint_baseline_m": 11.313294244226332,
+            "paired_endpoint_assisted_m": 11.963829671560234
+          },
+          "publication_window_errors": {
+            "baseline": {
+              "count": 2985,
+              "rmse": 4.109564996145627,
+              "p95": 9.546044541540839,
+              "max": 11.26989725364747
+            },
+            "paired_baseline": {
+              "count": 2985,
+              "rmse": 4.109564996145627,
+              "p95": 9.546044541540839,
+              "max": 11.26989725364747
+            },
+            "assisted": {
+              "count": 2985,
+              "rmse": 4.488570868343345,
+              "p95": 10.205585631992715,
+              "max": 11.915542806229293
+            },
+            "paired_endpoint_baseline_m": 11.26989725364747,
+            "paired_endpoint_assisted_m": 11.915542806229293
+          },
+          "publication_endpoint_time": {
+            "epoch_s": 209.89701868379117,
+            "baseline_published_at_s": 209.99751509451866,
+            "assisted_published_at_s": 209.99751509451866
+          }
+        }
+      }
+    },
+    {
+      "case": "outdoor_60s",
+      "mask_s": [
+        180,
+        240
+      ],
+      "arms": {
+        "current_outage": {
+          "old_epoch_window_errors": {
+            "baseline": {
+              "count": 5970,
+              "rmse": 14.5005500376618,
+              "p95": 27.46721208677718,
+              "max": 28.07907466464568
+            },
+            "paired_baseline": {
+              "count": 5970,
+              "rmse": 14.5005500376618,
+              "p95": 27.46721208677718,
+              "max": 28.07907466464568
+            },
+            "assisted": {
+              "count": 5970,
+              "rmse": 14.83152887263781,
+              "p95": 27.90891415440897,
+              "max": 28.649820908981823
+            },
+            "paired_endpoint_baseline_m": 17.17753293302229,
+            "paired_endpoint_assisted_m": 17.107477942797605
+          },
+          "publication_window_errors": {
+            "baseline": {
+              "count": 5970,
+              "rmse": 14.483711664419918,
+              "p95": 27.46721208677718,
+              "max": 28.07907466464568
+            },
+            "paired_baseline": {
+              "count": 5970,
+              "rmse": 14.483711664419918,
+              "p95": 27.46721208677718,
+              "max": 28.07907466464568
+            },
+            "assisted": {
+              "count": 5970,
+              "rmse": 14.814836431263599,
+              "p95": 27.90891415440897,
+              "max": 28.649820908981823
+            },
+            "paired_endpoint_baseline_m": 16.98385299450718,
+            "paired_endpoint_assisted_m": 17.103240025644652
+          },
+          "publication_endpoint_time": {
+            "epoch_s": 239.89519729208948,
+            "baseline_published_at_s": 239.99569370281696,
+            "assisted_published_at_s": 239.99569370281696
+          }
+        },
+        "known_outage": {
+          "old_epoch_window_errors": {
+            "baseline": {
+              "count": 5970,
+              "rmse": 14.5005500376618,
+              "p95": 27.46721208677718,
+              "max": 28.07907466464568
+            },
+            "paired_baseline": {
+              "count": 5970,
+              "rmse": 14.5005500376618,
+              "p95": 27.46721208677718,
+              "max": 28.07907466464568
+            },
+            "assisted": {
+              "count": 5970,
+              "rmse": 14.302320698498006,
+              "p95": 27.81190900055181,
+              "max": 28.451848363996266
+            },
+            "paired_endpoint_baseline_m": 17.17753293302229,
+            "paired_endpoint_assisted_m": 13.865922394934046
+          },
+          "publication_window_errors": {
+            "baseline": {
+              "count": 5970,
+              "rmse": 14.483711664419918,
+              "p95": 27.46721208677718,
+              "max": 28.07907466464568
+            },
+            "paired_baseline": {
+              "count": 5970,
+              "rmse": 14.483711664419918,
+              "p95": 27.46721208677718,
+              "max": 28.07907466464568
+            },
+            "assisted": {
+              "count": 5970,
+              "rmse": 14.291163470512322,
+              "p95": 27.81190900055181,
+              "max": 28.451848363996266
+            },
+            "paired_endpoint_baseline_m": 16.98385299450718,
+            "paired_endpoint_assisted_m": 13.695627427713097
+          },
+          "publication_endpoint_time": {
+            "epoch_s": 239.89519729208948,
+            "baseline_published_at_s": 239.99569370281696,
+            "assisted_published_at_s": 239.99569370281696
+          }
+        }
+      }
+    },
+    {
+      "case": "outdoor_120s",
+      "mask_s": [
+        700,
+        820
+      ],
+      "arms": {
+        "current_outage": {
+          "old_epoch_window_errors": {
+            "baseline": {
+              "count": 11940,
+              "rmse": 11.659129132905008,
+              "p95": 22.889233436985183,
+              "max": 27.47617916258865
+            },
+            "paired_baseline": {
+              "count": 11940,
+              "rmse": 11.659129132905008,
+              "p95": 22.889233436985183,
+              "max": 27.47617916258865
+            },
+            "assisted": {
+              "count": 11940,
+              "rmse": 11.649333963066418,
+              "p95": 24.2200142209509,
+              "max": 28.677112968605236
+            },
+            "paired_endpoint_baseline_m": 2.6933413851822428,
+            "paired_endpoint_assisted_m": 15.725024538363268
+          },
+          "publication_window_errors": {
+            "baseline": {
+              "count": 11940,
+              "rmse": 11.64918292126449,
+              "p95": 22.889233436985183,
+              "max": 27.47617916258865
+            },
+            "paired_baseline": {
+              "count": 11940,
+              "rmse": 11.64918292126449,
+              "p95": 22.889233436985183,
+              "max": 27.47617916258865
+            },
+            "assisted": {
+              "count": 11940,
+              "rmse": 11.636706839982871,
+              "p95": 24.2200142209509,
+              "max": 28.677112968605236
+            },
+            "paired_endpoint_baseline_m": 17.42869709366802,
+            "paired_endpoint_assisted_m": 19.0417849990731
+          },
+          "publication_endpoint_time": {
+            "epoch_s": 819.890132641077,
+            "baseline_published_at_s": 819.9906290519237,
+            "assisted_published_at_s": 819.9906290519237
+          }
+        },
+        "known_outage": {
+          "old_epoch_window_errors": {
+            "baseline": {
+              "count": 11940,
+              "rmse": 11.659129132905008,
+              "p95": 22.889233436985183,
+              "max": 27.47617916258865
+            },
+            "paired_baseline": {
+              "count": 11940,
+              "rmse": 11.659129132905008,
+              "p95": 22.889233436985183,
+              "max": 27.47617916258865
+            },
+            "assisted": {
+              "count": 11940,
+              "rmse": 11.096639059979232,
+              "p95": 23.994229980007315,
+              "max": 28.347968608087214
+            },
+            "paired_endpoint_baseline_m": 2.6933413851822428,
+            "paired_endpoint_assisted_m": 2.84346688681049
+          },
+          "publication_window_errors": {
+            "baseline": {
+              "count": 11940,
+              "rmse": 11.64918292126449,
+              "p95": 22.889233436985183,
+              "max": 27.47617916258865
+            },
+            "paired_baseline": {
+              "count": 11940,
+              "rmse": 11.64918292126449,
+              "p95": 22.889233436985183,
+              "max": 27.47617916258865
+            },
+            "assisted": {
+              "count": 11940,
+              "rmse": 11.096056009767144,
+              "p95": 23.994229980007315,
+              "max": 28.347968608087214
+            },
+            "paired_endpoint_baseline_m": 17.42869709366802,
+            "paired_endpoint_assisted_m": 4.041228631472632
+          },
+          "publication_endpoint_time": {
+            "epoch_s": 819.890132641077,
+            "baseline_published_at_s": 819.9906290519237,
+            "assisted_published_at_s": 819.9906290519237
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "road-singular-prior-diagnosis-v1",
+  "prior_classification": "Valid PSD navigation prior of rank two; Udu constructor accepts exact fixed directions",
+  "diagnostic_source": "Private instrumentation only; no production source or tolerance changes",
+  "failed_stage": "prior_joint_covariance_valid",
+  "epoch_s": 0.003,
+  "state_index": 4,
+  "state_coordinate": "ECEF y velocity",
+  "scaled_pivot": -0.00015981754101816387,
+  "relative_negative_pivot_threshold": -2e-05,
+  "preceding_and_failed_pivots": [
+    0.9999999999999999,
+    1.9710983734100296e-08,
+    1.0,
+    1.9442274433477221e-10,
+    -0.00015981754101816387
+  ],
+  "minimum_scaled_eigenvalue": -6.304879152788314e-08,
+  "prior_navigation_position_velocity_covariance_6x6": [
+    [
+      8.002065294739929e-35,
+      -8.945426282191e-17,
+      -1.3727789222943604e-34,
+      9.002323063985674e-32,
+      4.1150941446805725e-25,
+      6.3618950280346695e-43
+    ],
+    [
+      -8.945426282191e-17,
+      100.0,
+      0.0,
+      -1.0063603867339205e-13,
+      -4.6002216436136223e-07,
+      0.0
+    ],
+    [
+      -1.3727789222943604e-34,
+      0.0,
+      9.405390739440918,
+      -2.745557956628026e-31,
+      2.002092429088057e-38,
+      -4.35577014457067e-08
+    ],
+    [
+      9.002323063985674e-32,
+      -1.0063603867339205e-13,
+      -2.745557956628026e-31,
+      1.0127613353532082e-28,
+      4.629481088040676e-22,
+      1.2715073979621239e-39
+    ],
+    [
+      4.1150941446805725e-25,
+      -4.6002216436136223e-07,
+      2.002092429088057e-38,
+      4.629481088040676e-22,
+      2.1162038220140945e-15,
+      0.0
+    ],
+    [
+      6.3618950280346695e-43,
+      0.0,
+      -4.35577014457067e-08,
+      1.2715073979621239e-39,
+      0.0,
+      2.017219154751263e-16
+    ]
+  ],
+  "prior_position_velocity_map_cross_6x2": [
+    [
+      0.0,
+      -1.229522435950106e-34
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      8.423890113830566
+    ],
+    [
+      0.0,
+      -2.459044844349563e-31
+    ],
+    [
+      0.0,
+      1.7931638727316984e-38
+    ],
+    [
+      0.0,
+      -3.901223522007058e-08
+    ]
+  ],
+  "prior_map_covariance_2x2": [
+    [
+      9.0,
+      0.0
+    ],
+    [
+      0.0,
+      9.0
+    ]
+  ],
+  "remaining_navigation_rows_and_columns": "Exact zero; reconstruct 21-state P and 21x2 C by zero padding the displayed blocks",
+  "full_native_prior_psd_checked_before_interval_moments": true,
+  "control": {
+    "name": "no_information_propagation_control",
+    "applied_factors": 0,
+    "same_step_3_pivot": true
+  },
+  "original_instrumentation_lines": [
+    "JOINT_FAIL negative_pivot k=4 d=-1.59817541018163867e-4",
+    "ROAD_REJECT prior epoch=0.003 cell=3"
+  ],
+  "source_sha256": {
+    "sensor_fusion/src/research_road.rs": "f1d8714fcf824de4ea66c48d270cfb0eae7916b45651df2e10e5f075698a26b4",
+    "sensor_fusion/src/navigation/dense.rs": "1fd4f99141e9d37da6e0e80e907b26f691ef1856150bdbe7b1fda18919ca8cdd",
+    "sensor_fusion/src/navigation/filter.rs": "717ce8283e68ed3a221acfae8a54e21566437e71dfaab8ebb24ddf1e55f6fc3e",
+    "sensor_fusion/src/fusion_types.rs": "f2a7a21e1cf22f79c3c20fbaf45197444f7e9d5aee6910bd998e2291929f710e"
+  }
+}

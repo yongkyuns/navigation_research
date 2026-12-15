@@ -1,0 +1,1632 @@
+{
+  "schema": "road-interval-consistency-v1",
+  "seed": 20261214,
+  "trials_per_scenario": 4096,
+  "truth_model": "Independent joint-prior draws conditioned on all unique fixed corridor events",
+  "coverage_scope": "Final-event conditional posterior only; no driving/IMU consistency claim",
+  "ellipse_interpretation": "Nominal Gaussian 95% ellipse; interval posterior need not be Gaussian",
+  "negative_controls": [
+    "wrong_independent_map_noise",
+    "wrong_repeat_cell_independence"
+  ],
+  "scenarios": [
+    {
+      "scenario": {
+        "name": "single_offset_interval",
+        "cells": [
+          {
+            "identity": "offset",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 8.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          }
+        ],
+        "position_sigma_m": 10.0,
+        "map_sigma_m": 3.0
+      },
+      "sampling": {
+        "attempted_prior_draws": 36391,
+        "accepted_independent_draws": 4096,
+        "acceptance_fraction": 0.11255530213514331,
+        "unique_cell_errors_per_complete_draw": 1,
+        "sample_sha256": "e34635c13782e809692465b273ab7a5ce5d5b6bf95b1095d2cb29e785c0794ec",
+        "seed": 17009640223873655725
+      },
+      "conditional_truth_mean": [
+        0.05245369127745479,
+        7.1833678226247395,
+        -0.04592511847716394,
+        -0.631417906408923
+      ],
+      "conditional_truth_covariance": [
+        [
+          100.12587264442386,
+          0.5918929265161575,
+          0.5398884951763935,
+          0.5567326449913617
+        ],
+        [
+          0.5918929265161575,
+          9.802193329493097,
+          -0.2916856869774091,
+          7.884937102528804
+        ],
+        [
+          0.5398884951763935,
+          -0.2916856869774091,
+          8.858340712396945,
+          -0.23320944555299783
+        ],
+        [
+          0.5567326449913617,
+          7.884937102528804,
+          -0.23320944555299783,
+          8.206515903961948
+        ]
+      ],
+      "arms": {
+        "schmidt": {
+          "events": {
+            "Applied": 1
+          },
+          "position_mean_m": [
+            0.0,
+            7.1851220566353495
+          ],
+          "position_covariance_m2": [
+            [
+              100.0,
+              0.0
+            ],
+            [
+              0.0,
+              10.182920866062418
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              9.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.0
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.08353712205438
+            ]
+          ],
+          "rmse_m": 10.48351002929127,
+          "mean_normalized_squared_position_error": 1.9634182482545746,
+          "nominal_95_ellipse": {
+            "covered": 3902,
+            "trials": 4096,
+            "fraction": 0.95263671875,
+            "binomial_wilson_95": [
+              0.9456967591536541,
+              0.9587284575879206
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        },
+        "augmented_moment_projection": {
+          "events": {
+            "Applied": 1
+          },
+          "position_mean_m": [
+            0.0,
+            7.1851220566353495
+          ],
+          "position_covariance_m2": [
+            [
+              100.0,
+              0.0
+            ],
+            [
+              0.0,
+              10.182920866062418
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            -0.6466609850971814
+          ],
+          "map_covariance_m2": [
+            [
+              9.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.272481659015106
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.08353712205438
+            ]
+          ],
+          "rmse_m": 10.48351002929127,
+          "mean_normalized_squared_position_error": 1.9634182482545746,
+          "nominal_95_ellipse": {
+            "covered": 3902,
+            "trials": 4096,
+            "fraction": 0.95263671875,
+            "binomial_wilson_95": [
+              0.9456967591536541,
+              0.9587284575879206
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        },
+        "wrong_independent_map_noise": {
+          "events": {
+            "Applied": 1
+          },
+          "position_mean_m": [
+            0.0,
+            7.1851220566353495
+          ],
+          "position_covariance_m2": [
+            [
+              100.0,
+              0.0
+            ],
+            [
+              0.0,
+              10.182920866062418
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              9.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.0
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "rmse_m": 10.48351002929127,
+          "mean_normalized_squared_position_error": 1.9634182482545746,
+          "nominal_95_ellipse": {
+            "covered": 3902,
+            "trials": 4096,
+            "fraction": 0.95263671875,
+            "binomial_wilson_95": [
+              0.9456967591536541,
+              0.9587284575879206
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        },
+        "wrong_repeat_cell_independence": {
+          "events": {
+            "Applied": 1
+          },
+          "position_mean_m": [
+            0.0,
+            7.1851220566353495
+          ],
+          "position_covariance_m2": [
+            [
+              100.0,
+              0.0
+            ],
+            [
+              0.0,
+              10.182920866062418
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              9.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.0
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.08353712205438
+            ]
+          ],
+          "rmse_m": 10.48351002929127,
+          "mean_normalized_squared_position_error": 1.9634182482545746,
+          "nominal_95_ellipse": {
+            "covered": 3902,
+            "trials": 4096,
+            "fraction": 0.95263671875,
+            "binomial_wilson_95": [
+              0.9456967591536541,
+              0.9587284575879206
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        }
+      }
+    },
+    {
+      "scenario": {
+        "name": "shared_translation_straight",
+        "cells": [
+          {
+            "identity": "straight-0",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-1",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-2",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-3",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-4",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-5",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-6",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-7",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-8",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-9",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-10",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-11",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-12",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-13",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-14",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "straight-15",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          }
+        ],
+        "position_sigma_m": 10.0,
+        "map_sigma_m": 3.0
+      },
+      "sampling": {
+        "attempted_prior_draws": 170767,
+        "accepted_independent_draws": 4096,
+        "acceptance_fraction": 0.023985898914895734,
+        "unique_cell_errors_per_complete_draw": 16,
+        "sample_sha256": "16e17b5aaeae21767f8bdeb25df3cb0146c812c358e370cbaa34e3e6db024f91",
+        "seed": 7811331417179184354
+      },
+      "conditional_truth_mean": [
+        -0.14136793798444566,
+        -0.07377610516619491,
+        -0.03277293785592848,
+        -0.06219104430025983
+      ],
+      "conditional_truth_covariance": [
+        [
+          100.0797193973525,
+          0.3848720786952996,
+          -0.17251693707787194,
+          0.47399032825228343
+        ],
+        [
+          0.3848720786952996,
+          8.348361597892241,
+          -0.36621716417809236,
+          8.148779544998904
+        ],
+        [
+          -0.17251693707787194,
+          -0.36621716417809236,
+          8.998500418944642,
+          -0.310088669724413
+        ],
+        [
+          0.47399032825228343,
+          8.148779544998904,
+          -0.310088669724413,
+          8.191881366815899
+        ]
+      ],
+      "arms": {
+        "schmidt": {
+          "events": {
+            "Applied": 16
+          },
+          "position_mean_m": [
+            0.0,
+            0.0
+          ],
+          "position_covariance_m2": [
+            [
+              100.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.908750461769197
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              9.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.0
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.809908604772215
+            ]
+          ],
+          "rmse_m": 10.412830407884616,
+          "mean_normalized_squared_position_error": 1.938231692306386,
+          "nominal_95_ellipse": {
+            "covered": 3908,
+            "trials": 4096,
+            "fraction": 0.9541015625,
+            "binomial_wilson_95": [
+              0.947256349406498,
+              0.9600958097840784
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        },
+        "augmented_moment_projection": {
+          "events": {
+            "Applied": 16
+          },
+          "position_mean_m": [
+            0.0,
+            0.0
+          ],
+          "position_covariance_m2": [
+            [
+              100.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.432211992096844
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              9.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.258300917135983
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.241100920711283
+            ]
+          ],
+          "rmse_m": 10.412830407884616,
+          "mean_normalized_squared_position_error": 1.9912124286911093,
+          "nominal_95_ellipse": {
+            "covered": 3900,
+            "trials": 4096,
+            "fraction": 0.9521484375,
+            "binomial_wilson_95": [
+              0.9451772774654191,
+              0.9582722917931549
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        },
+        "wrong_independent_map_noise": {
+          "events": {
+            "Applied": 16
+          },
+          "position_mean_m": [
+            0.0,
+            0.0
+          ],
+          "position_covariance_m2": [
+            [
+              100.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.708754381606718
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              9.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.0
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "rmse_m": 10.412830407884616,
+          "mean_normalized_squared_position_error": 12.78447716017678,
+          "nominal_95_ellipse": {
+            "covered": 1927,
+            "trials": 4096,
+            "fraction": 0.470458984375,
+            "binomial_wilson_95": [
+              0.455208331125314,
+              0.4857649961531485
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        },
+        "wrong_repeat_cell_independence": {
+          "events": {
+            "Applied": 16
+          },
+          "position_mean_m": [
+            0.0,
+            0.0
+          ],
+          "position_covariance_m2": [
+            [
+              100.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.908750461769197
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              9.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.0
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.809908604772215
+            ]
+          ],
+          "rmse_m": 10.412830407884616,
+          "mean_normalized_squared_position_error": 1.938231692306386,
+          "nominal_95_ellipse": {
+            "covered": 3908,
+            "trials": 4096,
+            "fraction": 0.9541015625,
+            "binomial_wilson_95": [
+              0.947256349406498,
+              0.9600958097840784
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        }
+      }
+    },
+    {
+      "scenario": {
+        "name": "shared_translation_turn",
+        "cells": [
+          {
+            "identity": "turn-n-0",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-n-1",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-n-2",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-n-3",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-n-4",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-n-5",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-n-6",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-n-7",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-e-0",
+            "normal": [
+              1.0,
+              0.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-e-1",
+            "normal": [
+              1.0,
+              0.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-e-2",
+            "normal": [
+              1.0,
+              0.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-e-3",
+            "normal": [
+              1.0,
+              0.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-e-4",
+            "normal": [
+              1.0,
+              0.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-e-5",
+            "normal": [
+              1.0,
+              0.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-e-6",
+            "normal": [
+              1.0,
+              0.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          },
+          {
+            "identity": "turn-e-7",
+            "normal": [
+              1.0,
+              0.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 2.0,
+            "local_variance_m2": 1.0
+          }
+        ],
+        "position_sigma_m": 10.0,
+        "map_sigma_m": 3.0
+      },
+      "sampling": {
+        "attempted_prior_draws": 1953248,
+        "accepted_independent_draws": 4096,
+        "acceptance_fraction": 0.00209701993807238,
+        "unique_cell_errors_per_complete_draw": 16,
+        "sample_sha256": "3d8cc8a42ea3278088a840e531acbe26753c16e2611fad7aae850fc05e1cec1e",
+        "seed": 5076046301745224478
+      },
+      "conditional_truth_mean": [
+        0.0218050197662057,
+        -0.05548057468222074,
+        0.03178455970640897,
+        -0.05806676347805448
+      ],
+      "conditional_truth_covariance": [
+        [
+          8.73241542686759,
+          0.06401675604193184,
+          8.263122167853284,
+          0.06082383031286209
+        ],
+        [
+          0.06401675604193184,
+          8.722613487208271,
+          0.031005334836749335,
+          8.338895468668856
+        ],
+        [
+          8.263122167853284,
+          0.031005334836749335,
+          8.252767791311927,
+          0.03312996507353034
+        ],
+        [
+          0.06082383031286209,
+          8.338895468668856,
+          0.03312996507353034,
+          8.381370171721105
+        ]
+      ],
+      "arms": {
+        "schmidt": {
+          "events": {
+            "Applied": 16
+          },
+          "position_mean_m": [
+            0.0,
+            0.0
+          ],
+          "position_covariance_m2": [
+            [
+              8.959611219409174,
+              0.0
+            ],
+            [
+              0.0,
+              8.959611219409174
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              9.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.0
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              8.738561838525433,
+              0.0
+            ],
+            [
+              0.0,
+              8.738561838525433
+            ]
+          ],
+          "rmse_m": 4.177836878752145,
+          "mean_normalized_squared_position_error": 1.9481114255996093,
+          "nominal_95_ellipse": {
+            "covered": 3930,
+            "trials": 4096,
+            "fraction": 0.95947265625,
+            "binomial_wilson_95": [
+              0.9529907280310358,
+              0.9650935534725474
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        },
+        "augmented_moment_projection": {
+          "events": {
+            "Applied": 16
+          },
+          "position_mean_m": [
+            0.0,
+            0.0
+          ],
+          "position_covariance_m2": [
+            [
+              8.575341661012187,
+              0.0
+            ],
+            [
+              0.0,
+              8.575341661012187
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              8.259460267454196,
+              0.0
+            ],
+            [
+              0.0,
+              8.259460267454196
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              8.228219250508902,
+              0.0
+            ],
+            [
+              0.0,
+              8.228219250508902
+            ]
+          ],
+          "rmse_m": 4.177836878752145,
+          "mean_normalized_squared_position_error": 2.0354082292508036,
+          "nominal_95_ellipse": {
+            "covered": 3891,
+            "trials": 4096,
+            "fraction": 0.949951171875,
+            "binomial_wilson_95": [
+              0.9428418769954561,
+              0.9562172785896152
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        },
+        "wrong_independent_map_noise": {
+          "events": {
+            "Applied": 16
+          },
+          "position_mean_m": [
+            0.0,
+            0.0
+          ],
+          "position_covariance_m2": [
+            [
+              1.4057944995155487,
+              0.0
+            ],
+            [
+              0.0,
+              1.4057944995155487
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              9.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.0
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "rmse_m": 4.177836878752145,
+          "mean_normalized_squared_position_error": 12.41598326887493,
+          "nominal_95_ellipse": {
+            "covered": 1572,
+            "trials": 4096,
+            "fraction": 0.3837890625,
+            "binomial_wilson_95": [
+              0.36901163549932664,
+              0.3987842635465258
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        },
+        "wrong_repeat_cell_independence": {
+          "events": {
+            "Applied": 16
+          },
+          "position_mean_m": [
+            0.0,
+            0.0
+          ],
+          "position_covariance_m2": [
+            [
+              8.959611219409174,
+              0.0
+            ],
+            [
+              0.0,
+              8.959611219409174
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              9.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.0
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              8.738561838525433,
+              0.0
+            ],
+            [
+              0.0,
+              8.738561838525433
+            ]
+          ],
+          "rmse_m": 4.177836878752145,
+          "mean_normalized_squared_position_error": 1.9481114255996093,
+          "nominal_95_ellipse": {
+            "covered": 3930,
+            "trials": 4096,
+            "fraction": 0.95947265625,
+            "binomial_wilson_95": [
+              0.9529907280310358,
+              0.9650935534725474
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        }
+      }
+    },
+    {
+      "scenario": {
+        "name": "persistent_cell_revisit",
+        "cells": [
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          },
+          {
+            "identity": "one-physical-cell",
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "offset_m": 0.0,
+            "half_width_m": 1.0,
+            "local_variance_m2": 9.0
+          }
+        ],
+        "position_sigma_m": 10.0,
+        "map_sigma_m": 0.5
+      },
+      "sampling": {
+        "attempted_prior_draws": 54523,
+        "accepted_independent_draws": 4096,
+        "acceptance_fraction": 0.07512425948682208,
+        "unique_cell_errors_per_complete_draw": 1,
+        "sample_sha256": "f2113af62e0a74ae1d20c4532f877cf58a561c25eaee35af8618c24e0931c378",
+        "seed": 13773598146832564613
+      },
+      "conditional_truth_mean": [
+        -0.04252392939471347,
+        -0.02245397494829863,
+        -0.0011716997591114527,
+        0.0003927236328151781
+      ],
+      "conditional_truth_covariance": [
+        [
+          98.07433269495087,
+          0.45314638920089634,
+          0.0410473082378281,
+          0.0028579575804803968
+        ],
+        [
+          0.45314638920089634,
+          8.539558133477337,
+          -0.01769149010365248,
+          0.24142015247948376
+        ],
+        [
+          0.0410473082378281,
+          -0.01769149010365248,
+          0.25406015162178547,
+          0.00281201211957913
+        ],
+        [
+          0.0028579575804803968,
+          0.24142015247948376,
+          0.00281201211957913,
+          0.248818644042811
+        ]
+      ],
+      "arms": {
+        "schmidt": {
+          "events": {
+            "Applied": 1,
+            "DuplicateCell": 15
+          },
+          "position_mean_m": [
+            0.0,
+            0.0
+          ],
+          "position_covariance_m2": [
+            [
+              100.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.74575596803551
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              0.25,
+              0.0
+            ],
+            [
+              0.0,
+              0.25
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.2281356100799112
+            ]
+          ],
+          "rmse_m": 10.324251765239447,
+          "mean_normalized_squared_position_error": 1.9567643322431787,
+          "nominal_95_ellipse": {
+            "covered": 3905,
+            "trials": 4096,
+            "fraction": 0.953369140625,
+            "binomial_wilson_95": [
+              0.9464763369080933,
+              0.9594123510579824
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        },
+        "augmented_moment_projection": {
+          "events": {
+            "Applied": 1,
+            "DuplicateCell": 15
+          },
+          "position_mean_m": [
+            0.0,
+            0.0
+          ],
+          "position_covariance_m2": [
+            [
+              100.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.74575596803551
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              0.25,
+              0.0
+            ],
+            [
+              0.0,
+              0.2494296609748002
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.2281356100799112
+            ]
+          ],
+          "rmse_m": 10.324251765239447,
+          "mean_normalized_squared_position_error": 1.9567643322431787,
+          "nominal_95_ellipse": {
+            "covered": 3905,
+            "trials": 4096,
+            "fraction": 0.953369140625,
+            "binomial_wilson_95": [
+              0.9464763369080933,
+              0.9594123510579824
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        },
+        "wrong_independent_map_noise": {
+          "events": {
+            "Applied": 1,
+            "DuplicateCell": 15
+          },
+          "position_mean_m": [
+            0.0,
+            0.0
+          ],
+          "position_covariance_m2": [
+            [
+              100.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.74575596803551
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              0.25,
+              0.0
+            ],
+            [
+              0.0,
+              0.25
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "rmse_m": 10.324251765239447,
+          "mean_normalized_squared_position_error": 1.9567643322431787,
+          "nominal_95_ellipse": {
+            "covered": 3905,
+            "trials": 4096,
+            "fraction": 0.953369140625,
+            "binomial_wilson_95": [
+              0.9464763369080933,
+              0.9594123510579824
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        },
+        "wrong_repeat_cell_independence": {
+          "events": {
+            "Applied": 16
+          },
+          "position_mean_m": [
+            0.0,
+            0.0
+          ],
+          "position_covariance_m2": [
+            [
+              100.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.8273374293506662
+            ]
+          ],
+          "map_mean_m": [
+            0.0,
+            0.0
+          ],
+          "map_covariance_m2": [
+            [
+              0.25,
+              0.0
+            ],
+            [
+              0.0,
+              0.25
+            ]
+          ],
+          "position_map_cross_m2": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.24850196935157992
+            ]
+          ],
+          "rmse_m": 10.324251765239447,
+          "mean_normalized_squared_position_error": 11.300346939756743,
+          "nominal_95_ellipse": {
+            "covered": 2053,
+            "trials": 4096,
+            "fraction": 0.501220703125,
+            "binomial_wilson_95": [
+              0.4859145615770645,
+              0.516524557130437
+            ],
+            "squared_radius": 5.991464547107982
+          }
+        }
+      }
+    }
+  ],
+  "native_verification": {
+    "passed": true,
+    "rows": 51,
+    "scenario_rows": {
+      "single_offset_interval": 1,
+      "shared_translation_straight": 16,
+      "shared_translation_turn": 16,
+      "persistent_cell_revisit": 16,
+      "rejected_far": 1,
+      "uninformative_wide": 1
+    },
+    "statuses": {
+      "Applied": 34,
+      "DuplicateCell": 15,
+      "InconsistentCorridor": 1,
+      "NoInformation": 1
+    },
+    "maximum_mean_difference_m": 4.354330762623704e-08,
+    "maximum_covariance_difference_m2": 4.7417185733422684e-07,
+    "tolerance": {
+      "absolute": 1e-05,
+      "relative": 2e-06
+    },
+    "reference": "Independent physical-unit Simpson integration and zero-map-gain Joseph form",
+    "scope": "Actual public-API position/map subblocks, not full navigation coverage",
+    "executable_sha256": "342be72e55024bf3774f4d701a7bf92294481dd940dbd137b48b7355225f4d42",
+    "trace_sha256": "48f0641e818cd7fc6ca4e3feae0031fc6fb16e2f59ab068f09e3751a00830a22"
+  },
+  "complete": true,
+  "execution": {
+    "python": "3.12.16",
+    "python_implementation": "CPython",
+    "seconds": 6.498627610999392,
+    "source_sha256": {
+      "__init__.py": "2db18add81c76da961c76fe35e61da322a49957d2f1aad7ad3a5887b7db39a3b",
+      "lab.py": "ad03ca3e4b818e85b3fa445799bc9a441588abe69f6718f46d3b19e385fbdeaa",
+      "native.py": "d3f6ede3f4fc2808610c4470c05785d87b52d0d32d2fa77c07e9615a73a9d3bd",
+      "native_probe.rs": "c097f921140598eeb2a50e7b9f4bb3b9c2e1262b832a5135e526c8700ddd0f91",
+      "run.py": "44ff423a4f9bcdb4f834d890f6e7b5a107c83c9d9e88f01ab49748afffb11db8"
+    }
+  }
+}

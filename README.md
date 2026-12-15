@@ -24,6 +24,12 @@ labelled phone timing profile. Covered-parking reference-error RMSE changes from
 3.112 m to 3.071 m. No new map factors are accepted during either parking outage;
 limited interior geometry support remains the main finding.
 
+The follow-up [causal road-aiding benchmark](integration/current_fusion/benchmark/README.md)
+adds mapped outdoor outages, supplied-road diagnostics, actual Leuven matcher
+comparisons and a controlled consistency study. Its
+[executed report](integration/current_fusion/benchmark/REPORT.md) separates
+association quality, road-update algebra and uncertainty calibration.
+
 ## Historical native integration and recorded-data evaluation
 
 The [native integration](integration/imu_gnss/README.md) runs the actual pinned Rust `SensorFusion` implementation, including its 18-error-state filter, mounting alignment, GNSS/NHC processing, gating and health policies. The upstream repository is unchanged; minimal research hooks are applied only to an isolated build.
