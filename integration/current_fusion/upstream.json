@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/yongkyuns/imu_gnss_fusion.git",
+  "revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+  "rust_toolchain": "1.90.0",
+  "research_base": "17d7eded1f13cd0a943a009f6cc164321a3afaf7",
+  "patch": "patches/road-map-poc.patch"
+}

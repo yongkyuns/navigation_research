@@ -1,0 +1,83 @@
+{
+  "archive_name": "road_segment_fusion_paired_exports_2026-12-14.zip",
+  "schema": "road-segment-paired-exports-v1",
+  "revision": 2,
+  "meaning": "Full-resolution native evaluator paired outputs. CSV correction statuses occur only at actual update epochs. JSON state/event outputs are unchanged from the initial evaluation. Recording inputs and repository source code are not duplicated.",
+  "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+  "research_patch_sha256": "79327f1c971446bee5b924152dbe1bd50944baf758d5f4ae1e1167b67850e680",
+  "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+  "supersedes": {
+    "archive_name": "road_segment_fusion_paired_exports_2026-12-14.zip",
+    "archive_sha256": "e98f3e74c58f049722ffdd076ec979bca7b261805e4a1d03397f26628dd605d5",
+    "reason": "Earlier CSV corridor_status values were held over later navigation rows; only the CSV event-status column is superseded. Original JSON events and metrics remain valid."
+  },
+  "csv_semantics": {
+    "corridor_status": "Discrete update status at the exact epoch; empty when no update occurred.",
+    "road_edge": "Last observed association context within the evaluator inspection window.",
+    "association_reason": "Last observed association context within the evaluator inspection window."
+  },
+  "files": [
+    {
+      "file": "default-100ms/urban-short-turn-loop-nominal-001/paired.json",
+      "bytes": 19376111,
+      "sha256": "a6659ee3d80a47fa4d9384a4888bffbb0144ffee5d07c4adf389dbe1a7aeb975",
+      "navigation_epochs": 16115
+    },
+    {
+      "file": "default-100ms/urban-short-turn-loop-nominal-001/paired.csv",
+      "bytes": 4280707,
+      "sha256": "5b1bc76c31e6db0ae989ea5c8438d79cdd46d5e4a909d9cd621c6706096455e0",
+      "navigation_epochs": 16115
+    },
+    {
+      "file": "default-100ms/urban-short-turn-loop-nominal-002/paired.json",
+      "bytes": 21963562,
+      "sha256": "d90e7c41ab3f61ddd5cbd176823b78a7062367155de38a690475eb77acd854a4",
+      "navigation_epochs": 18257
+    },
+    {
+      "file": "default-100ms/urban-short-turn-loop-nominal-002/paired.csv",
+      "bytes": 4848312,
+      "sha256": "b469db6bf164ff03ce5b0fb465dfe33b03ae28e7cd8912cf5a87cc7099238273",
+      "navigation_epochs": 18257
+    },
+    {
+      "file": "default-100ms/urban-stop-go-tight-turns-nominal-001/paired.json",
+      "bytes": 63305797,
+      "sha256": "29be93c9a4c7aa2fdbbc7f79dcc09014ebb5fe9ff024c1a67d18840109506b1c",
+      "navigation_epochs": 52641
+    },
+    {
+      "file": "default-100ms/urban-stop-go-tight-turns-nominal-001/paired.csv",
+      "bytes": 14035569,
+      "sha256": "ed34d404ba3d4f3aa5aded2d7c00e765f275b0030752f94d73739fad4977cd96",
+      "navigation_epochs": 52641
+    },
+    {
+      "file": "default-100ms/covered-parking-urban-drive-gnss-outage-001/paired.json",
+      "bytes": 239642582,
+      "sha256": "3003de2f720149fdf225ebfa48fe07550e42f8f4bf1a50475aa350ca25727d79",
+      "navigation_epochs": 201718
+    },
+    {
+      "file": "default-100ms/covered-parking-urban-drive-gnss-outage-001/paired.csv",
+      "bytes": 54038576,
+      "sha256": "8ce5b6850c55154e9ced9055d5dce4ec6388c9d008313cbe062ccfad0f28dcd8",
+      "navigation_epochs": 201718
+    },
+    {
+      "file": "phone-200ms/ios-mixed-road-drive-001/paired.json",
+      "bytes": 74952984,
+      "sha256": "0fc62e4a64c9a69c0cf2675fc9deb585ce3717a88d5de8402df52482e330d622",
+      "navigation_epochs": 64645
+    },
+    {
+      "file": "phone-200ms/ios-mixed-road-drive-001/paired.csv",
+      "bytes": 14773700,
+      "sha256": "663c144de29e93fdd20ab0214866d6ddc99df8cfe72f388619675983934cb947",
+      "navigation_epochs": 64645
+    }
+  ],
+  "archive_bytes": 115806981,
+  "archive_sha256": "5203becd51247ad651b4a5312b4f1faf68c96ab786f501daf70e93cc0ccb3f00"
+}

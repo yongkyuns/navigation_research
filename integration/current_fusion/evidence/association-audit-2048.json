@@ -1,0 +1,456 @@
+{
+  "schema": "current-fusion-association-audit-v1",
+  "method": {
+    "reference_inputs_used": false,
+    "reference_exclusion": "No reference positions or reference-error fields enter any calculation. Geometry uses exported map-free position, velocity and covariance plus the frozen graph.",
+    "canonical_cell": "floor(east_m/10), floor(north_m/10) of each selected candidate point; unique cells count once per recording regardless of update status.",
+    "nearest_geometry": "Finite Euclidean projection; nearest leg per canonical degree-two chain is selected before corridor and heading gates. For physical-nearest diagnostics only, distance ties within 1e-7 m prefer the smaller heading difference.",
+    "search_radius_m": "max_half_width + 3*sqrt(trace(P_en) + map_sigma^2)",
+    "normal_distance_gate_m": "half_width + 3*sqrt(n^T P_en n + map_sigma^2)",
+    "endpoint_gate": "Unclamped along-leg projection must be between 0 and leg length, inclusive.",
+    "heading_gate": "At speed >= 2 m/s, angle between directed tangent and velocity must be <= 60 degrees; otherwise heading is unused.",
+    "continuity_and_ambiguity": "Causal decisions are taken from the original exported candidates/selection; this report does not rerun or change the matcher.",
+    "percentiles": "NumPy linear interpolation; p50 is the median.",
+    "evidence_limit": "Limited support for the baseline trace does not by itself distinguish missing parking-interior geometry from navigation error; it is not evidence of surveyed road accuracy."
+  },
+  "execution": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "script_sha256": "ca39b18c0e4246bf9e4ed494737ab9275e50ac7bab987a2e3ad187e537e4b68c",
+    "arguments": [
+      "--run-dir",
+      "runs/current-fusion-full-history",
+      "--window",
+      "covered-parking-urban-drive-gnss-outage-001:1122.5:1250",
+      "--window",
+      "covered-parking-urban-drive-gnss-outage-001:1447:1506",
+      "--output",
+      "integration/current_fusion/evidence/association-audit-2048.json"
+    ]
+  },
+  "graph": {
+    "input_path": "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/maps/road-graph.json",
+    "sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+    "edges": 18963,
+    "chains": 17824,
+    "legs": 51497,
+    "map_horizontal_sigma_m": 1.5
+  },
+  "recordings": [
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "input_path": "runs/current-fusion-full-history/covered-parking-urban-drive-gnss-outage-001/assist.json",
+      "input_sha256": "3003de2f720149fdf225ebfa48fe07550e42f8f4bf1a50475aa350ca25727d79",
+      "mode": "assist",
+      "association_samples": 20172,
+      "supported_samples": 17564,
+      "distinct_proposed_cells": 1229,
+      "first_513th_distinct_proposed_cell_s": 607.0085857539177,
+      "updates": {
+        "Applied": 1229,
+        "DuplicateCell": 16335
+      },
+      "last_applied_epoch_s": 2097.470853555322,
+      "first_history_full_epoch_s": null,
+      "windows": [
+        {
+          "start_s": 1122.5,
+          "end_s": 1250.0,
+          "association_samples": 1269,
+          "supported_samples": 17,
+          "distinct_proposed_cells": 2,
+          "geometric_causes": {
+            "endpoint_extrapolation": 130,
+            "outside_distance_gate": 105,
+            "outside_search_radius": 1017,
+            "supported": 17
+          },
+          "exported_reasons": {
+            "no supported connected road; correction withheld": 1252,
+            "supported road corridor": 17
+          },
+          "updates": {
+            "DuplicateCell": 17
+          },
+          "distributions": {
+            "nearest_distance_m": {
+              "min": 0.09544400731597374,
+              "p50": 41.09771791951188,
+              "p95": 63.95671126106242,
+              "max": 68.76903042471986
+            },
+            "speed_mps": {
+              "min": 0.025578005746449427,
+              "p50": 4.030140980339056,
+              "p95": 6.294025847626212,
+              "max": 6.9615573220495275
+            },
+            "position_covariance_sqrt_trace_m": {
+              "min": 0.7027484331204142,
+              "p50": 5.066225657481369,
+              "p95": 8.127771038007165,
+              "max": 9.994498883131712
+            },
+            "nearest_normal_distance_gate_m": {
+              "min": 10.711887901766861,
+              "p50": 14.615485517425054,
+              "p95": 17.657592164050406,
+              "max": 22.64592661298347
+            }
+          },
+          "nearest_ways": [
+            {
+              "way_id": 74269392,
+              "highway": "service",
+              "service": null,
+              "name": null,
+              "samples": 521
+            },
+            {
+              "way_id": 34617150,
+              "highway": "service",
+              "service": "driveway",
+              "name": null,
+              "samples": 462
+            },
+            {
+              "way_id": 187046744,
+              "highway": "secondary",
+              "service": null,
+              "name": "Cornwall Road",
+              "samples": 169
+            },
+            {
+              "way_id": 1513408563,
+              "highway": "service",
+              "service": "driveway",
+              "name": null,
+              "samples": 117
+            }
+          ],
+          "support_ranges_s": [
+            {
+              "start_s": 1248.3766791467667,
+              "end_s": 1249.984621718645,
+              "samples": 17
+            }
+          ],
+          "key_samples": {
+            "first": {
+              "epoch_s": 1122.5551728904247,
+              "cause": "endpoint_extrapolation",
+              "exported_reason": "no supported connected road; correction withheld",
+              "selected_edge_id": null,
+              "nearest_distance_m": 5.9607591749395645,
+              "nearest_endpoint_excess_m": 5.387155994436837,
+              "nearest_heading_deg": 3.4956829952781483,
+              "speed_mps": 3.6533487894705283,
+              "position_covariance_sqrt_trace_m": 0.7027484331204142,
+              "nearest_normal_distance_gate_m": 10.711887901766861,
+              "nearest_edge_id": "74269392:0:8:-1",
+              "nearest_way_id": 74269392,
+              "nearest_highway": "service",
+              "nearest_tags": {
+                "lanes": "4"
+              },
+              "baseline_position_enu_m": [
+                2255.8579821054786,
+                -2176.7516464671908
+              ]
+            },
+            "middle": {
+              "epoch_s": 1186.2698973045349,
+              "cause": "outside_search_radius",
+              "exported_reason": "no supported connected road; correction withheld",
+              "selected_edge_id": null,
+              "nearest_distance_m": 36.475178406037514,
+              "nearest_endpoint_excess_m": 28.925745291492618,
+              "nearest_heading_deg": 2.2446306507791745,
+              "speed_mps": 4.238255906199375,
+              "position_covariance_sqrt_trace_m": 4.806745455129242,
+              "nearest_normal_distance_gate_m": 14.384225382339281,
+              "nearest_edge_id": "74269392:0:8:1",
+              "nearest_way_id": 74269392,
+              "nearest_highway": "service",
+              "nearest_tags": {
+                "lanes": "4"
+              },
+              "baseline_position_enu_m": [
+                2284.935479850368,
+                -2166.982730405327
+              ]
+            },
+            "last": {
+              "epoch_s": 1249.984621718645,
+              "cause": "supported",
+              "exported_reason": "supported road corridor",
+              "selected_edge_id": "74269392:0:8:1",
+              "nearest_distance_m": 0.09544400731597374,
+              "nearest_endpoint_excess_m": 0.0,
+              "nearest_heading_deg": 14.932687497846958,
+              "speed_mps": 5.144991292834958,
+              "position_covariance_sqrt_trace_m": 9.215187388085665,
+              "nearest_normal_distance_gate_m": 18.625229288029402,
+              "nearest_edge_id": "74269392:0:8:1",
+              "nearest_way_id": 74269392,
+              "nearest_highway": "service",
+              "nearest_tags": {
+                "lanes": "4"
+              },
+              "baseline_position_enu_m": [
+                2246.8208019803524,
+                -2186.448530386867
+              ]
+            },
+            "farthest_from_map": {
+              "epoch_s": 1233.7042031775713,
+              "cause": "outside_search_radius",
+              "exported_reason": "no supported connected road; correction withheld",
+              "selected_edge_id": null,
+              "nearest_distance_m": 68.76903042471986,
+              "nearest_endpoint_excess_m": 68.52902088016984,
+              "nearest_heading_deg": 3.1167207281936085,
+              "speed_mps": 4.425984178258537,
+              "position_covariance_sqrt_trace_m": 6.216953167250077,
+              "nearest_normal_distance_gate_m": 16.05311219047237,
+              "nearest_edge_id": "74269392:0:8:1",
+              "nearest_way_id": 74269392,
+              "nearest_highway": "service",
+              "nearest_tags": {
+                "lanes": "4"
+              },
+              "baseline_position_enu_m": [
+                2291.611824772035,
+                -2124.610218884134
+              ]
+            }
+          }
+        },
+        {
+          "start_s": 1447.0,
+          "end_s": 1506.0,
+          "association_samples": 587,
+          "supported_samples": 11,
+          "distinct_proposed_cells": 2,
+          "geometric_causes": {
+            "endpoint_extrapolation": 76,
+            "outside_distance_gate": 25,
+            "outside_search_radius": 475,
+            "supported": 11
+          },
+          "exported_reasons": {
+            "no supported connected road; correction withheld": 576,
+            "supported road corridor": 11
+          },
+          "updates": {
+            "DuplicateCell": 11
+          },
+          "distributions": {
+            "nearest_distance_m": {
+              "min": 4.712543070229185,
+              "p50": 38.54180669107845,
+              "p95": 55.2447880560366,
+              "max": 57.09324484355809
+            },
+            "speed_mps": {
+              "min": 1.9956573426060527,
+              "p50": 4.8635790337073,
+              "p95": 6.756653554643994,
+              "max": 7.109025250524611
+            },
+            "position_covariance_sqrt_trace_m": {
+              "min": 0.6746633952515658,
+              "p50": 3.509752430970748,
+              "p95": 5.098934198250518,
+              "max": 5.966866167637166
+            },
+            "nearest_normal_distance_gate_m": {
+              "min": 10.685476533962616,
+              "p50": 13.136035095093057,
+              "p95": 14.37736017200653,
+              "max": 14.476271486081233
+            }
+          },
+          "nearest_ways": [
+            {
+              "way_id": 74269392,
+              "highway": "service",
+              "service": null,
+              "name": null,
+              "samples": 251
+            },
+            {
+              "way_id": 34617150,
+              "highway": "service",
+              "service": "driveway",
+              "name": null,
+              "samples": 193
+            },
+            {
+              "way_id": 187046744,
+              "highway": "secondary",
+              "service": null,
+              "name": "Cornwall Road",
+              "samples": 143
+            }
+          ],
+          "support_ranges_s": [
+            {
+              "start_s": 1504.9440157859326,
+              "end_s": 1505.948979893446,
+              "samples": 11
+            }
+          ],
+          "key_samples": {
+            "first": {
+              "epoch_s": 1447.0580831952095,
+              "cause": "endpoint_extrapolation",
+              "exported_reason": "no supported connected road; correction withheld",
+              "selected_edge_id": null,
+              "nearest_distance_m": 7.92762081868072,
+              "nearest_endpoint_excess_m": 5.954264742330986,
+              "nearest_heading_deg": 22.071861763738934,
+              "speed_mps": 3.55259156801374,
+              "position_covariance_sqrt_trace_m": 0.6746633952515658,
+              "nearest_normal_distance_gate_m": 10.685476533962616,
+              "nearest_edge_id": "74269392:0:8:-1",
+              "nearest_way_id": 74269392,
+              "nearest_highway": "service",
+              "nearest_tags": {
+                "lanes": "4"
+              },
+              "baseline_position_enu_m": [
+                2258.4408325805875,
+                -2177.6718996304717
+              ]
+            },
+            "middle": {
+              "epoch_s": 1476.5035315443279,
+              "cause": "outside_search_radius",
+              "exported_reason": "no supported connected road; correction withheld",
+              "selected_edge_id": null,
+              "nearest_distance_m": 37.296816112435245,
+              "nearest_endpoint_excess_m": 33.660963029028494,
+              "nearest_heading_deg": 40.294859868526196,
+              "speed_mps": 4.398726585929305,
+              "position_covariance_sqrt_trace_m": 3.3439702158258804,
+              "nearest_normal_distance_gate_m": 13.009669788415641,
+              "nearest_edge_id": "34617150:0:8:1",
+              "nearest_way_id": 34617150,
+              "nearest_highway": "service",
+              "nearest_tags": {
+                "lanes": "2",
+                "oneway": "yes",
+                "service": "driveway"
+              },
+              "baseline_position_enu_m": [
+                2312.0043701133127,
+                -2098.140444621275
+              ]
+            },
+            "last": {
+              "epoch_s": 1505.948979893446,
+              "cause": "supported",
+              "exported_reason": "supported road corridor",
+              "selected_edge_id": "74269392:0:8:1",
+              "nearest_distance_m": 4.797115081407736,
+              "nearest_endpoint_excess_m": 0.0,
+              "nearest_heading_deg": 1.6024353382911234,
+              "speed_mps": 6.019393689543525,
+              "position_covariance_sqrt_trace_m": 4.193206306479918,
+              "nearest_normal_distance_gate_m": 14.451841591016276,
+              "nearest_edge_id": "74269392:0:8:1",
+              "nearest_way_id": 74269392,
+              "nearest_highway": "service",
+              "nearest_tags": {
+                "lanes": "4"
+              },
+              "baseline_position_enu_m": [
+                2243.8113132982503,
+                -2182.1498575616506
+              ]
+            },
+            "farthest_from_map": {
+              "epoch_s": 1483.3372874752283,
+              "cause": "outside_search_radius",
+              "exported_reason": "no supported connected road; correction withheld",
+              "selected_edge_id": null,
+              "nearest_distance_m": 57.09324484355809,
+              "nearest_endpoint_excess_m": 46.697842927546,
+              "nearest_heading_deg": 10.046770542042992,
+              "speed_mps": 5.197395474384566,
+              "position_covariance_sqrt_trace_m": 3.517360543293111,
+              "nearest_normal_distance_gate_m": 13.575371591459843,
+              "nearest_edge_id": "34617150:0:8:1",
+              "nearest_way_id": 34617150,
+              "nearest_highway": "service",
+              "nearest_tags": {
+                "lanes": "2",
+                "oneway": "yes",
+                "service": "driveway"
+              },
+              "baseline_position_enu_m": [
+                2317.404056785257,
+                -2118.6964180537107
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "urban-short-turn-loop-nominal-001",
+      "input_path": "runs/current-fusion-full-history/urban-short-turn-loop-nominal-001/assist.json",
+      "input_sha256": "a6659ee3d80a47fa4d9384a4888bffbb0144ffee5d07c4adf389dbe1a7aeb975",
+      "mode": "assist",
+      "association_samples": 1612,
+      "supported_samples": 1600,
+      "distinct_proposed_cells": 157,
+      "first_513th_distinct_proposed_cell_s": null,
+      "updates": {
+        "Applied": 157,
+        "DuplicateCell": 1443
+      },
+      "last_applied_epoch_s": 166.09353574883937,
+      "first_history_full_epoch_s": null,
+      "windows": []
+    },
+    {
+      "dataset": "urban-short-turn-loop-nominal-002",
+      "input_path": "runs/current-fusion-full-history/urban-short-turn-loop-nominal-002/assist.json",
+      "input_sha256": "d90e7c41ab3f61ddd5cbd176823b78a7062367155de38a690475eb77acd854a4",
+      "mode": "assist",
+      "association_samples": 1826,
+      "supported_samples": 1813,
+      "distinct_proposed_cells": 147,
+      "first_513th_distinct_proposed_cell_s": null,
+      "updates": {
+        "Applied": 147,
+        "DuplicateCell": 1666
+      },
+      "last_applied_epoch_s": 184.1868429515958,
+      "first_history_full_epoch_s": null,
+      "windows": []
+    },
+    {
+      "dataset": "urban-stop-go-tight-turns-nominal-001",
+      "input_path": "runs/current-fusion-full-history/urban-stop-go-tight-turns-nominal-001/assist.json",
+      "input_sha256": "29be93c9a4c7aa2fdbbc7f79dcc09014ebb5fe9ff024c1a67d18840109506b1c",
+      "mode": "assist",
+      "association_samples": 5265,
+      "supported_samples": 5105,
+      "distinct_proposed_cells": 341,
+      "first_513th_distinct_proposed_cell_s": null,
+      "updates": {
+        "Applied": 341,
+        "DuplicateCell": 4764
+      },
+      "last_applied_epoch_s": 507.6900780169964,
+      "first_history_full_epoch_s": null,
+      "windows": []
+    }
+  ],
+  "distinct_proposed_cells_union": 1503,
+  "maximum_distinct_proposed_cells_per_recording": 1229,
+  "capacity_interpretation": "History resets for each replay. Capacity for these recordings must cover the per-recording maximum, not the union. Omitted recordings are unmeasured."
+}

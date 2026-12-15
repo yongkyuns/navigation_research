@@ -1,0 +1,127 @@
+{
+  "schema": "current-fusion-validation-v1",
+  "evaluation_date": "2026-12-14",
+  "user_timezone": "America/Toronto",
+  "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+  "research_patch_sha256": "79327f1c971446bee5b924152dbe1bd50944baf758d5f4ae1e1167b67850e680",
+  "research_source_tree": "7060d835ebc77876be0c3700580e2dc4823dd981",
+  "rust_toolchain": "1.90.0",
+  "tests": [
+    {
+      "group": "sensor_fusion",
+      "passed": 116,
+      "failed": 0,
+      "ignored_in_this_invocation": 1,
+      "command": "cargo +1.90.0 test --release --locked -p sensor_fusion",
+      "log": "core-tests-release.txt",
+      "execution_source_tree": "5d2fc8165a2d34d2134f5ad367534fbf10aa4db3",
+      "execution_note": "Retained initial execution; this test group and its implementation were unchanged by the CSV correction."
+    },
+    {
+      "group": "evaluator_library",
+      "passed": 130,
+      "failed": 0,
+      "ignored_in_this_invocation": 5,
+      "command": "cargo +1.90.0 test --release --locked -p fusion_tools --lib",
+      "log": "evaluator-tests-release.txt",
+      "execution_source_tree": "7060d835ebc77876be0c3700580e2dc4823dd981",
+      "execution_note": "Rerun after the CSV export correction."
+    },
+    {
+      "group": "replay_equivalence",
+      "passed": 2,
+      "failed": 0,
+      "ignored_in_this_invocation": 0,
+      "command": "cargo +1.90.0 test --release --locked -p fusion_tools --test visualizer_replay_equivalence",
+      "log": "replay-equivalence-tests.txt",
+      "execution_source_tree": "5d2fc8165a2d34d2134f5ad367534fbf10aa4db3",
+      "execution_note": "Retained initial execution; this test group and its implementation were unchanged by the CSV correction."
+    },
+    {
+      "group": "native_road_workspace",
+      "passed": 1,
+      "failed": 0,
+      "ignored_in_this_invocation": 0,
+      "command": "XDG_RUNTIME_DIR=/tmp/road-render-runtime target/release/deps/fusion_tools-ce8f5285237467a3 render_road_research_workspace --ignored --nocapture",
+      "log": "native-render.txt",
+      "execution_source_tree": "5d2fc8165a2d34d2134f5ad367534fbf10aa4db3",
+      "execution_note": "Retained initial execution; this test group and its implementation were unchanged by the CSV correction."
+    },
+    {
+      "group": "preparation_and_qualification",
+      "passed": 23,
+      "failed": 0,
+      "command": "python3 -m unittest discover -s integration/current_fusion/tests -v",
+      "log": "python-tests.txt",
+      "execution_source_tree": "7060d835ebc77876be0c3700580e2dc4823dd981",
+      "execution_note": "Rerun after the CSV export correction."
+    }
+  ],
+  "total_passing_checks": 272,
+  "counting_note": "This counts each named test once per listed group, excluding repeated invocations. One of the five ignored evaluator library tests was invoked separately for native rendering.",
+  "build_checks": [
+    {
+      "name": "rustfmt",
+      "command": "cargo +1.90.0 fmt --all -- --check",
+      "exit_code": 0,
+      "execution_source_tree": "7060d835ebc77876be0c3700580e2dc4823dd981",
+      "execution_note": "Rerun after the CSV export correction."
+    },
+    {
+      "name": "native_release_evaluator",
+      "command": "cargo +1.90.0 build --release --locked -p fusion_tools --bin visualizer",
+      "exit_code": 0,
+      "log": "default-profile-build-evaluator.log",
+      "execution_source_tree": "7060d835ebc77876be0c3700580e2dc4823dd981",
+      "execution_note": "Rerun after the CSV export correction."
+    },
+    {
+      "name": "portable_no_std_core",
+      "command": "cargo +1.90.0 check --locked -p sensor_fusion --no-default-features --features portable-math",
+      "exit_code": 0,
+      "log": "no-std-check.txt",
+      "execution_source_tree": "5d2fc8165a2d34d2134f5ad367534fbf10aa4db3",
+      "execution_note": "Retained initial check; the correction changes only native CSV export and its native test."
+    },
+    {
+      "name": "wasm_evaluator",
+      "command": "cargo +1.90.0 check --locked -p fusion_tools --bin visualizer --features portable-math --target wasm32-unknown-unknown",
+      "exit_code": 0,
+      "log": "wasm-check.txt",
+      "execution_source_tree": "5d2fc8165a2d34d2134f5ad367534fbf10aa4db3",
+      "execution_note": "Retained initial check; the correction changes only native CSV export and its native test."
+    }
+  ],
+  "default_profile": {
+    "selected_recordings": 5,
+    "complete": true,
+    "qualification_passed": false,
+    "successful_recordings": 4,
+    "failure": "Both controls reject ios-mixed-road-drive-001 at GNSS timestamp 543.612842560 s with ObservationTooLate. This is not numerical parity.",
+    "evidence": "default-profile-summary.json"
+  },
+  "explicit_phone_200ms": {
+    "complete": true,
+    "qualification_passed": true,
+    "evidence": "phone-buffer-200ms-summary.json"
+  },
+  "exact_baseline_compared_epochs": 353376,
+  "source_verification": "Fresh preparations and both full qualification runs verify the corrected patch, exact source trees, graph and input hashes. The prepared source differs from the initial version only in tools/src/visualizer/road_replay.rs.",
+  "render_fixture": "Synthetic native workspace, CPU llvmpipe OpenGL; image checked for presentation. It is not a real-recording accuracy result or a live browser interaction test.",
+  "render_image": "evaluator-synthetic-road.png",
+  "scope_limits": [
+    "No statistical covariance calibration",
+    "No independent road-identity correctness labels",
+    "No MCU memory, flash or execution-time qualification",
+    "No newly applied map factor inside either covered-parking gap"
+  ],
+  "environment_note": "One extra debug-test link attempt exhausted local disk. Generated build cache was cleared and the final release core and evaluator test runs passed. This environmental failure is not included as a passing test.",
+  "initial_research_patch_sha256": "0d266b014b7ad52daf0c3bd8d15436282b6ced6dbb820dec2c0153986a9e9cf1",
+  "initial_research_source_tree": "5d2fc8165a2d34d2134f5ad367534fbf10aa4db3",
+  "csv_export_review": {
+    "evidence": "csv-export-review.json",
+    "change": "corridor_status occurs only at the actual update epoch; road_edge and association_reason retain held context. Qualification now checks CSV/JSON timestamp, row-count and event correspondence.",
+    "regressions_added": 2,
+    "full_recordings_replayed": true
+  }
+}

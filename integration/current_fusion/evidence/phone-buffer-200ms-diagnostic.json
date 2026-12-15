@@ -1,0 +1,10 @@
+{
+  "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+  "experiment": "Separate explicit 200 ms buffer sensitivity diagnosis; original default rejection retained",
+  "profile": "FusionTuningConfig::default() with only buffer_latency_s=0.2; create_filter(None)",
+  "diagnostic_source_sha256": "3f8295a6e4469813048d5925eb4cf4a9db9f29bba2c196f4c04bac51106eadec",
+  "result_exit_code": 0,
+  "upstream_source_and_recording_modified": false,
+  "binary_linkage": "Existing current-control target/release/deps rlibs; compiled with rustc +1.90.0 --edition 2024 -C opt-level=3",
+  "log": "/workspace/scratch/77ce5b36dd89/navigation_research/runs/current-preflight/phone-buffer-200ms-diagnostic.log"
+}

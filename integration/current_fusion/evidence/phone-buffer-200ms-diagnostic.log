@@ -1,0 +1,6 @@
+EXPLICIT BUFFER SENSITIVITY RUN: buffer_latency_s=0.200000000000; upstream defaults otherwise; no input changes or skipped events
+gnss index=543 stamp=543.612842559814 latest_imu=543.611333250999 filter_epoch=543.410692691803 delay=0.102001324296 corrected_stamp=543.510841235518 margin_s=0.100148543715
+input_result=Ok(()); delivered_imu=67101/67101 delivered_gnss=673/673
+eof_error=None
+final_filter_epoch_s=673.042710661888 final_input_imu_epoch_s=673.042710661888 final_delay_s=0.119290344417
+learned_delay_range_s=[-0.000418335403,0.119834005833] minimum_receiver_admission_margin_s=0.081510394812

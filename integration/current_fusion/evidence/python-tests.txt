@@ -1,0 +1,36 @@
+test_checksum_is_verified_before_compiling (test_prepare_map.MapCompilerTests.test_checksum_is_verified_before_compiling) ... ok
+test_crossing_bridge_and_coincident_nodes_do_not_create_topology (test_prepare_map.MapCompilerTests.test_crossing_bridge_and_coincident_nodes_do_not_create_topology) ... ok
+test_existing_graph_output_fails_before_fetch (test_prepare_map.MapCompilerTests.test_existing_graph_output_fails_before_fetch) ... ok
+test_existing_snapshot_is_never_overwritten_or_refetched (test_prepare_map.MapCompilerTests.test_existing_snapshot_is_never_overwritten_or_refetched) ... ok
+test_explicit_motor_vehicle_access_and_private_geometry_policy (test_prepare_map.MapCompilerTests.test_explicit_motor_vehicle_access_and_private_geometry_policy) ... ok
+test_fixed_enu_projection_orientation_and_height (test_prepare_map.MapCompilerTests.test_fixed_enu_projection_orientation_and_height) ... ok
+test_geographic_query_includes_restrictions_without_reference_route (test_prepare_map.MapCompilerTests.test_geographic_query_includes_restrictions_without_reference_route) ... ok
+test_graph_is_invariant_to_source_element_order (test_prepare_map.MapCompilerTests.test_graph_is_invariant_to_source_element_order) ... ok
+test_incomplete_or_malformed_map_fails (test_prepare_map.MapCompilerTests.test_incomplete_or_malformed_map_fails) ... ok
+test_oneway_reverse_and_roundabout_directions (test_prepare_map.MapCompilerTests.test_oneway_reverse_and_roundabout_directions) ... ok
+test_query_coverage_is_diagnostic_and_never_prunes_roads (test_prepare_map.MapCompilerTests.test_query_coverage_is_diagnostic_and_never_prunes_roads) ... ok
+test_restrictions_are_retained_but_not_claimed_as_applied (test_prepare_map.MapCompilerTests.test_restrictions_are_retained_but_not_claimed_as_applied) ... ok
+test_shared_node_splits_full_way_and_preserves_layer_transition (test_prepare_map.MapCompilerTests.test_shared_node_splits_full_way_and_preserves_layer_transition) ... ok
+test_unknown_oneway_and_conditional_direction_are_withheld (test_prepare_map.MapCompilerTests.test_unknown_oneway_and_conditional_direction_are_withheld) ... ok
+test_width_fallback_is_explicit_and_not_inferred_from_lanes (test_prepare_map.MapCompilerTests.test_width_fallback_is_explicit_and_not_inferred_from_lanes) ... ok
+test_arms_require_exact_baseline_and_nonempty_epochs (test_qualification.QualificationTests.test_arms_require_exact_baseline_and_nonempty_epochs) ... ok
+test_csv_statuses_match_exact_events_and_preserve_empty_intermediate_rows (test_qualification.QualificationTests.test_csv_statuses_match_exact_events_and_preserve_empty_intermediate_rows) ... ok
+test_dataset_members_cannot_overwrite_each_other_after_decompression (test_qualification.QualificationTests.test_dataset_members_cannot_overwrite_each_other_after_decompression) ... ok
+test_graph_must_reproduce_from_retained_snapshot (test_qualification.QualificationTests.test_graph_must_reproduce_from_retained_snapshot) ... ok
+test_input_tampering_fails_before_replay (test_qualification.QualificationTests.test_input_tampering_fails_before_replay) ... ok
+test_prepare_uses_committed_sources_and_refuses_existing_output (test_qualification.QualificationTests.test_prepare_uses_committed_sources_and_refuses_existing_output) ... Cloning into '/tmp/tmpqy82km13/control'...
+done.
+HEAD is now at 875efc8 fixture
+ok
+test_replay_rejections_are_retained_but_parity_errors_stay_fatal (test_qualification.QualificationTests.test_replay_rejections_are_retained_but_parity_errors_stay_fatal) ... Qualifying rejected
+Qualifying arm-failure
+Qualifying following
+Qualifying following
+Qualifying following
+ok
+test_window_reports_missing_reference_without_dropping_denominator (test_qualification.QualificationTests.test_window_reports_missing_reference_without_dropping_denominator) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.107s
+
+OK

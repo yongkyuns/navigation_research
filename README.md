@@ -2,9 +2,29 @@
 
 Research on **tiled-road-aided, loosely coupled INS/GNSS navigation** for low-bandwidth devices using receiver PVT and a consumer IMU. RouteFusion maintains alternative road-conditioned navigation filters, finite-width road corridors, persistent error states, and an independent map-free fallback.
 
-The repository contains the original **planar Python research prototype** and a separate **native 3-D `imu_gnss_fusion` integration**. Neither is field-qualified u-blox M9 / LSM6DSO firmware. Road identity and physical coordinate accuracy are separate outputs, and failure/abstention cases remain visible.
+The repository contains the original **planar Python research prototype**, the historical **native 3-D integration**, and a **current-filter map POC** using the refactored `imu_gnss_fusion` evaluator. These remain research experiments. Road identity and physical coordinate accuracy are separate outputs, and failure/abstention cases remain visible.
 
-## Native integration and recorded-data evaluation
+## Current-filter map POC
+
+[Current integration](integration/current_fusion/README.md) pins the refactored
+21-error-state filter and reuses its native/browser evaluation tool. All POC
+changes live in this research repository as a checked Git patch against an
+isolated upstream checkout. Upstream `imu_gnss_fusion` remains unchanged.
+
+The experiment compares the independent baseline, causal map association, and
+finite-width corridor feedback. A frozen OSM extract covers the earlier urban
+recordings and the covered-parking drive. The [map record](integration/current_fusion/maps/README.md)
+distinguishes mapped geometry, assumed widths, missing information and
+unsupported restrictions. Reproduction uses the existing evaluator for both
+plots and full-resolution exports; it does not introduce another playback app.
+
+The [executed comparison](integration/current_fusion/REPORT.md) preserves exact
+map-free baseline agreement on four default-profile drives and a separately
+labelled phone timing profile. Covered-parking reference-error RMSE changes from
+3.112 m to 3.071 m. No new map factors are accepted during either parking outage;
+limited interior geometry support remains the main finding.
+
+## Historical native integration and recorded-data evaluation
 
 The [native integration](integration/imu_gnss/README.md) runs the actual pinned Rust `SensorFusion` implementation, including its 18-error-state filter, mounting alignment, GNSS/NHC processing, gating and health policies. The upstream repository is unchanged; minimal research hooks are applied only to an isolated build.
 

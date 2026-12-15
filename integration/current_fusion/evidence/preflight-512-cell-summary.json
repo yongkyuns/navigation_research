@@ -1,0 +1,106 @@
+{
+  "schema": "road-history-budget-preflight-v1",
+  "max_road_cells": 512,
+  "patch_sha256": "41e76f728658b241d0cdec946954d8af56200e3b29700be9432a7190e9afd4b1",
+  "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+  "parking_replay_sha256": "edad68403209ce7aa1f5b6626d22baced1474f06352ff01f3eeeae5f76cd121d",
+  "metrics": {
+    "navigation_epochs": 201718,
+    "reference_pairs": 201360,
+    "assisted_epochs": 201718,
+    "paired_reference_epochs": 201360,
+    "baseline_reference": {
+      "count": 201360,
+      "rmse_m": 3.1120822387735276,
+      "p50_m": 1.0263138545956971,
+      "p95_m": 6.164754602858076,
+      "p99_m": 12.742560796847984,
+      "max_m": 27.48880880622577
+    },
+    "paired_baseline_reference": {
+      "count": 201360,
+      "rmse_m": 3.1120822387735276,
+      "p50_m": 1.0263138545956971,
+      "p95_m": 6.164754602858076,
+      "p99_m": 12.742560796847984,
+      "max_m": 27.48880880622577
+    },
+    "assisted_reference": {
+      "count": 201360,
+      "rmse_m": 3.113130962385765,
+      "p50_m": 1.0249532254594553,
+      "p95_m": 6.162346102773329,
+      "p99_m": 12.74456543488842,
+      "max_m": 27.474147361361076
+    },
+    "association_reasons": {
+      "ambiguous roads; correction withheld": 252,
+      "no supported connected road; correction withheld": 2356,
+      "supported road corridor": 17564
+    },
+    "accepted_corridors": 512,
+    "rejected_corridors": 17052,
+    "max_queried_legs": 104
+  },
+  "reference_windows": [
+    {
+      "start_s": 1122.5,
+      "end_s": 1250,
+      "navigation_epochs": 12687,
+      "baseline_reference_epochs": 12687,
+      "paired_reference_epochs": 12687,
+      "missing_assisted_reference_epochs": 0,
+      "baseline_all_reference_epochs": {
+        "count": 12687,
+        "rmse_m": 6.581564286405023,
+        "p50_m": 5.142809191497058,
+        "p95_m": 14.286362046069,
+        "max_m": 20.859765493263687
+      },
+      "baseline": {
+        "count": 12687,
+        "rmse_m": 6.581564286405023,
+        "p50_m": 5.142809191497058,
+        "p95_m": 14.286362046069,
+        "max_m": 20.859765493263687
+      },
+      "assisted": {
+        "count": 12687,
+        "rmse_m": 6.592502221154105,
+        "p50_m": 5.159496913369812,
+        "p95_m": 14.302516091042843,
+        "max_m": 20.926945296263558
+      }
+    },
+    {
+      "start_s": 1447,
+      "end_s": 1506,
+      "navigation_epochs": 5871,
+      "baseline_reference_epochs": 5871,
+      "paired_reference_epochs": 5871,
+      "missing_assisted_reference_epochs": 0,
+      "baseline_all_reference_epochs": {
+        "count": 5871,
+        "rmse_m": 10.40855034111957,
+        "p50_m": 6.557212790494233,
+        "p95_m": 23.739323778022026,
+        "max_m": 27.48880880622577
+      },
+      "baseline": {
+        "count": 5871,
+        "rmse_m": 10.40855034111957,
+        "p50_m": 6.557212790494233,
+        "p95_m": 23.739323778022026,
+        "max_m": 27.48880880622577
+      },
+      "assisted": {
+        "count": 5871,
+        "rmse_m": 10.407623458284165,
+        "p50_m": 6.566692355898839,
+        "p95_m": 23.72628747136084,
+        "max_m": 27.474147361361076
+      }
+    }
+  ],
+  "interpretation": "History was exhausted before both outages. This preflight cannot establish active outage feedback benefit."
+}

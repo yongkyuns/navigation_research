@@ -1,0 +1,671 @@
+{
+  "schema": "current-fusion-qualification-v1",
+  "complete": true,
+  "qualification_passed": true,
+  "upstream": {
+    "upstream_repository": "https://github.com/yongkyuns/imu_gnss_fusion.git",
+    "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+    "upstream_tree": "36bb9447278fc88b1fee9942b40c6cfa35f38632",
+    "rust_toolchain": "1.90.0",
+    "research_patch_sha256": "79327f1c971446bee5b924152dbe1bd50944baf758d5f4ae1e1167b67850e680",
+    "cargo_lock_sha256": "dcea6105e979de9eedcd631d814b492e39f8eea3b07b8e2f07123f079deb77ff",
+    "prepared_tree": "7060d835ebc77876be0c3700580e2dc4823dd981",
+    "baseline": false
+  },
+  "control": {
+    "upstream_repository": "https://github.com/yongkyuns/imu_gnss_fusion.git",
+    "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+    "upstream_tree": "36bb9447278fc88b1fee9942b40c6cfa35f38632",
+    "rust_toolchain": "1.90.0",
+    "research_patch_sha256": null,
+    "cargo_lock_sha256": "dcea6105e979de9eedcd631d814b492e39f8eea3b07b8e2f07123f079deb77ff",
+    "prepared_tree": "36bb9447278fc88b1fee9942b40c6cfa35f38632",
+    "baseline": true
+  },
+  "verified_source_trees": {
+    "research": "7060d835ebc77876be0c3700580e2dc4823dd981",
+    "control": "36bb9447278fc88b1fee9942b40c6cfa35f38632"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8",
+  "evaluator_sha256": "1ea68a78694c630e7bdd417eda601965020e86d11b19ba642eacb84f95216342",
+  "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+  "case_manifest_sha256": "1b48e16cdcc6c7f7ff3bd3296bfcedeec337257885deb067990d40d037874d98",
+  "qualification_source_sha256": {
+    "prepare.py": "c0de65719aa58ce5691ef8162e7fb5e393d6ff716fcbefb16786958134333c83",
+    "evaluate.py": "8af2d19fb3e2f5f6f4aa1958c6fec48a2ff277c7e1127abcd2060ee5c8ce03e3",
+    "baseline_probe.rs": "ec44228f661cdafe231ef47f17b9df2b75f78abf2c5093ee679a35d967b0b97e",
+    "prepare_map.py": "fa79f95e9561e894f36b652951e9dd0f1617b3ae33c5a8cf7f2f7654d0612290",
+    "upstream.json": "444f21e4578afea6a614aeef07d3f81704b0fe9f767212ef34f27abbd4cd4a75"
+  },
+  "reference_interpretation": "Agreement with recorded reference, not surveyed absolute accuracy",
+  "navigation_profile_override": {
+    "source_file": "phone-buffer-200ms.json",
+    "file": "navigation-profile.json",
+    "sha256": "af394234ea6eb6ecdb85c63e0780f255572ceef47469bec4b2c7bd34442b47be",
+    "requested_config": {
+      "antennaFixedCar": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bufferLatencyS": 0.2,
+      "constraints": {
+        "gyroTurn": true,
+        "minTurnRateRadps": 0.029999999329447746,
+        "rearAxle": true,
+        "turnConfidenceSigma": 3.0,
+        "turnQualificationS": 1.0
+      },
+      "harshBehaviorPreset": "balanced",
+      "initialization": {
+        "antennaHeightM": 0.0,
+        "coarseTiltSigmaRad": 0.0872664600610733,
+        "coarseYawSigmaRad": 0.13962633907794952,
+        "delayS": 0.0,
+        "gravityDurationS": 1.0,
+        "gravityResidualStdMps2": 0.10000000149011612,
+        "headingPriorRad": null,
+        "initialMotionForward": true,
+        "minimumTurnAngleRad": 0.3499999940395355,
+        "motionWindowMaxS": 10.0,
+        "motionYawSigmaRad": 0.3499999940395355,
+        "priorStd": [
+          10.0,
+          10.0,
+          15.0,
+          1.0,
+          1.0,
+          1.0,
+          0.09000000357627869,
+          0.09000000357627869,
+          0.18000000715255737,
+          0.15000000596046448,
+          0.15000000596046448,
+          0.15000000596046448,
+          0.0020000000949949026,
+          0.0020000000949949026,
+          0.0020000000949949026,
+          0.15000000596046448,
+          0.15000000596046448,
+          0.18000000715255737,
+          0.009999999776482582,
+          0.25,
+          0.5
+        ],
+        "rearAxleDistanceM": 0.0,
+        "stationaryGyroChangeGate": 16.266237258911133
+      },
+      "maxIntervalS": 0.10000000149011612,
+      "noise": {
+        "biasClock": [
+          [
+            9.999999439624929e-11,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            9.999999439624929e-11,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            9.999999439624929e-11,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.000000082740371e-09,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.000000082740371e-09,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.000000082740371e-09,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            9.999999439624929e-11
+          ]
+        ],
+        "gyroTurn": [
+          [
+            9.999999747378752e-06,
+            0.0
+          ],
+          [
+            0.0,
+            9.999999747378752e-06
+          ]
+        ],
+        "imu": [
+          [
+            9.999999747378752e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            9.999999747378752e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            9.999999747378752e-05,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            9.999999406318238e-08,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            9.999999406318238e-08,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            9.999999406318238e-08
+          ]
+        ],
+        "rearAxle": [
+          [
+            0.04999999701976776,
+            0.0
+          ],
+          [
+            0.0,
+            0.04999999701976776
+          ]
+        ]
+      },
+      "pseudoMeasurementStride": 10,
+      "rearFixedCar": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "road_identity_labels": null,
+  "cases": [
+    {
+      "dataset": "ios-mixed-road-drive-001",
+      "purpose": "Historical phone recording; no reference position",
+      "reference_windows_s": [],
+      "input": {
+        "manifest_sha256": "d1dbb0c5feef2e18169685decc7ccb3e85f1f8af0afeea21d341e7f215e34958",
+        "files": {
+          "gnss": {
+            "source_sha256": "4d0ae8b11927f6b83ba24155ffadfc4b7750e9d9f0a619c7529819186b7f4c2f",
+            "csv_sha256": "15342afee073174a956a8b737b5e76707c0026e1643a96cc8f7946555646b320",
+            "rows": 673
+          },
+          "imu": {
+            "source_sha256": "168e260ba2180b73b2a7f7df88871e26e2c0133e12426aa8b964d749559213d5",
+            "csv_sha256": "6a6142d3aaf665c7cfcad68b7ca6afa01b65368460e7f578dfd128d350b3bcb6",
+            "rows": 67101
+          }
+        }
+      },
+      "qualification_passed": true,
+      "checks": {
+        "independent_baseline_identical": true,
+        "association_only_state_unchanged": true,
+        "assisted_availability_complete": true,
+        "assisted_epochs": 64645,
+        "association_failure": null,
+        "assisted_failure": null,
+        "arm_failures": {},
+        "compared_epochs": 64645,
+        "nominal_components_per_epoch": 23,
+        "upstream_output_bits_identical": true
+      },
+      "commands": [
+        {
+          "stage": "control-baseline",
+          "log": "ios-mixed-road-drive-001/control-baseline.log",
+          "returncode": 0,
+          "wall_seconds": 1.2380158369996934
+        },
+        {
+          "stage": "research-baseline",
+          "log": "ios-mixed-road-drive-001/research-baseline.log",
+          "returncode": 0,
+          "wall_seconds": 1.3397659350011963
+        },
+        {
+          "stage": "none",
+          "log": "ios-mixed-road-drive-001/none.log",
+          "returncode": 0,
+          "wall_seconds": 1.3397835309988295
+        },
+        {
+          "stage": "observe",
+          "log": "ios-mixed-road-drive-001/observe.log",
+          "returncode": 0,
+          "wall_seconds": 1.7512508740001067
+        },
+        {
+          "stage": "assist",
+          "log": "ios-mixed-road-drive-001/assist.log",
+          "returncode": 0,
+          "wall_seconds": 2.492765872997552
+        }
+      ],
+      "upstream_probe_sha256": "5f4535c2c32284a9efdac6546e9a219532b573a771e6efeab9bc9ec3aac27bb9",
+      "metrics": {
+        "none": {
+          "navigation_epochs": 64645,
+          "reference_pairs": 0,
+          "assisted_epochs": 0,
+          "paired_reference_epochs": 0,
+          "baseline_reference": null,
+          "paired_baseline_reference": null,
+          "assisted_reference": null,
+          "association_reasons": {},
+          "accepted_corridors": 0,
+          "rejected_corridors": 0,
+          "max_queried_legs": 0
+        },
+        "observe": {
+          "navigation_epochs": 64645,
+          "reference_pairs": 0,
+          "assisted_epochs": 0,
+          "paired_reference_epochs": 0,
+          "baseline_reference": null,
+          "paired_baseline_reference": null,
+          "assisted_reference": null,
+          "association_reasons": {
+            "ambiguous roads; correction withheld": 149,
+            "no supported connected road; correction withheld": 38,
+            "supported road corridor": 6278
+          },
+          "accepted_corridors": 0,
+          "rejected_corridors": 0,
+          "max_queried_legs": 60
+        },
+        "assist": {
+          "navigation_epochs": 64645,
+          "reference_pairs": 0,
+          "assisted_epochs": 64645,
+          "paired_reference_epochs": 0,
+          "baseline_reference": null,
+          "paired_baseline_reference": null,
+          "assisted_reference": null,
+          "association_reasons": {
+            "ambiguous roads; correction withheld": 149,
+            "no supported connected road; correction withheld": 38,
+            "supported road corridor": 6278
+          },
+          "accepted_corridors": 788,
+          "rejected_corridors": 5490,
+          "max_queried_legs": 60
+        }
+      },
+      "reference_windows": [],
+      "wall_seconds": {
+        "none": 1.3397835309988295,
+        "observe": 1.7512508740001067,
+        "assist": 2.492765872997552
+      },
+      "settings": {
+        "gnss_outages": {
+          "count": 0,
+          "durationS": 0.0,
+          "seed": 1
+        },
+        "map_association": "Causal map-free shadow only; relative geometric support is not a calibrated probability",
+        "map_independent_spatial_cell_m": 10.0,
+        "map_local_residual_variance_m2": 1.0,
+        "measurement_note": "Reference agreement, not independently established absolute accuracy",
+        "navigation": {
+          "antennaFixedCar": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bufferLatencyS": 0.2,
+          "constraints": {
+            "gyroTurn": true,
+            "minTurnRateRadps": 0.029999999329447746,
+            "rearAxle": true,
+            "turnConfidenceSigma": 3.0,
+            "turnQualificationS": 1.0
+          },
+          "harshBehaviorPreset": "balanced",
+          "initialization": {
+            "antennaHeightM": 0.0,
+            "coarseTiltSigmaRad": 0.0872664600610733,
+            "coarseYawSigmaRad": 0.13962633907794952,
+            "delayS": 0.0,
+            "gravityDurationS": 1.0,
+            "gravityResidualStdMps2": 0.10000000149011612,
+            "headingPriorRad": null,
+            "initialMotionForward": true,
+            "minimumTurnAngleRad": 0.3499999940395355,
+            "motionWindowMaxS": 10.0,
+            "motionYawSigmaRad": 0.3499999940395355,
+            "priorStd": [
+              10.0,
+              10.0,
+              15.0,
+              1.0,
+              1.0,
+              1.0,
+              0.09000000357627869,
+              0.09000000357627869,
+              0.18000000715255737,
+              0.15000000596046448,
+              0.15000000596046448,
+              0.15000000596046448,
+              0.0020000000949949026,
+              0.0020000000949949026,
+              0.0020000000949949026,
+              0.15000000596046448,
+              0.15000000596046448,
+              0.18000000715255737,
+              0.009999999776482582,
+              0.25,
+              0.5
+            ],
+            "rearAxleDistanceM": 0.0,
+            "stationaryGyroChangeGate": 16.266237258911133
+          },
+          "maxIntervalS": 0.10000000149011612,
+          "noise": {
+            "biasClock": [
+              [
+                9.999999439624929e-11,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                9.999999439624929e-11,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                9.999999439624929e-11,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.000000082740371e-09,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.000000082740371e-09,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.000000082740371e-09,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                9.999999439624929e-11
+              ]
+            ],
+            "gyroTurn": [
+              [
+                9.999999747378752e-06,
+                0.0
+              ],
+              [
+                0.0,
+                9.999999747378752e-06
+              ]
+            ],
+            "imu": [
+              [
+                9.999999747378752e-05,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                9.999999747378752e-05,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                9.999999747378752e-05,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                9.999999406318238e-08,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                9.999999406318238e-08,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                9.999999406318238e-08
+              ]
+            ],
+            "rearAxle": [
+              [
+                0.04999999701976776,
+                0.0
+              ],
+              [
+                0.0,
+                0.04999999701976776
+              ]
+            ]
+          },
+          "pseudoMeasurementStride": 10,
+          "rearFixedCar": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "roadMode": "assist"
+        }
+      },
+      "map": {
+        "assumptions": {
+          "access": "Most-specific motorcar/motor_vehicle/vehicle/access=no is excluded; private and destination access retain geometry without claiming legal permission",
+          "coordinates": "Fixed WGS84 east/north frame; polyline coordinates rounded to 0.000001m",
+          "default_half_width_m": 6.0,
+          "height": "OSM vertices use WGS84 ellipsoid height zero only for horizontal projection; no height constraint",
+          "map_horizontal_sigma_m": "1.5m historical experiment prior, not a surveyed OSM accuracy bound",
+          "width": "12m full width fallback is a research assumption, not a measured road boundary; lane tags are not converted to widths"
+        },
+        "coverage": {
+          "complete_road_coverage_guaranteed": false,
+          "geometry_outside_query_extent": "Complete source ways retained; not a coverage guarantee",
+          "kind": "query_extent_only",
+          "selection": "Independent OSM roads in a fixed box; no reference-derived geometry or route pruning"
+        },
+        "edge_count": 18963,
+        "map_horizontal_sigma_m": 1.5,
+        "origin_lla_deg_m": [
+          43.474,
+          -79.71,
+          0.0
+        ],
+        "source": {
+          "archive_bytes": 494387,
+          "archive_file": "osm-roads.json.gz",
+          "archive_sha256": "c87a2ff264dc1981eb6ebd0230f3c25120f8b680dc0234b1bac5e3bd1861ba83",
+          "attribution": "\u00a9 OpenStreetMap contributors",
+          "bbox_south_west_north_east": [
+            43.44,
+            -79.75,
+            43.492,
+            -79.656
+          ],
+          "earlier_acquisition_errors": [
+            {
+              "endpoint": "https://overpass-api.de/api/interpreter",
+              "error": "HTTP 503 Service Unavailable",
+              "method": "POST"
+            },
+            {
+              "endpoint": "https://overpass.private.coffee/api/interpreter",
+              "error": "Non-JSON response",
+              "method": "POST"
+            },
+            {
+              "endpoint": "https://overpass.private.coffee/api/interpreter",
+              "error": "HTTP 200 text/html OSM3S runtime error: map database socket unavailable",
+              "method": "GET"
+            }
+          ],
+          "elements": 30036,
+          "endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+          "license": "ODbL-1.0",
+          "license_url": "https://www.openstreetmap.org/copyright",
+          "osm_base": {
+            "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+            "timestamp_osm_base": "2026-12-13T21:20:59Z"
+          },
+          "purpose": "Independent OSM geometry for current-fusion research; no reference-derived roads or route pruning",
+          "query": "[out:json][timeout:60];\nway[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|living_street|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$\"](43.440000,-79.750000,43.492000,-79.656000)->.roads;\nrelation(bw.roads)[\"type\"=\"restriction\"]->.restrictions;\n(.roads;.restrictions;);\n(._;>;);\nout body;\n",
+          "response_bytes": 4084023,
+          "response_sha256": "769412fbfb7ce1b34ea5e0678ba8d5f564a858fd25183ffa1c1f520f9acad691",
+          "restrictions_requested": true,
+          "retrieved_utc": "2026-12-14T21:49:34.134531+00:00",
+          "selection_basis": {
+            "historical_bbox_south_west_north_east": [
+              43.462,
+              -79.744,
+              43.486,
+              -79.676
+            ],
+            "historical_response_sha256": "b47a3bf3e88fb37bce8f0cb3c96e0041b4eaf04b63008e276c005fcb0c8fec16",
+            "margin": "Fixed rectangle containing the historical box and raw-GNSS extent, with about 0.5\u20130.7km neighboring margin; all matching road classes in the box are requested",
+            "raw_gnss_archive_sha256": "aac22e84e37e6b829d6aaa33cbb3d5c852732315a8e326012fec14d44bb96816",
+            "raw_gnss_bbox_south_west_north_east": [
+              43.4460166,
+              -79.6937204,
+              43.4813182,
+              -79.662731
+            ],
+            "recording_id": "covered-parking-urban-drive-gnss-outage-001",
+            "reference_files_used": false
+          }
+        },
+        "unsupported": [
+          "Turn-restriction relations are retained in the source and referenced by edges, but not applied",
+          "Conditional access, node barriers, legal routing, lane connectivity, and vehicle-specific restrictions are not resolved",
+          "Unknown or conditional one-way ways are withheld; immediate reversal of the same piece is withheld",
+          "No lane, surveyed elevation, or covered-parking interior coverage guarantee",
+          "Map snapshot date may differ from recording date; shared map error is not independent per update"
+        ]
+      }
+    }
+  ]
+}

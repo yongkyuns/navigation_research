@@ -1,0 +1,93 @@
+name: Qualify current-filter map POC
+on:
+  pull_request:
+    paths: ['integration/current_fusion/**', '.github/workflows/qualify-current-fusion.yml']
+  push:
+    branches: [main]
+    paths: ['integration/current_fusion/**', '.github/workflows/qualify-current-fusion.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: yongkyuns/imu_gnss_fusion
+          ref: 54c46be42e56a877b046d8de00d6f52f7c27682b
+          path: .cache/upstream
+          persist-credentials: false
+      - name: Verify preparation, input checks and map compiler
+        run: python3 -m unittest discover -s integration/current_fusion/tests -v
+      - name: Prepare isolated current-filter builds
+        run: |
+          python3 integration/current_fusion/prepare.py --upstream .cache/upstream --output .cache/control --baseline
+          python3 integration/current_fusion/prepare.py --upstream .cache/upstream --output .cache/research
+      - name: Install pinned Rust and native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config mesa-vulkan-drivers
+          rustup toolchain install 1.90.0 --profile minimal --component rustfmt --target wasm32-unknown-unknown
+          rustup default 1.90.0
+      - name: Check research patch and core observation algebra
+        working-directory: .cache/research
+        run: |
+          cargo fmt --all -- --check
+          cargo test --locked -p sensor_fusion
+          cargo test --locked -p fusion_tools --lib
+          cargo test --locked -p fusion_tools --test visualizer_replay_equivalence
+          cargo build --release --locked -p fusion_tools --bin visualizer
+          cargo check --locked -p fusion_tools --bin visualizer --features portable-math --target wasm32-unknown-unknown
+      - name: Qualify four drives and retain the default phone timing rejection
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import subprocess
+          result = subprocess.run([
+              "python3", "integration/current_fusion/evaluate.py",
+              "--build", ".cache/research", "--control-build", ".cache/control",
+              "--output", "runs/current-fusion",
+          ])
+          report = json.loads(Path("runs/current-fusion/summary.json").read_text())
+          # The pinned control rejects this phone once learned delay exceeds
+          # its default 100 ms buffer. Equal rejection is not replay parity.
+          assert result.returncode == 1
+          assert report["complete"] and not report["qualification_passed"]
+          assert len(report["cases"]) == 5
+          for case in report["cases"]:
+              if case["dataset"] == "ios-mixed-road-drive-001":
+                  assert not case["qualification_passed"]
+                  assert case["metrics"] is None
+                  assert case["checks"]["upstream_output_bits_identical"] is None
+                  commands = case["commands"]
+                  assert {c["stage"] for c in commands} == {"control-baseline", "research-baseline"}
+                  for command in commands:
+                      assert command["returncode"] == 1
+                      assert "GNSS fix at 543.612842560 s: ObservationTooLate" in command["log_tail"]
+              else:
+                  assert case["qualification_passed"], case["dataset"]
+          PY
+      - name: Qualify the phone with an explicit matched 200 ms buffer
+        run: |
+          python3 integration/current_fusion/evaluate.py \
+            --build .cache/research --control-build .cache/control \
+            --case ios-mixed-road-drive-001 \
+            --navigation-profile integration/current_fusion/profiles/phone-buffer-200ms.json \
+            --output runs/phone-buffer-200ms
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-filter-map-poc-${{ github.run_id }}
+          path: |
+            runs/current-fusion
+            runs/phone-buffer-200ms
+          retention-days: 30
+          if-no-files-found: warn

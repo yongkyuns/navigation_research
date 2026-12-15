@@ -1,0 +1,94 @@
+{
+  "recording_id": "covered-parking-urban-drive-gnss-outage-001",
+  "meaning": "Raw-GNSS query-extent coverage and source counts only. No reference trajectory, map-matching accuracy, interior-map completeness, or filter improvement is claimed.",
+  "historical": {
+    "source_response_sha256": "b47a3bf3e88fb37bce8f0cb3c96e0041b4eaf04b63008e276c005fcb0c8fec16",
+    "query_bbox_south_west_north_east": [
+      43.462,
+      -79.744,
+      43.486,
+      -79.676
+    ],
+    "statistics": {
+      "source_elements": 12714,
+      "source_nodes": 10761,
+      "accepted_ways": 1949,
+      "directed_edges": 7333,
+      "polyline_vertices": 29528,
+      "restriction_relations": 0,
+      "ways_with_width_tag": 0,
+      "ways_with_lanes_tag": 1259,
+      "parking_aisle_ways": 389,
+      "ways_with_conditional_access": 0,
+      "skipped": {
+        "motor_vehicle_access_no": 4
+      }
+    },
+    "raw_gnss": {
+      "file": "gnss.csv.gz",
+      "sha256": "aac22e84e37e6b829d6aaa33cbb3d5c852732315a8e326012fec14d44bb96816",
+      "fixes": 3710,
+      "fixes_in_query_extent": 1301,
+      "fraction_in_query_extent": 0.35067385444743937,
+      "gnss_bbox_south_west_north_east": [
+        43.4460166,
+        -79.69372039999999,
+        43.4813182,
+        -79.662731
+      ],
+      "meaning": "Query extent coverage only; does not verify correct road identity or covered-parking geometry"
+    }
+  },
+  "expanded": {
+    "source_response_sha256": "769412fbfb7ce1b34ea5e0678ba8d5f564a858fd25183ffa1c1f520f9acad691",
+    "query_bbox_south_west_north_east": [
+      43.44,
+      -79.75,
+      43.492,
+      -79.656
+    ],
+    "statistics": {
+      "source_elements": 30036,
+      "source_nodes": 24787,
+      "accepted_ways": 5106,
+      "directed_edges": 18963,
+      "polyline_vertices": 70460,
+      "restriction_relations": 132,
+      "ways_with_width_tag": 0,
+      "ways_with_lanes_tag": 3200,
+      "parking_aisle_ways": 1110,
+      "ways_with_conditional_access": 0,
+      "skipped": {
+        "motor_vehicle_access_no": 11
+      }
+    },
+    "raw_gnss": {
+      "file": "gnss.csv.gz",
+      "sha256": "aac22e84e37e6b829d6aaa33cbb3d5c852732315a8e326012fec14d44bb96816",
+      "fixes": 3710,
+      "fixes_in_query_extent": 3710,
+      "fraction_in_query_extent": 1.0,
+      "gnss_bbox_south_west_north_east": [
+        43.4460166,
+        -79.69372039999999,
+        43.4813182,
+        -79.662731
+      ],
+      "meaning": "Query extent coverage only; does not verify correct road identity or covered-parking geometry"
+    }
+  },
+  "files": {
+    "source_gzip_bytes": 494387,
+    "source_gzip_sha256": "c87a2ff264dc1981eb6ebd0230f3c25120f8b680dc0234b1bac5e3bd1861ba83",
+    "source_json_bytes": 4084023,
+    "graph_json_bytes": 8780493,
+    "graph_json_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+    "graph_transport_gzip_bytes": 976309
+  },
+  "graph_checks": {
+    "successors_exist": true,
+    "successors_share_source_node": true,
+    "connected_endpoint_coordinates_identical": true,
+    "closed_polyline_edges": 247
+  }
+}
