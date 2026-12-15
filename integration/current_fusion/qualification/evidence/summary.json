@@ -1,0 +1,1408 @@
+{
+  "schema": "reference-road-qualification-v1",
+  "complete": true,
+  "execution_verified": true,
+  "research_date": "2026-12-15",
+  "timezone": "America/Toronto",
+  "qualification_scope": "Verified execution and numerical source reconstruction; physical accuracy, independence and road membership remain separate",
+  "python": "3.12.16",
+  "source_sha256": {
+    "qualification/audit.py": "0f05a395d50c5aa0e37f4d7d424e611f41c08de2e4d4ef10aafeaf749f373759",
+    "qualification/membership.py": "2060a0881853024bbe973720cd5b5f58df43e7bf7cc7797ac66f458ece36ce0a",
+    "qualification/source_details.json": "28bee5da220195d813b7a2be04578ad8b141abdee25852720f9b7d8ce97b98aa",
+    "qualification/tests/test_audit.py": "4371b0881c50ad2db7acc1a30bf4eb190b04e791bfcdd1669b3901e51a6a4944",
+    "qualification/tests/test_membership.py": "83268bdc17d96b64dc4dbd3b24c4087426976b98caeb2fa445ee8046d079daa4",
+    "qualification/tests/test_ubx_lineage.py": "d0f005cef52d6ddc5e5274d09ac351b31f0165ad5c0d4b2139bbc81b138b1b58",
+    "qualification/ubx_lineage.py": "29e66ca6a8385d56b6c47cf06d4aa9a5d9b33b2894c1e08a65ca3b693e3e3a96"
+  },
+  "source_details": {
+    "schema": "reference-road-qualification-sources-v1",
+    "research_base": "1ee743dbcb51b231a5f6d0065b0301913d26e451",
+    "upstream_repository": "yongkyuns/imu_gnss_fusion",
+    "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+    "retained_files": {
+      "residuals/inputs.json": "96b46b09238e5465b4cc72025d582684c93dc3e990b3e8f0fcc24730a2110c4d",
+      "residuals/evidence/manifest.json": "e70f31e30467b2b472713807f1530a3a6eda95719e31eee60c1a200dcfe1784a",
+      "cases.json": "1b48e16cdcc6c7f7ff3bd3296bfcedeec337257885deb067990d40d037874d98",
+      "maps/osm-roads.json.gz": "c87a2ff264dc1981eb6ebd0230f3c25120f8b680dc0234b1bac5e3bd1861ba83",
+      "maps/provenance.json": "88a3970ced477a6a396c512da2d698633a9aded209507f1e4242104a673f0472"
+    },
+    "raw_archive": {
+      "url": "https://github.com/yongkyuns/imu_gnss_fusion/releases/download/sf-baseline-data-v1/logger-data.tar.gz",
+      "bytes": 169259580,
+      "sha256": "865d0721855d85da63c76794623025ba3bf9fd5ae0674ec15a68dccccd896747",
+      "examined_bin_members": 39,
+      "publication_date": "2026-04-01",
+      "publication_date_is_capture_time": false
+    },
+    "datasets": [
+      {
+        "dataset": "urban-short-turn-loop-nominal-001",
+        "member": "data/ubx_raw_20260312_170548.bin",
+        "bytes": 4069640,
+        "sha256": "53725397ece763c09efb2a3548d5b7f4a6a9530a2a5d0f70ebc29d8247a5b0a2"
+      },
+      {
+        "dataset": "urban-short-turn-loop-nominal-002",
+        "member": "data/ubx_raw_20260312_170901.bin",
+        "bytes": 4366740,
+        "sha256": "16125301a8c5c1f036df2bb003749943b3d0b2f80c1b5c12c820b56c4520fe8f"
+      },
+      {
+        "dataset": "urban-stop-go-tight-turns-nominal-001",
+        "member": "data/ubx_raw_20260326_221113.bin",
+        "bytes": 12066396,
+        "sha256": "7954090bf35f2b20b8575fd8fb401f5b935b6d8907fb645d52cfa32b0db70331"
+      },
+      {
+        "dataset": "covered-parking-urban-drive-gnss-outage-001",
+        "member": null,
+        "source_status": "No matched raw source in the examined public release and repository history"
+      }
+    ],
+    "independent_membership_evidence": [],
+    "source_history": {
+      "generic_export_commit": "1cf605fc78cb66425ca7a1eddf03772fe26f2018",
+      "generic_export_parent": "760f474e12c967fbaa58845c29b93baa1650d998",
+      "examined_ubx_input_converter_revision": "ea550140bc8730da500df72acc22273ddc59dac4",
+      "examined_ubx_input_converter_paths": [
+        "sim/src/bin/convert_ubx_to_generic_replay.rs",
+        "sim/src/datasets/ubx_replay.rs",
+        "sim/src/ubxlog.rs",
+        "sim/src/visualizer/pipeline/tag_time.rs",
+        "sim/src/visualizer/pipeline/timebase.rs"
+      ],
+      "original_reference_exporter_recovered": false,
+      "scope": "Numerical field reconstruction from verified raw bytes is separate from recovering original export commands."
+    },
+    "protocol_references": [
+      "https://content.u-blox.com/sites/default/files/documents/u-blox-F9-HPS-1.40_InterfaceDescription_UBXDOC-963802114-13138.pdf",
+      "https://content.u-blox.com/sites/default/files/documents/M9-ADR-5.15_InterfaceDescription_UBX-22037101.pdf"
+    ],
+    "membership_search_scope": "Tracked research repository files and selected upstream dataset manifests/source history; no supplied independent timed road labels, route video or surveyed trajectory found",
+    "qualification_boundary": "Byte identity and numerical channel reconstruction do not establish sensor independence, calibrated reference covariance, surveyed road membership or true off-map travel."
+  },
+  "raw_archive_inventory": [
+    {
+      "member": "data/ubx_raw_20260326_220633.bin",
+      "bytes": 3392300
+    },
+    {
+      "member": "data/ubx_raw_20260307_122548.bin",
+      "bytes": 13598126
+    },
+    {
+      "member": "data/ubx_raw_20260307_124850.bin",
+      "bytes": 60308342
+    },
+    {
+      "member": "data/ubx_raw_20260308_200447.bin",
+      "bytes": 6193970
+    },
+    {
+      "member": "data/ubx_raw_20260312_170249.bin",
+      "bytes": 3241716
+    },
+    {
+      "member": "data/ubx_raw_20260326_221113.bin",
+      "bytes": 12066396
+    },
+    {
+      "member": "data/ubx_raw_20260303_175904.bin",
+      "bytes": 15522164
+    },
+    {
+      "member": "data/ubx_raw_20260312_171747.bin",
+      "bytes": 5637886
+    },
+    {
+      "member": "data/ubx_raw_20260307_110649.bin",
+      "bytes": 17957260
+    },
+    {
+      "member": "data/ubx_raw_20260312_161805.bin",
+      "bytes": 3191604
+    },
+    {
+      "member": "data/ubx_raw_20260312_171222.bin",
+      "bytes": 7119938
+    },
+    {
+      "member": "data/ubx_raw_20260308_194758.bin",
+      "bytes": 4407956
+    },
+    {
+      "member": "data/ubx_raw_20260326_220916.bin",
+      "bytes": 2154742
+    },
+    {
+      "member": "data/ubx_raw_20260328_185927.bin",
+      "bytes": 29823938
+    },
+    {
+      "member": "data/ubx_raw_20260312_165422.bin",
+      "bytes": 279602
+    },
+    {
+      "member": "data/ubx_raw_20260328_153757.bin",
+      "bytes": 32338592
+    },
+    {
+      "member": "data/ubx_raw_20260328_173732.bin",
+      "bytes": 29070356
+    },
+    {
+      "member": "data/ubx_raw_20260312_170548.bin",
+      "bytes": 4069640
+    },
+    {
+      "member": "data/ubx_raw_20260312_172206.bin",
+      "bytes": 9170320
+    },
+    {
+      "member": "data/ubx_raw_20260312_161124.bin",
+      "bytes": 3199936
+    },
+    {
+      "member": "data/ubx_raw_20260303_181414.bin",
+      "bytes": 14260265
+    },
+    {
+      "member": "data/ubx_raw_20260326_215635.bin",
+      "bytes": 303348
+    },
+    {
+      "member": "data/ubx_raw_20260309_111644.bin",
+      "bytes": 10755908
+    },
+    {
+      "member": "data/ubx_raw_20260312_160336.bin",
+      "bytes": 9824336
+    },
+    {
+      "member": "data/ubx_raw_20260312_163010.bin",
+      "bytes": 765050
+    },
+    {
+      "member": "data/ubx_raw_20260312_163831.bin",
+      "bytes": 9717048
+    },
+    {
+      "member": "data/ubx_raw_20260312_163416.bin",
+      "bytes": 5169410
+    },
+    {
+      "member": "data/ubx_raw_20260309_121333.bin",
+      "bytes": 16594498
+    },
+    {
+      "member": "data/ubx_raw_20260306_191453.bin",
+      "bytes": 3167830
+    },
+    {
+      "member": "data/ubx_raw_20260307_114155.bin",
+      "bytes": 15757062
+    },
+    {
+      "member": "data/ubx_raw_20260309_112501.bin",
+      "bytes": 29573414
+    },
+    {
+      "member": "data/ubx_raw_20260312_161359.bin",
+      "bytes": 5303734
+    },
+    {
+      "member": "data/ubx_raw_20260302_091213.bin",
+      "bytes": 21704444
+    },
+    {
+      "member": "data/ubx_raw_20260326_215732.bin",
+      "bytes": 11478770
+    },
+    {
+      "member": "data/ubx_raw_20260306_191736.bin",
+      "bytes": 5731086
+    },
+    {
+      "member": "data/ubx_raw_20260312_170901.bin",
+      "bytes": 4366740
+    },
+    {
+      "member": "data/ubx_raw_20260312_170518.bin",
+      "bytes": 394128
+    },
+    {
+      "member": "data/ubx_raw_20260312_163202.bin",
+      "bytes": 346220
+    },
+    {
+      "member": "data/ubx_raw_20260312_170055.bin",
+      "bytes": 166420
+    }
+  ],
+  "consumed_input_sha256": {
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/residuals/inputs.json": "96b46b09238e5465b4cc72025d582684c93dc3e990b3e8f0fcc24730a2110c4d",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/residuals/evidence/manifest.json": "e70f31e30467b2b472713807f1530a3a6eda95719e31eee60c1a200dcfe1784a",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/cases.json": "1b48e16cdcc6c7f7ff3bd3296bfcedeec337257885deb067990d40d037874d98",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/maps/osm-roads.json.gz": "c87a2ff264dc1981eb6ebd0230f3c25120f8b680dc0234b1bac5e3bd1861ba83",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/maps/provenance.json": "88a3970ced477a6a396c512da2d698633a9aded209507f1e4242104a673f0472",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/residuals/evidence/README.md": "eacaf7248797e43be702d8fe46fd94cfc6b46cd31915005770cc885acd2e45b8",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/residuals/evidence/association-counterexamples.json": "0d9b7cd9e84a527c53db4d6ef19a596e40fc190c4aa7c9c98ef7153569d043bd",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/residuals/evidence/cell-visits-nearest-agreement.jsonl.gz": "d06ff80b44078b63d74a61a232f6500a55855c5b28500ee37d91c451f4bf919f",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/residuals/evidence/cell-visits.jsonl.gz": "6ef70f81f3117a952e82e265ee72c286f02fd2cb493a4c878599569d9f6fae54",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/residuals/evidence/covered-parking-urban-drive-gnss-outage-001.jsonl.gz": "6f9a2fca416ca03756097e13207e5e3cff02243e9f9eb9e16d5d92b61d1b8464",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/residuals/evidence/residual-study.png": "f43d3c96f0baf8c124f8851db8481d41751aa8cd9fe21d219f70421037282858",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/residuals/evidence/residual-study.svg": "b0fd5ec4dc801f3c3991d566dbbd2ade65289f4bb502f5442ccf232c9330c3e0",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/residuals/evidence/summary.json.gz": "98bf8897b7cb933b0db5fb0da19e1f5b556f904e2da73dde129cad48dcb67a71",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/residuals/evidence/urban-short-turn-loop-nominal-001.jsonl.gz": "233b5353be66ffdf602777e61b25ff1098f26cf3349b8cda5e11cbfa5e295c36",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/residuals/evidence/urban-short-turn-loop-nominal-002.jsonl.gz": "0c23deb3d653b007bfbfdb873b9f70adefe44a7babd78a5b031872221a2f7b04",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/residuals/evidence/urban-stop-go-tight-turns-nominal-001.jsonl.gz": "0f0d2eaca37d098f08f79d876a1b05429eed50519e9d5597408d20b491e1e55f",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/residuals/evidence/validation.log": "05c6065920467107d0546780d17b29aba9730987ed92f3341ac505eeb7424d56",
+    "/workspace/scratch/77ce5b36dd89/navigation_research/integration/current_fusion/maps/road-graph.json": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+    ".cache/reference-source-raw/logger-data.tar.gz": "865d0721855d85da63c76794623025ba3bf9fd5ae0674ec15a68dccccd896747",
+    ".cache/reference-source-upstream/web/datasets/urban-short-turn-loop-nominal-001/manifest.json": "edc26371d7298265ff1d20e3cb263d581e05f667012122fda7adfccf403d27f7",
+    ".cache/reference-source-upstream/web/datasets/urban-short-turn-loop-nominal-001/reference_position.csv.gz": "53d871801d686ee053ee1f22e4e79785afc154ae96dc98629a53058e9e9041e5",
+    ".cache/reference-source-upstream/web/datasets/urban-short-turn-loop-nominal-001/gnss.csv.gz": "a418674086cdb42743706259232695c31c8bbe3556c2c60afa7365985579c195",
+    ".cache/reference-source-upstream/web/datasets/urban-short-turn-loop-nominal-002/manifest.json": "20c6a083bb8b9497c49344e863c7eac9ce133a77a82b62c1e75af1cb607e098c",
+    ".cache/reference-source-upstream/web/datasets/urban-short-turn-loop-nominal-002/reference_position.csv.gz": "f8d9d8e19ab821a8957c9b34e610ee7820326ab67f109c0f6896f9aff3b7b1a2",
+    ".cache/reference-source-upstream/web/datasets/urban-short-turn-loop-nominal-002/gnss.csv.gz": "e189e0ea14515ca2a58e477063dcb4046b520eda02d554549e825dbf55171aa8",
+    ".cache/reference-source-upstream/web/datasets/urban-stop-go-tight-turns-nominal-001/manifest.json": "8724cbdb8d5ead4baf717a21687db1e5f155a87b9204d0251f725656323d335b",
+    ".cache/reference-source-upstream/web/datasets/urban-stop-go-tight-turns-nominal-001/reference_position.csv.gz": "581c48de45431b2c638c1d9b8111e8e754795fba20a609c548256ba6f2165e2b",
+    ".cache/reference-source-upstream/web/datasets/urban-stop-go-tight-turns-nominal-001/gnss.csv.gz": "551f4108469f611ca68a6eaa6feaf702177887c159d154aeb264b1517a77f44f",
+    ".cache/reference-source-upstream/web/datasets/covered-parking-urban-drive-gnss-outage-001/manifest.json": "8c21098a86cf21a966cbd2173d4a8d232d7531fdb1a3c57ab2b6b92ae1f92d66",
+    ".cache/reference-source-upstream/web/datasets/covered-parking-urban-drive-gnss-outage-001/reference_position.csv.gz": "b2a58d5508fff6dd5df725af8bfa3196e8e9939dd63f5558230344499be7e289",
+    ".cache/reference-source-upstream/web/datasets/covered-parking-urban-drive-gnss-outage-001/gnss.csv.gz": "aac22e84e37e6b829d6aaa33cbb3d5c852732315a8e326012fec14d44bb96816"
+  },
+  "map_source_support": {
+    "accepted_source_ways": 5106,
+    "width_sources": {
+      "assumed_12m_full_width": 5106
+    },
+    "null_layer_ways": 5074,
+    "tag_value_counts": {
+      "width": {},
+      "est_width": {},
+      "ele": {},
+      "layer": {
+        "1": 30,
+        "-1": 1,
+        "2": 1
+      },
+      "level": {},
+      "indoor": {
+        "yes": 1
+      },
+      "covered": {
+        "no": 5,
+        "yes": 28
+      },
+      "bridge": {
+        "yes": 31
+      },
+      "tunnel": {
+        "yes": 1,
+        "building_passage": 4
+      },
+      "survey:date": {},
+      "check_date": {
+        "2017-06-03": 5
+      },
+      "source": {
+        "GeoBase NRN": 452,
+        "Yahoo": 165,
+        "Geobase_Import_2009": 294,
+        "NRCan-CanVec-7.0": 72,
+        "Bing": 298,
+        "statscan2009": 1,
+        "Esri imagery 2019-01": 1,
+        "Geobase_Import_2009;Yahoo": 1,
+        "yahoo": 30,
+        "bing": 4,
+        "Yahoo;Geobase_Import_2009": 1,
+        "NRCan-CanVec-7.0;survey": 6,
+        "StatCan 92-500-G": 1,
+        "CanVec": 1,
+        "maxar": 1
+      }
+    },
+    "ways_with_feature_timestamp": 0,
+    "ways_with_feature_version": 0
+  },
+  "cases": [
+    {
+      "dataset": "urban-short-turn-loop-nominal-001",
+      "reference_rows": 5361,
+      "gnss_rows": 354,
+      "source_lineage": {
+        "raw_sha256": "53725397ece763c09efb2a3548d5b7f4a6a9530a2a5d0f70ebc29d8247a5b0a2",
+        "raw_bytes": 4069640,
+        "frame_counts": {
+          "01/03": 354,
+          "01/05": 5361,
+          "01/07": 5361,
+          "01/34": 354,
+          "01/35": 354,
+          "10/02": 17605,
+          "10/03": 17604,
+          "10/04": 17604,
+          "10/10": 354,
+          "10/14": 354,
+          "10/15": 5361,
+          "29/07": 354
+        },
+        "framing_anomalies": [],
+        "time_origin": {
+          "selection": "First historical master-clock frame in file order; no fitted shift",
+          "first_master": {
+            "raw_offset": 328,
+            "class": 1,
+            "id": 7,
+            "itow_ms": 421567082
+          },
+          "minimum_master_itow_ms": 421567000
+        },
+        "reference_source": "UBX-NAV-PVT 0x01/0x07",
+        "gnss_source": "UBX-NAV2-PVT 0x29/0x07",
+        "selection": "gnssFixOK set and invalidLlh clear; all selected rows compared in source order",
+        "reference_quality": {
+          "rows": 5361,
+          "fix_type_counts": {
+            "3": 2158,
+            "4": 3203
+          },
+          "fix_ok_counts": {
+            "True": 5361
+          },
+          "invalid_llh_counts": {
+            "False": 5361
+          },
+          "carrier_solution_counts": {
+            "0": 5361
+          },
+          "accuracy_ranges": {
+            "h_acc_m": {
+              "min": 0.642,
+              "max": 2.883
+            },
+            "v_acc_m": {
+              "min": 0.796,
+              "max": 4.457
+            },
+            "s_acc_mps": {
+              "min": 0.06,
+              "max": 1.084
+            },
+            "head_acc_deg": {
+              "min": 0.68986,
+              "max": 125.11058000000001
+            }
+          },
+          "first_utc": {
+            "year": 2026,
+            "month": 3,
+            "day": 12,
+            "hour": 21,
+            "minute": 5,
+            "second": 49,
+            "nano": 82000029,
+            "valid": 63,
+            "t_acc_ns": 29
+          },
+          "last_utc": {
+            "year": 2026,
+            "month": 3,
+            "day": 12,
+            "hour": 21,
+            "minute": 8,
+            "second": 45,
+            "nano": 962000037,
+            "valid": 63,
+            "t_acc_ns": 24
+          }
+        },
+        "gnss_quality": {
+          "rows": 354,
+          "fix_type_counts": {
+            "3": 354
+          },
+          "fix_ok_counts": {
+            "True": 354
+          },
+          "invalid_llh_counts": {
+            "False": 354
+          },
+          "carrier_solution_counts": {
+            "0": 354
+          },
+          "accuracy_ranges": {
+            "h_acc_m": {
+              "min": 1.058,
+              "max": 2.726
+            },
+            "v_acc_m": {
+              "min": 1.7870000000000001,
+              "max": 4.212
+            },
+            "s_acc_mps": {
+              "min": 0.106,
+              "max": 0.28200000000000003
+            },
+            "head_acc_deg": {
+              "min": 0.58477,
+              "max": 125.11058000000001
+            }
+          },
+          "first_utc": {
+            "year": 2026,
+            "month": 3,
+            "day": 12,
+            "hour": 21,
+            "minute": 5,
+            "second": 49,
+            "nano": 488458,
+            "valid": 63,
+            "t_acc_ns": 28
+          },
+          "last_utc": {
+            "year": 2026,
+            "month": 3,
+            "day": 12,
+            "hour": 21,
+            "minute": 8,
+            "second": 45,
+            "nano": 500407927,
+            "valid": 63,
+            "t_acc_ns": 24
+          }
+        },
+        "raw_reference_rows": 5361,
+        "raw_gnss_rows": 354,
+        "reference_comparison": {
+          "exported_rows": 5361,
+          "reconstructed_rows": 5361,
+          "row_count_equal": true,
+          "absolute_tolerances": {
+            "t_s": 1e-09,
+            "lat_deg": 1e-12,
+            "lon_deg": 1e-12,
+            "height_m": 1e-09,
+            "vn_mps": 1e-09,
+            "ve_mps": 1e-09,
+            "vd_mps": 1e-09,
+            "heading_rad": 1e-12
+          },
+          "relative_tolerance": 0,
+          "field_numeric_exact_rows": {
+            "t_s": 5361,
+            "lat_deg": 5361,
+            "lon_deg": 5361,
+            "height_m": 5361,
+            "vn_mps": 5361,
+            "ve_mps": 5361,
+            "vd_mps": 5361,
+            "heading_rad": 4262
+          },
+          "max_absolute_difference": {
+            "t_s": 0.0,
+            "lat_deg": 0.0,
+            "lon_deg": 0.0,
+            "height_m": 0.0,
+            "vn_mps": 0.0,
+            "ve_mps": 0.0,
+            "vd_mps": 0.0,
+            "heading_rad": 8.881784197001252e-16
+          },
+          "mismatch_rows": [],
+          "matches": true
+        },
+        "gnss_comparison": {
+          "exported_rows": 354,
+          "reconstructed_rows": 354,
+          "row_count_equal": true,
+          "absolute_tolerances": {
+            "t_s": 1e-09,
+            "lat_deg": 1e-12,
+            "lon_deg": 1e-12,
+            "height_m": 1e-09,
+            "vn_mps": 1e-09,
+            "ve_mps": 1e-09,
+            "vd_mps": 1e-09,
+            "pos_std_n_m": 1e-09,
+            "pos_std_e_m": 1e-09,
+            "pos_std_d_m": 1e-09,
+            "vel_std_n_mps": 1e-09,
+            "vel_std_e_mps": 1e-09,
+            "vel_std_d_mps": 1e-09,
+            "heading_rad": 1e-12
+          },
+          "relative_tolerance": 0,
+          "field_numeric_exact_rows": {
+            "t_s": 354,
+            "lat_deg": 354,
+            "lon_deg": 354,
+            "height_m": 354,
+            "vn_mps": 354,
+            "ve_mps": 354,
+            "vd_mps": 354,
+            "pos_std_n_m": 354,
+            "pos_std_e_m": 354,
+            "pos_std_d_m": 354,
+            "vel_std_n_mps": 354,
+            "vel_std_e_mps": 354,
+            "vel_std_d_mps": 354,
+            "heading_rad": 347
+          },
+          "max_absolute_difference": {
+            "t_s": 0.0,
+            "lat_deg": 0.0,
+            "lon_deg": 0.0,
+            "height_m": 0.0,
+            "vn_mps": 0.0,
+            "ve_mps": 0.0,
+            "vd_mps": 0.0,
+            "pos_std_n_m": 0.0,
+            "pos_std_e_m": 0.0,
+            "pos_std_d_m": 0.0,
+            "vel_std_n_mps": 0.0,
+            "vel_std_e_mps": 0.0,
+            "vel_std_d_mps": 0.0,
+            "heading_rad": 4.440892098500626e-16
+          },
+          "mismatch_rows": [],
+          "matches": true
+        },
+        "mon_ver_payloads": [],
+        "interpretation": "Numerical source reconstruction, not original-exporter execution provenance or independent truth accuracy",
+        "raw_member": "data/ubx_raw_20260312_170548.bin",
+        "status": "numerically_reconstructed",
+        "matched_reference_rows": 5361,
+        "matched_gnss_rows": 354
+      },
+      "reference_accuracy": "unqualified",
+      "sensor_independence": "not_established",
+      "independent_membership_rows": 0,
+      "unknown_membership_rows": 5361,
+      "membership_diagnostics": {
+        "dataset": "urban-short-turn-loop-nominal-001",
+        "true_membership": "unknown",
+        "interpretation": "Diagnostic review only; no independent membership labels are produced",
+        "outage_windows_s": [],
+        "source_gaps_over_0_5s": 0,
+        "regions": {
+          "all": {
+            "rows": 5361,
+            "nearest_missing_censored": 0,
+            "nearest_heading_unavailable": 1334,
+            "nearest_distance_bands_m": {
+              "[0,6]": 5052,
+              "(6,20]": 309,
+              "(20,50]": 0,
+              "(50,100]": 0
+            },
+            "nearest_distance_at_most_m": {
+              "6": 5052,
+              "20": 5361,
+              "50": 5361,
+              "100": 5361
+            },
+            "broad_eligible": 3867,
+            "secondary_eligible": 3688,
+            "diagnostic_rows": {
+              "eligible_nearest_distance_disagreement": 179,
+              "nearest_heading_mismatch": 313,
+              "nearest_distance_over_20m": 0,
+              "secondary_distance_over_50m": 0
+            },
+            "secondary_distance_over_50m_way_counts": {},
+            "primary_reasons": {
+              "low_speed": 1334,
+              "eligible": 3867,
+              "no_joint_finite_heading_support": 137,
+              "heading_mismatch": 10,
+              "ambiguous_geometry": 13
+            }
+          }
+        }
+      }
+    },
+    {
+      "dataset": "urban-short-turn-loop-nominal-002",
+      "reference_rows": 5758,
+      "gnss_rows": 380,
+      "source_lineage": {
+        "raw_sha256": "16125301a8c5c1f036df2bb003749943b3d0b2f80c1b5c12c820b56c4520fe8f",
+        "raw_bytes": 4366740,
+        "frame_counts": {
+          "01/03": 380,
+          "01/05": 5758,
+          "01/07": 5758,
+          "01/34": 380,
+          "01/35": 380,
+          "10/02": 18904,
+          "10/03": 18904,
+          "10/04": 18903,
+          "10/10": 380,
+          "10/14": 380,
+          "10/15": 5758,
+          "29/07": 380
+        },
+        "framing_anomalies": [],
+        "time_origin": {
+          "selection": "First historical master-clock frame in file order; no fitted shift",
+          "first_master": {
+            "raw_offset": 68,
+            "class": 1,
+            "id": 7,
+            "itow_ms": 421759521
+          },
+          "minimum_master_itow_ms": 421759500
+        },
+        "reference_source": "UBX-NAV-PVT 0x01/0x07",
+        "gnss_source": "UBX-NAV2-PVT 0x29/0x07",
+        "selection": "gnssFixOK set and invalidLlh clear; all selected rows compared in source order",
+        "reference_quality": {
+          "rows": 5758,
+          "fix_type_counts": {
+            "3": 759,
+            "4": 4999
+          },
+          "fix_ok_counts": {
+            "True": 5758
+          },
+          "invalid_llh_counts": {
+            "False": 5758
+          },
+          "carrier_solution_counts": {
+            "0": 5758
+          },
+          "accuracy_ranges": {
+            "h_acc_m": {
+              "min": 0.59,
+              "max": 4.007
+            },
+            "v_acc_m": {
+              "min": 0.748,
+              "max": 5.79
+            },
+            "s_acc_mps": {
+              "min": 0.06,
+              "max": 0.47000000000000003
+            },
+            "head_acc_deg": {
+              "min": 0.39935000000000004,
+              "max": 58.89134000000001
+            }
+          },
+          "first_utc": {
+            "year": 2026,
+            "month": 3,
+            "day": 12,
+            "hour": 21,
+            "minute": 9,
+            "second": 1,
+            "nano": 521000029,
+            "valid": 63,
+            "t_acc_ns": 33
+          },
+          "last_utc": {
+            "year": 2026,
+            "month": 3,
+            "day": 12,
+            "hour": 21,
+            "minute": 12,
+            "second": 11,
+            "nano": 502000037,
+            "valid": 63,
+            "t_acc_ns": 24
+          }
+        },
+        "gnss_quality": {
+          "rows": 380,
+          "fix_type_counts": {
+            "3": 380
+          },
+          "fix_ok_counts": {
+            "True": 380
+          },
+          "invalid_llh_counts": {
+            "False": 380
+          },
+          "carrier_solution_counts": {
+            "0": 380
+          },
+          "accuracy_ranges": {
+            "h_acc_m": {
+              "min": 1.032,
+              "max": 4.008
+            },
+            "v_acc_m": {
+              "min": 1.695,
+              "max": 5.792
+            },
+            "s_acc_mps": {
+              "min": 0.105,
+              "max": 0.47000000000000003
+            },
+            "head_acc_deg": {
+              "min": 0.49093000000000003,
+              "max": 58.914060000000006
+            }
+          },
+          "first_utc": {
+            "year": 2026,
+            "month": 3,
+            "day": 12,
+            "hour": 21,
+            "minute": 9,
+            "second": 1,
+            "nano": 499770525,
+            "valid": 63,
+            "t_acc_ns": 32
+          },
+          "last_utc": {
+            "year": 2026,
+            "month": 3,
+            "day": 12,
+            "hour": 21,
+            "minute": 12,
+            "second": 11,
+            "nano": -315458,
+            "valid": 63,
+            "t_acc_ns": 24
+          }
+        },
+        "raw_reference_rows": 5758,
+        "raw_gnss_rows": 380,
+        "reference_comparison": {
+          "exported_rows": 5758,
+          "reconstructed_rows": 5758,
+          "row_count_equal": true,
+          "absolute_tolerances": {
+            "t_s": 1e-09,
+            "lat_deg": 1e-12,
+            "lon_deg": 1e-12,
+            "height_m": 1e-09,
+            "vn_mps": 1e-09,
+            "ve_mps": 1e-09,
+            "vd_mps": 1e-09,
+            "heading_rad": 1e-12
+          },
+          "relative_tolerance": 0,
+          "field_numeric_exact_rows": {
+            "t_s": 5758,
+            "lat_deg": 5758,
+            "lon_deg": 5758,
+            "height_m": 5758,
+            "vn_mps": 5758,
+            "ve_mps": 5758,
+            "vd_mps": 5758,
+            "heading_rad": 4160
+          },
+          "max_absolute_difference": {
+            "t_s": 0.0,
+            "lat_deg": 0.0,
+            "lon_deg": 0.0,
+            "height_m": 0.0,
+            "vn_mps": 0.0,
+            "ve_mps": 0.0,
+            "vd_mps": 0.0,
+            "heading_rad": 8.881784197001252e-16
+          },
+          "mismatch_rows": [],
+          "matches": true
+        },
+        "gnss_comparison": {
+          "exported_rows": 380,
+          "reconstructed_rows": 380,
+          "row_count_equal": true,
+          "absolute_tolerances": {
+            "t_s": 1e-09,
+            "lat_deg": 1e-12,
+            "lon_deg": 1e-12,
+            "height_m": 1e-09,
+            "vn_mps": 1e-09,
+            "ve_mps": 1e-09,
+            "vd_mps": 1e-09,
+            "pos_std_n_m": 1e-09,
+            "pos_std_e_m": 1e-09,
+            "pos_std_d_m": 1e-09,
+            "vel_std_n_mps": 1e-09,
+            "vel_std_e_mps": 1e-09,
+            "vel_std_d_mps": 1e-09,
+            "heading_rad": 1e-12
+          },
+          "relative_tolerance": 0,
+          "field_numeric_exact_rows": {
+            "t_s": 380,
+            "lat_deg": 380,
+            "lon_deg": 380,
+            "height_m": 380,
+            "vn_mps": 380,
+            "ve_mps": 380,
+            "vd_mps": 380,
+            "pos_std_n_m": 380,
+            "pos_std_e_m": 380,
+            "pos_std_d_m": 380,
+            "vel_std_n_mps": 380,
+            "vel_std_e_mps": 380,
+            "vel_std_d_mps": 380,
+            "heading_rad": 346
+          },
+          "max_absolute_difference": {
+            "t_s": 0.0,
+            "lat_deg": 0.0,
+            "lon_deg": 0.0,
+            "height_m": 0.0,
+            "vn_mps": 0.0,
+            "ve_mps": 0.0,
+            "vd_mps": 0.0,
+            "pos_std_n_m": 0.0,
+            "pos_std_e_m": 0.0,
+            "pos_std_d_m": 0.0,
+            "vel_std_n_mps": 0.0,
+            "vel_std_e_mps": 0.0,
+            "vel_std_d_mps": 0.0,
+            "heading_rad": 8.881784197001252e-16
+          },
+          "mismatch_rows": [],
+          "matches": true
+        },
+        "mon_ver_payloads": [],
+        "interpretation": "Numerical source reconstruction, not original-exporter execution provenance or independent truth accuracy",
+        "raw_member": "data/ubx_raw_20260312_170901.bin",
+        "status": "numerically_reconstructed",
+        "matched_reference_rows": 5758,
+        "matched_gnss_rows": 380
+      },
+      "reference_accuracy": "unqualified",
+      "sensor_independence": "not_established",
+      "independent_membership_rows": 0,
+      "unknown_membership_rows": 5758,
+      "membership_diagnostics": {
+        "dataset": "urban-short-turn-loop-nominal-002",
+        "true_membership": "unknown",
+        "interpretation": "Diagnostic review only; no independent membership labels are produced",
+        "outage_windows_s": [],
+        "source_gaps_over_0_5s": 0,
+        "regions": {
+          "all": {
+            "rows": 5758,
+            "nearest_missing_censored": 0,
+            "nearest_heading_unavailable": 1456,
+            "nearest_distance_bands_m": {
+              "[0,6]": 5758,
+              "(6,20]": 0,
+              "(20,50]": 0,
+              "(50,100]": 0
+            },
+            "nearest_distance_at_most_m": {
+              "6": 5758,
+              "20": 5758,
+              "50": 5758,
+              "100": 5758
+            },
+            "broad_eligible": 4140,
+            "secondary_eligible": 4026,
+            "diagnostic_rows": {
+              "eligible_nearest_distance_disagreement": 114,
+              "nearest_heading_mismatch": 214,
+              "nearest_distance_over_20m": 0,
+              "secondary_distance_over_50m": 0
+            },
+            "secondary_distance_over_50m_way_counts": {},
+            "primary_reasons": {
+              "low_speed": 1456,
+              "eligible": 4140,
+              "no_joint_finite_heading_support": 82,
+              "ambiguous_geometry": 51,
+              "heading_mismatch": 29
+            }
+          }
+        }
+      }
+    },
+    {
+      "dataset": "urban-stop-go-tight-turns-nominal-001",
+      "reference_rows": 16140,
+      "gnss_rows": 1065,
+      "source_lineage": {
+        "raw_sha256": "7954090bf35f2b20b8575fd8fb401f5b935b6d8907fb645d52cfa32b0db70331",
+        "raw_bytes": 12066396,
+        "frame_counts": {
+          "01/03": 1065,
+          "01/05": 16141,
+          "01/07": 16140,
+          "01/34": 1065,
+          "01/35": 1065,
+          "10/02": 52994,
+          "10/03": 52994,
+          "10/04": 52994,
+          "10/10": 1065,
+          "10/14": 1065,
+          "10/15": 16141,
+          "29/07": 1065
+        },
+        "framing_anomalies": [
+          {
+            "offset": 0,
+            "bytes": 36,
+            "kind": "unframed_bytes"
+          }
+        ],
+        "time_origin": {
+          "selection": "First historical master-clock frame in file order; no fitted shift",
+          "first_master": {
+            "raw_offset": 36,
+            "class": 1,
+            "id": 5,
+            "itow_ms": 439891475
+          },
+          "minimum_master_itow_ms": 439891475
+        },
+        "reference_source": "UBX-NAV-PVT 0x01/0x07",
+        "gnss_source": "UBX-NAV2-PVT 0x29/0x07",
+        "selection": "gnssFixOK set and invalidLlh clear; all selected rows compared in source order",
+        "reference_quality": {
+          "rows": 16140,
+          "fix_type_counts": {
+            "3": 8350,
+            "4": 7790
+          },
+          "fix_ok_counts": {
+            "True": 16140
+          },
+          "invalid_llh_counts": {
+            "False": 16140
+          },
+          "carrier_solution_counts": {
+            "0": 16140
+          },
+          "accuracy_ranges": {
+            "h_acc_m": {
+              "min": 0.602,
+              "max": 4.131
+            },
+            "v_acc_m": {
+              "min": 0.622,
+              "max": 7.359
+            },
+            "s_acc_mps": {
+              "min": 0.06,
+              "max": 0.303
+            },
+            "head_acc_deg": {
+              "min": 0.5343100000000001,
+              "max": 61.09443
+            }
+          },
+          "first_utc": {
+            "year": 2026,
+            "month": 3,
+            "day": 27,
+            "hour": 2,
+            "minute": 11,
+            "second": 13,
+            "nano": 508000028,
+            "valid": 63,
+            "t_acc_ns": 36
+          },
+          "last_utc": {
+            "year": 2026,
+            "month": 3,
+            "day": 27,
+            "hour": 2,
+            "minute": 20,
+            "second": 6,
+            "nano": 95000035,
+            "valid": 63,
+            "t_acc_ns": 23
+          }
+        },
+        "gnss_quality": {
+          "rows": 1065,
+          "fix_type_counts": {
+            "3": 1065
+          },
+          "fix_ok_counts": {
+            "True": 1065
+          },
+          "invalid_llh_counts": {
+            "False": 1065
+          },
+          "carrier_solution_counts": {
+            "0": 1065
+          },
+          "accuracy_ranges": {
+            "h_acc_m": {
+              "min": 0.9,
+              "max": 4.131
+            },
+            "v_acc_m": {
+              "min": 1.162,
+              "max": 7.36
+            },
+            "s_acc_mps": {
+              "min": 0.10200000000000001,
+              "max": 0.303
+            },
+            "head_acc_deg": {
+              "min": 0.39474000000000004,
+              "max": 61.100010000000005
+            }
+          },
+          "first_utc": {
+            "year": 2026,
+            "month": 3,
+            "day": 27,
+            "hour": 2,
+            "minute": 11,
+            "second": 13,
+            "nano": 500380510,
+            "valid": 63,
+            "t_acc_ns": 33
+          },
+          "last_utc": {
+            "year": 2026,
+            "month": 3,
+            "day": 27,
+            "hour": 2,
+            "minute": 20,
+            "second": 5,
+            "nano": 500150032,
+            "valid": 63,
+            "t_acc_ns": 23
+          }
+        },
+        "raw_reference_rows": 16140,
+        "raw_gnss_rows": 1065,
+        "reference_comparison": {
+          "exported_rows": 16140,
+          "reconstructed_rows": 16140,
+          "row_count_equal": true,
+          "absolute_tolerances": {
+            "t_s": 1e-09,
+            "lat_deg": 1e-12,
+            "lon_deg": 1e-12,
+            "height_m": 1e-09,
+            "vn_mps": 1e-09,
+            "ve_mps": 1e-09,
+            "vd_mps": 1e-09,
+            "heading_rad": 1e-12
+          },
+          "relative_tolerance": 0,
+          "field_numeric_exact_rows": {
+            "t_s": 16140,
+            "lat_deg": 16140,
+            "lon_deg": 16140,
+            "height_m": 16140,
+            "vn_mps": 16140,
+            "ve_mps": 16140,
+            "vd_mps": 16140,
+            "heading_rad": 9324
+          },
+          "max_absolute_difference": {
+            "t_s": 0.0,
+            "lat_deg": 0.0,
+            "lon_deg": 0.0,
+            "height_m": 0.0,
+            "vn_mps": 0.0,
+            "ve_mps": 0.0,
+            "vd_mps": 0.0,
+            "heading_rad": 8.881784197001252e-16
+          },
+          "mismatch_rows": [],
+          "matches": true
+        },
+        "gnss_comparison": {
+          "exported_rows": 1065,
+          "reconstructed_rows": 1065,
+          "row_count_equal": true,
+          "absolute_tolerances": {
+            "t_s": 1e-09,
+            "lat_deg": 1e-12,
+            "lon_deg": 1e-12,
+            "height_m": 1e-09,
+            "vn_mps": 1e-09,
+            "ve_mps": 1e-09,
+            "vd_mps": 1e-09,
+            "pos_std_n_m": 1e-09,
+            "pos_std_e_m": 1e-09,
+            "pos_std_d_m": 1e-09,
+            "vel_std_n_mps": 1e-09,
+            "vel_std_e_mps": 1e-09,
+            "vel_std_d_mps": 1e-09,
+            "heading_rad": 1e-12
+          },
+          "relative_tolerance": 0,
+          "field_numeric_exact_rows": {
+            "t_s": 1065,
+            "lat_deg": 1065,
+            "lon_deg": 1065,
+            "height_m": 1065,
+            "vn_mps": 1065,
+            "ve_mps": 1065,
+            "vd_mps": 1065,
+            "pos_std_n_m": 1065,
+            "pos_std_e_m": 1065,
+            "pos_std_d_m": 1065,
+            "vel_std_n_mps": 1065,
+            "vel_std_e_mps": 1065,
+            "vel_std_d_mps": 1065,
+            "heading_rad": 717
+          },
+          "max_absolute_difference": {
+            "t_s": 0.0,
+            "lat_deg": 0.0,
+            "lon_deg": 0.0,
+            "height_m": 0.0,
+            "vn_mps": 0.0,
+            "ve_mps": 0.0,
+            "vd_mps": 0.0,
+            "pos_std_n_m": 0.0,
+            "pos_std_e_m": 0.0,
+            "pos_std_d_m": 0.0,
+            "vel_std_n_mps": 0.0,
+            "vel_std_e_mps": 0.0,
+            "vel_std_d_mps": 0.0,
+            "heading_rad": 8.881784197001252e-16
+          },
+          "mismatch_rows": [],
+          "matches": true
+        },
+        "mon_ver_payloads": [],
+        "interpretation": "Numerical source reconstruction, not original-exporter execution provenance or independent truth accuracy",
+        "raw_member": "data/ubx_raw_20260326_221113.bin",
+        "status": "numerically_reconstructed",
+        "matched_reference_rows": 16140,
+        "matched_gnss_rows": 1065
+      },
+      "reference_accuracy": "unqualified",
+      "sensor_independence": "not_established",
+      "independent_membership_rows": 0,
+      "unknown_membership_rows": 16140,
+      "membership_diagnostics": {
+        "dataset": "urban-stop-go-tight-turns-nominal-001",
+        "true_membership": "unknown",
+        "interpretation": "Diagnostic review only; no independent membership labels are produced",
+        "outage_windows_s": [],
+        "source_gaps_over_0_5s": 0,
+        "regions": {
+          "all": {
+            "rows": 16140,
+            "nearest_missing_censored": 0,
+            "nearest_heading_unavailable": 8695,
+            "nearest_distance_bands_m": {
+              "[0,6]": 13810,
+              "(6,20]": 2330,
+              "(20,50]": 0,
+              "(50,100]": 0
+            },
+            "nearest_distance_at_most_m": {
+              "6": 13810,
+              "20": 16140,
+              "50": 16140,
+              "100": 16140
+            },
+            "broad_eligible": 7164,
+            "secondary_eligible": 6859,
+            "diagnostic_rows": {
+              "eligible_nearest_distance_disagreement": 305,
+              "nearest_heading_mismatch": 567,
+              "nearest_distance_over_20m": 0,
+              "secondary_distance_over_50m": 0
+            },
+            "secondary_distance_over_50m_way_counts": {},
+            "primary_reasons": {
+              "low_speed": 8695,
+              "no_joint_finite_heading_support": 240,
+              "eligible": 7164,
+              "ambiguous_geometry": 13,
+              "heading_mismatch": 28
+            }
+          }
+        }
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "reference_rows": 61833,
+      "gnss_rows": 3710,
+      "source_lineage": {
+        "status": "unresolved",
+        "reason": "No matched raw source in the examined public release and repository history",
+        "matched_reference_rows": 0,
+        "matched_gnss_rows": 0
+      },
+      "reference_accuracy": "unqualified",
+      "sensor_independence": "not_established",
+      "independent_membership_rows": 0,
+      "unknown_membership_rows": 61833,
+      "membership_diagnostics": {
+        "dataset": "covered-parking-urban-drive-gnss-outage-001",
+        "true_membership": "unknown",
+        "interpretation": "Diagnostic review only; no independent membership labels are produced",
+        "outage_windows_s": [
+          [
+            1122.5,
+            1250.0
+          ],
+          [
+            1447.0,
+            1506.0
+          ]
+        ],
+        "source_gaps_over_0_5s": 3,
+        "regions": {
+          "all": {
+            "rows": 61833,
+            "nearest_missing_censored": 0,
+            "nearest_heading_unavailable": 16390,
+            "nearest_distance_bands_m": {
+              "[0,6]": 48542,
+              "(6,20]": 8606,
+              "(20,50]": 3043,
+              "(50,100]": 1642
+            },
+            "nearest_distance_at_most_m": {
+              "6": 48542,
+              "20": 57148,
+              "50": 60191,
+              "100": 61833
+            },
+            "broad_eligible": 43121,
+            "secondary_eligible": 36554,
+            "diagnostic_rows": {
+              "eligible_nearest_distance_disagreement": 6567,
+              "nearest_heading_mismatch": 5504,
+              "nearest_distance_over_20m": 4685,
+              "secondary_distance_over_50m": 422
+            },
+            "secondary_distance_over_50m_way_counts": {
+              "187046744": 422
+            },
+            "primary_reasons": {
+              "low_speed": 16390,
+              "eligible": 43121,
+              "no_joint_finite_heading_support": 1206,
+              "heading_mismatch": 195,
+              "ambiguous_geometry": 911,
+              "endpoint_extrapolation": 2,
+              "competitor_censored": 8
+            }
+          },
+          "outside_windows": {
+            "rows": 56182,
+            "nearest_missing_censored": 0,
+            "nearest_heading_unavailable": 15298,
+            "nearest_distance_bands_m": {
+              "[0,6]": 48507,
+              "(6,20]": 7675,
+              "(20,50]": 0,
+              "(50,100]": 0
+            },
+            "nearest_distance_at_most_m": {
+              "6": 48507,
+              "20": 56182,
+              "50": 56182,
+              "100": 56182
+            },
+            "broad_eligible": 39158,
+            "secondary_eligible": 36132,
+            "diagnostic_rows": {
+              "eligible_nearest_distance_disagreement": 3026,
+              "nearest_heading_mismatch": 3596,
+              "nearest_distance_over_20m": 0,
+              "secondary_distance_over_50m": 0
+            },
+            "secondary_distance_over_50m_way_counts": {},
+            "primary_reasons": {
+              "low_speed": 15298,
+              "eligible": 39158,
+              "no_joint_finite_heading_support": 666,
+              "heading_mismatch": 177,
+              "ambiguous_geometry": 881,
+              "endpoint_extrapolation": 2
+            }
+          },
+          "window_1": {
+            "rows": 3863,
+            "nearest_missing_censored": 0,
+            "nearest_heading_unavailable": 763,
+            "nearest_distance_bands_m": {
+              "[0,6]": 27,
+              "(6,20]": 531,
+              "(20,50]": 2248,
+              "(50,100]": 1057
+            },
+            "nearest_distance_at_most_m": {
+              "6": 27,
+              "20": 558,
+              "50": 2806,
+              "100": 3863
+            },
+            "broad_eligible": 2675,
+            "secondary_eligible": 280,
+            "diagnostic_rows": {
+              "eligible_nearest_distance_disagreement": 2395,
+              "nearest_heading_mismatch": 1258,
+              "nearest_distance_over_20m": 3305,
+              "secondary_distance_over_50m": 280
+            },
+            "secondary_distance_over_50m_way_counts": {
+              "187046744": 280
+            },
+            "primary_reasons": {
+              "eligible": 2675,
+              "competitor_censored": 8,
+              "low_speed": 763,
+              "no_joint_finite_heading_support": 372,
+              "ambiguous_geometry": 27,
+              "heading_mismatch": 18
+            }
+          },
+          "window_2": {
+            "rows": 1788,
+            "nearest_missing_censored": 0,
+            "nearest_heading_unavailable": 329,
+            "nearest_distance_bands_m": {
+              "[0,6]": 8,
+              "(6,20]": 400,
+              "(20,50]": 795,
+              "(50,100]": 585
+            },
+            "nearest_distance_at_most_m": {
+              "6": 8,
+              "20": 408,
+              "50": 1203,
+              "100": 1788
+            },
+            "broad_eligible": 1288,
+            "secondary_eligible": 142,
+            "diagnostic_rows": {
+              "eligible_nearest_distance_disagreement": 1146,
+              "nearest_heading_mismatch": 650,
+              "nearest_distance_over_20m": 1380,
+              "secondary_distance_over_50m": 142
+            },
+            "secondary_distance_over_50m_way_counts": {
+              "187046744": 142
+            },
+            "primary_reasons": {
+              "eligible": 1288,
+              "no_joint_finite_heading_support": 168,
+              "low_speed": 329,
+              "ambiguous_geometry": 3
+            }
+          }
+        }
+      }
+    }
+  ],
+  "totals": {
+    "reference_rows": 89092,
+    "reconstructed_reference_rows": 27259,
+    "reconstructed_gnss_rows": 1799,
+    "independent_membership_rows": 0,
+    "review_intervals": 516
+  }
+}
