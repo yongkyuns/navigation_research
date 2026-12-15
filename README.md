@@ -30,6 +30,12 @@ comparisons and a controlled consistency study. Its
 [executed report](integration/current_fusion/benchmark/REPORT.md) separates
 association quality, road-update algebra and uncertainty calibration.
 
+The [reference-to-road residual study](integration/current_fusion/residuals/README.md)
+audits all 89,092 reference epochs from four recordings, retains association
+alternatives and exclusions, and compares guarded translation/direction models.
+Its [executed report](integration/current_fusion/residuals/REPORT.md) distinguishes
+conditional mean structure from map-error variance and reusable map corrections.
+
 ## Historical native integration and recorded-data evaluation
 
 The [native integration](integration/imu_gnss/README.md) runs the actual pinned Rust `SensorFusion` implementation, including its 18-error-state filter, mounting alignment, GNSS/NHC processing, gating and health policies. The upstream repository is unchanged; minimal research hooks are applied only to an isolated build.

@@ -1,0 +1,43 @@
+name: Qualify road residual study
+on:
+  pull_request:
+    paths: ['integration/current_fusion/residuals/**', 'integration/current_fusion/prepare_map.py', 'integration/current_fusion/maps/**', '.github/workflows/qualify-road-residuals.yml']
+  push:
+    branches: [main]
+    paths: ['integration/current_fusion/residuals/**', 'integration/current_fusion/prepare_map.py', 'integration/current_fusion/maps/**', '.github/workflows/qualify-road-residuals.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: yongkyuns/imu_gnss_fusion
+          ref: 54c46be42e56a877b046d8de00d6f52f7c27682b
+          path: .cache/upstream
+          persist-credentials: false
+          sparse-checkout: web/datasets
+      - name: Install pinned host research dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r integration/current_fusion/residuals/requirements.txt
+      - name: Test association, cell identity, weighting and held-out prediction
+        run: .venv/bin/python -m unittest discover -s integration/current_fusion/residuals/tests -v
+      - name: Audit every reference row in all four pinned recordings
+        run: |
+          .venv/bin/python integration/current_fusion/residuals/run.py \
+            --datasets .cache/upstream/web/datasets --output runs/road-residuals
+          .venv/bin/python integration/current_fusion/residuals/plot.py --run runs/road-residuals
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: road-residuals-${{ github.run_id }}
+          path: runs/road-residuals
+          retention-days: 30
+          if-no-files-found: warn
