@@ -1,0 +1,14 @@
+   Compiling sensor_fusion v0.1.0 (/private/tmp/navigation-centerline/evaluator/sensor_fusion)
+    Finished `release` profile [optimized] target(s) in 1.98s
+     Running tests/road_corridor.rs (/tmp/navigation-centerline/target/release/deps/road_corridor-a810fc2b65e0197d)
+
+running 6 tests
+test finite_support_rejection_and_failed_aperture_preserve_map_history_and_pending_covariance ... ok
+test gnss_delay_retry_commits_map_cross_covariance_and_cell_once ... ok
+test pending_cross_block_uses_the_materialized_batch_transition ... ok
+test repeated_queries_do_not_change_information_or_reset_pending_cross_covariance ... ok
+test callback_reports_every_actual_aperture_and_eof_without_changing_baseline ... ok
+test absent_or_withheld_map_keeps_exact_original_covariance_cadence ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

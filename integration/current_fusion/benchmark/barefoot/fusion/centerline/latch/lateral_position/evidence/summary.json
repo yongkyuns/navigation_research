@@ -1,0 +1,345 @@
+{
+  "complete": true,
+  "dataset": "covered-parking-urban-drive-gnss-outage-001",
+  "assist_from_s": 540,
+  "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+  "binary_sha256": "5382555883ac3e6edbb1306a81b6ff7829d6093115458ae2261f5b40b6701552",
+  "jar_sha256": "eaf85dfddc872f735bf8d0d0eb4e19773aa31f8520c19c49a463503444ed3cf2",
+  "patch_sha256": "99a0d7e560c8126deda8a73df97c4f8eee21464db29f3bcf60b29f6bf2d6bc87",
+  "runner_sha256": "faacb342d6eb00bf8d8ad6cfaaa38c7ed5293a5b7883624bdb879533ee7dbbbb",
+  "previous_archive_sha256": "9978a28c2b08a2d43dcca09e4b379eb100c8be02ccef0f655aaf40745f39521a",
+  "arms": {
+    "native": {
+      "baseline_bits_sha256": "47997806c68c1d8515be5bc181f949cf8afb251588da53809b3ef5cda1a81f72",
+      "full_json_sha256": "31eddb637fc1fa4a3b5269534d31fc6266e665d8b8578bf2732ffa6a2782ef36",
+      "complete": true,
+      "last_publication_s": 2148.6938741134404,
+      "applied": 12262,
+      "full": {
+        "samples": 20172,
+        "baseline_nearest_rms_m": 13.023074417164118,
+        "aided_nearest_rms_m": 12.381878441290317,
+        "paired_displacement_rms_m": 5.39834475179622,
+        "paired_displacement_max_m": 13.594005424672675,
+        "displacement_gt_50m": 0
+      },
+      "after_540": {
+        "samples": 16008,
+        "baseline_nearest_rms_m": 14.52390256514258,
+        "aided_nearest_rms_m": 13.799164992552388,
+        "paired_displacement_rms_m": 6.059915357669863,
+        "paired_displacement_max_m": 13.594005424672675,
+        "displacement_gt_50m": 0
+      },
+      "road_near_baseline_after_540": {
+        "samples": 11265,
+        "baseline_nearest_rms_m": 2.476554356510601,
+        "aided_nearest_rms_m": 1.1513972564988142,
+        "paired_displacement_rms_m": 4.410542663309206,
+        "paired_displacement_max_m": 13.594005424672675,
+        "displacement_gt_50m": 0
+      },
+      "previous_common": {
+        "samples": 8315,
+        "baseline_nearest_rms_m": 16.904109949102757,
+        "aided_nearest_rms_m": 10.34833986347498,
+        "paired_displacement_rms_m": 127.12633932576769,
+        "paired_displacement_max_m": 411.5054831797481,
+        "displacement_gt_50m": 3563
+      },
+      "lateral_only_common": {
+        "samples": 8315,
+        "baseline_nearest_rms_m": 16.904109949102757,
+        "aided_nearest_rms_m": 16.23746861107061,
+        "paired_displacement_rms_m": 6.181020767327876,
+        "paired_displacement_max_m": 12.712213947430008,
+        "displacement_gt_50m": 0
+      },
+      "previous_near_road_common": {
+        "samples": 5463,
+        "baseline_nearest_rms_m": 2.090393154020143,
+        "aided_nearest_rms_m": 6.413431360599599,
+        "paired_displacement_rms_m": 76.50539936719525,
+        "paired_displacement_max_m": 378.8924698226599,
+        "displacement_gt_50m": 975
+      },
+      "lateral_only_near_road_common": {
+        "samples": 5463,
+        "baseline_nearest_rms_m": 2.090393154020143,
+        "aided_nearest_rms_m": 0.9142883906182411,
+        "paired_displacement_rms_m": 4.3464891265812176,
+        "paired_displacement_max_m": 12.712213947430008,
+        "displacement_gt_50m": 0
+      },
+      "windows": {
+        "540-650": {
+          "samples": 1094,
+          "baseline_nearest_rms_m": 7.143646691279882,
+          "aided_nearest_rms_m": 0.17419445544680665,
+          "paired_displacement_rms_m": 8.620953901683935,
+          "paired_displacement_max_m": 9.869198357349156,
+          "displacement_gt_50m": 0,
+          "factor_statuses": {
+            "no factor": 11,
+            "Applied": 1009,
+            "OutsideSegmentSupport": 74
+          }
+        },
+        "730-860": {
+          "samples": 1294,
+          "baseline_nearest_rms_m": 3.4206045832325502,
+          "aided_nearest_rms_m": 1.734810159291564,
+          "paired_displacement_rms_m": 5.4034933832325285,
+          "paired_displacement_max_m": 11.14390006257857,
+          "displacement_gt_50m": 0,
+          "factor_statuses": {
+            "Applied": 1099,
+            "no factor": 101,
+            "OutsideSegmentSupport": 94
+          }
+        },
+        "1030-1070": {
+          "samples": 398,
+          "baseline_nearest_rms_m": 0.8518653388084977,
+          "aided_nearest_rms_m": 0.028775188432862323,
+          "paired_displacement_rms_m": 0.8417491118699252,
+          "paired_displacement_max_m": 1.2061503193404113,
+          "displacement_gt_50m": 0,
+          "factor_statuses": {
+            "Applied": 398
+          }
+        },
+        "1087-1257": {
+          "samples": 1691,
+          "baseline_nearest_rms_m": 36.71344714811753,
+          "aided_nearest_rms_m": 35.96476060784778,
+          "paired_displacement_rms_m": 8.654545303256183,
+          "paired_displacement_max_m": 12.202693894093871,
+          "displacement_gt_50m": 0,
+          "factor_statuses": {
+            "Applied": 252,
+            "no factor": 1293,
+            "OutsideSegmentSupport": 146
+          }
+        },
+        "1620-1900": {
+          "samples": 2787,
+          "baseline_nearest_rms_m": 3.6341371798771007,
+          "aided_nearest_rms_m": 0.34771897336807883,
+          "paired_displacement_rms_m": 4.714872870612269,
+          "paired_displacement_max_m": 12.443801709460985,
+          "displacement_gt_50m": 0,
+          "factor_statuses": {
+            "Applied": 2646,
+            "OutsideSegmentSupport": 114,
+            "no factor": 27
+          }
+        },
+        "1950-2065": {
+          "samples": 1144,
+          "baseline_nearest_rms_m": 2.2637133938419116,
+          "aided_nearest_rms_m": 0.430613709355775,
+          "paired_displacement_rms_m": 3.526663517624202,
+          "paired_displacement_max_m": 10.062535243523397,
+          "displacement_gt_50m": 0,
+          "factor_statuses": {
+            "Applied": 1105,
+            "OutsideSegmentSupport": 37,
+            "no factor": 2
+          }
+        }
+      },
+      "trafalgar": {
+        "540-650": {
+          "samples": 1094,
+          "rmse_m": 0.17448964653418092,
+          "median_m": 0.02001,
+          "p95_m": 0.11945,
+          "maximum_m": 3.82083,
+          "endpoint_m": 0.03853,
+          "within_1m_fraction": 0.9945155393053017,
+          "within_3m_fraction": 0.9990859232175503,
+          "within_6m_fraction": 1.0
+        },
+        "1030-1070": {
+          "samples": 398,
+          "rmse_m": 0.028775188432862323,
+          "median_m": 0.016845,
+          "p95_m": 0.0514,
+          "maximum_m": 0.10641,
+          "endpoint_m": 0.01777,
+          "within_1m_fraction": 1.0,
+          "within_3m_fraction": 1.0,
+          "within_6m_fraction": 1.0
+        }
+      }
+    },
+    "barefoot": {
+      "baseline_bits_sha256": "47997806c68c1d8515be5bc181f949cf8afb251588da53809b3ef5cda1a81f72",
+      "full_json_sha256": "9faf56aa160f63b0ea2c9fd6c39c2c7cc47380757fbf68bc24781a0feda17a74",
+      "complete": true,
+      "last_publication_s": 2148.6938741134404,
+      "applied": 11129,
+      "full": {
+        "samples": 20172,
+        "baseline_nearest_rms_m": 13.023074417164118,
+        "aided_nearest_rms_m": 12.340999888272426,
+        "paired_displacement_rms_m": 5.494005818212249,
+        "paired_displacement_max_m": 13.725934976827073,
+        "displacement_gt_50m": 0
+      },
+      "after_540": {
+        "samples": 16008,
+        "baseline_nearest_rms_m": 14.52390256514258,
+        "aided_nearest_rms_m": 13.752942687127696,
+        "paired_displacement_rms_m": 6.167299749026618,
+        "paired_displacement_max_m": 13.725934976827073,
+        "displacement_gt_50m": 0
+      },
+      "road_near_baseline_after_540": {
+        "samples": 11265,
+        "baseline_nearest_rms_m": 2.476554356510601,
+        "aided_nearest_rms_m": 1.314165734439572,
+        "paired_displacement_rms_m": 4.385650869178334,
+        "paired_displacement_max_m": 12.736107872738456,
+        "displacement_gt_50m": 0
+      },
+      "previous_common": {
+        "samples": 16008,
+        "baseline_nearest_rms_m": 14.52390256514258,
+        "aided_nearest_rms_m": 17.084515138771046,
+        "paired_displacement_rms_m": 194.60083385140916,
+        "paired_displacement_max_m": 858.5908131691382,
+        "displacement_gt_50m": 6001
+      },
+      "lateral_only_common": {
+        "samples": 16008,
+        "baseline_nearest_rms_m": 14.52390256514258,
+        "aided_nearest_rms_m": 13.752942687127696,
+        "paired_displacement_rms_m": 6.167299749026618,
+        "paired_displacement_max_m": 13.725934976827073,
+        "displacement_gt_50m": 0
+      },
+      "previous_near_road_common": {
+        "samples": 11265,
+        "baseline_nearest_rms_m": 2.476554356510601,
+        "aided_nearest_rms_m": 13.765437737746533,
+        "paired_displacement_rms_m": 202.07531509865933,
+        "paired_displacement_max_m": 858.5908131691382,
+        "displacement_gt_50m": 3769
+      },
+      "lateral_only_near_road_common": {
+        "samples": 11265,
+        "baseline_nearest_rms_m": 2.476554356510601,
+        "aided_nearest_rms_m": 1.314165734439572,
+        "paired_displacement_rms_m": 4.385650869178334,
+        "paired_displacement_max_m": 12.736107872738456,
+        "displacement_gt_50m": 0
+      },
+      "windows": {
+        "540-650": {
+          "samples": 1094,
+          "baseline_nearest_rms_m": 7.143646691279882,
+          "aided_nearest_rms_m": 0.185703418797822,
+          "paired_displacement_rms_m": 8.516851240642474,
+          "paired_displacement_max_m": 9.765156224957915,
+          "displacement_gt_50m": 0,
+          "factor_statuses": {
+            "no factor": 77,
+            "Applied": 944,
+            "OutsideSegmentSupport": 73
+          }
+        },
+        "730-860": {
+          "samples": 1294,
+          "baseline_nearest_rms_m": 3.4206045832325502,
+          "aided_nearest_rms_m": 1.9126177570112581,
+          "paired_displacement_rms_m": 5.581142507476823,
+          "paired_displacement_max_m": 10.905182437153567,
+          "displacement_gt_50m": 0,
+          "factor_statuses": {
+            "Applied": 936,
+            "no factor": 321,
+            "OutsideSegmentSupport": 37
+          }
+        },
+        "1030-1070": {
+          "samples": 398,
+          "baseline_nearest_rms_m": 0.8518653388084977,
+          "aided_nearest_rms_m": 0.037662233239185564,
+          "paired_displacement_rms_m": 0.8458403017050554,
+          "paired_displacement_max_m": 1.2115802670531592,
+          "displacement_gt_50m": 0,
+          "factor_statuses": {
+            "Applied": 372,
+            "no factor": 26
+          }
+        },
+        "1087-1257": {
+          "samples": 1691,
+          "baseline_nearest_rms_m": 36.71344714811753,
+          "aided_nearest_rms_m": 35.996147301192714,
+          "paired_displacement_rms_m": 8.629051176055533,
+          "paired_displacement_max_m": 11.908851734871032,
+          "displacement_gt_50m": 0,
+          "factor_statuses": {
+            "Applied": 224,
+            "no factor": 1320,
+            "OutsideSegmentSupport": 147
+          }
+        },
+        "1620-1900": {
+          "samples": 2787,
+          "baseline_nearest_rms_m": 3.6341371798771007,
+          "aided_nearest_rms_m": 0.3673478582688403,
+          "paired_displacement_rms_m": 4.697822723507388,
+          "paired_displacement_max_m": 11.824914540441249,
+          "displacement_gt_50m": 0,
+          "factor_statuses": {
+            "Applied": 2589,
+            "no factor": 109,
+            "OutsideSegmentSupport": 89
+          }
+        },
+        "1950-2065": {
+          "samples": 1144,
+          "baseline_nearest_rms_m": 2.2637133938419116,
+          "aided_nearest_rms_m": 1.0685382485206887,
+          "paired_displacement_rms_m": 3.5784234350739115,
+          "paired_displacement_max_m": 9.196425843864782,
+          "displacement_gt_50m": 0,
+          "factor_statuses": {
+            "Applied": 1066,
+            "no factor": 49,
+            "OutsideSegmentSupport": 29
+          }
+        }
+      },
+      "trafalgar": {
+        "540-650": {
+          "samples": 1094,
+          "rmse_m": 0.1858623690647714,
+          "median_m": 0.020784999999999998,
+          "p95_m": 0.1362,
+          "maximum_m": 3.82083,
+          "endpoint_m": 0.03868,
+          "within_1m_fraction": 0.9917733089579525,
+          "within_3m_fraction": 0.9990859232175503,
+          "within_6m_fraction": 1.0
+        },
+        "1030-1070": {
+          "samples": 398,
+          "rmse_m": 0.03766223323918557,
+          "median_m": 0.01941,
+          "p95_m": 0.08761,
+          "maximum_m": 0.15774,
+          "endpoint_m": 0.02067,
+          "within_1m_fraction": 1.0,
+          "within_3m_fraction": 1.0,
+          "within_6m_fraction": 1.0
+        }
+      }
+    }
+  },
+  "comparison_sha256": "dd546f91b2b0758090f0a5ed9fe6eed3e6b48d46fec56636081bb7987f2f28ad"
+}

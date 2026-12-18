@@ -1,0 +1,277 @@
+diff --git a/tools/src/visualizer/road_benchmark.rs b/tools/src/visualizer/road_benchmark.rs
+index 350e9ac..b976725 100644
+--- a/tools/src/visualizer/road_benchmark.rs
++++ b/tools/src/visualizer/road_benchmark.rs
+@@ -24,6 +24,9 @@ pub struct RoadBenchmark {
+     /// None retains the causal matcher; an empty list withholds every epoch.
+     #[serde(default)]
+     pub known_roads: Option<Vec<KnownRoadLabel>>,
++    /// Host-only Barefoot Java adapter; mutually exclusive with privileged labels.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub barefoot_classpath: Option<String>,
+ }
+ 
+ #[derive(Clone, Debug, Deserialize, Serialize)]
+@@ -87,6 +90,12 @@ impl RoadBenchmark {
+             "GNSS arrival delay must be finite and nonnegative"
+         );
+         validate_intervals(&self.gnss_masks_s, "GNSS masks")?;
++        if let Some(classpath) = &self.barefoot_classpath {
++            ensure!(
++                graph.is_some() && self.known_roads.is_none() && !classpath.trim().is_empty(),
++                "Barefoot requires a map and cannot use privileged road labels"
++            );
++        }
+         if let Some(labels) = &self.known_roads {
+             let graph =
+                 graph.ok_or_else(|| anyhow::anyhow!("known-road labels require --road-map"))?;
+diff --git a/tools/src/visualizer/road_map.rs b/tools/src/visualizer/road_map.rs
+index 7aefb7e..974eb9e 100644
+--- a/tools/src/visualizer/road_map.rs
++++ b/tools/src/visualizer/road_map.rs
+@@ -393,7 +393,7 @@ pub struct RoadCandidate {
+     #[serde(skip)]
+     pub(crate) within_segment: bool,
+     #[serde(skip)]
+-    compatible: bool,
++    pub(crate) compatible: bool,
+     pub point_enu_m: [f64; 2],
+     pub tangent_enu: [f64; 2],
+     pub segment_enu_m: [[f64; 2]; 2],
+diff --git a/tools/src/visualizer/road_replay.rs b/tools/src/visualizer/road_replay.rs
+index 3816564..8799a7c 100644
+--- a/tools/src/visualizer/road_replay.rs
++++ b/tools/src/visualizer/road_replay.rs
+@@ -9,13 +9,15 @@ use super::road_map::{
+ };
+ use crate::datasets::generic_replay::{fusion_gnss_sample, fusion_imu_sample};
+ use crate::eval::replay::ReplayEvent;
+-use anyhow::{Result, bail};
++use anyhow::{Context, Result, bail, ensure};
+ use sensor_fusion::navigation::{NavigationFilter, StepReport};
+ use sensor_fusion::research_road::{CorridorObservation, CorridorReport, MapPrior, RoadCallbacks};
+ use serde::{Deserialize, Serialize};
+ use stack_algebra::Matrix;
+ use stack_algebra::robotics::Vector3;
+ use std::collections::BTreeMap;
++use std::io::{BufRead, BufReader, Write};
++use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
+ use std::sync::Arc;
+ 
+ #[derive(Clone)]
+@@ -108,6 +110,8 @@ pub struct RoadAssociationSample {
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub known_road: Option<KnownRoadAdmission>,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub barefoot: Option<BarefootSelection>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub assisted_published_at_s: Option<f64>,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub assisted_position_enu_m: Option<[f64; 2]>,
+@@ -219,6 +223,7 @@ pub fn evaluate_roads(
+         benchmark: replay.road_benchmark.as_ref().map(|config| serde_json::json!({
+             "config": config,
+             "known_road_identity_is_privileged": config.known_roads.is_some(),
++            "matcher": if config.barefoot_classpath.is_some() {"Barefoot 0.1.5 online; sigma 5 m, radius 40 m"} else {"native"},
+             "association_gates_bypassed_for_labels": ["spatial query", "lateral proximity", "heading", "transition", "relative support"],
+             "retained_checks": ["finite shadow segment support", "finite aided/proposed support", "all corridor update checks"],
+             "end_of_stream_flush": false,
+@@ -260,7 +265,7 @@ pub fn evaluate_roads(
+             graph,
+             &recorder.epochs,
+             replay.road_benchmark.as_deref(),
+-        );
++        )?;
+     }
+     let assisted = if let Some(graph) = &replay.road_map
+         && cfg.road_mode == RoadMode::Assist
+@@ -299,13 +304,105 @@ pub fn evaluate_roads(
+     Ok(output)
+ }
+ 
++#[derive(Clone, Debug, Deserialize, Serialize)]
++pub struct BarefootSelection {
++    epoch_s: f64,
++    selected_edge_id: Option<String>,
++    candidate_count: usize,
++}
++
++struct BarefootMatcher {
++    child: Child,
++    input: Option<ChildStdin>,
++    output: BufReader<ChildStdout>,
++}
++
++impl BarefootMatcher {
++    fn start(classpath: &str, graph: &RoadGraph) -> Result<Self> {
++        let mut child = Command::new("java")
++            .args(["-cp", classpath, "BarefootFusion"])
++            .stdin(Stdio::piped())
++            .stdout(Stdio::piped())
++            .spawn()
++            .context("starting Barefoot Java adapter")?;
++        let input = child.stdin.take().context("Barefoot stdin")?;
++        let output = BufReader::new(child.stdout.take().context("Barefoot stdout")?);
++        let mut matcher = Self {
++            child,
++            input: Some(input),
++            output,
++        };
++        let ready: serde_json::Value = matcher.exchange(&serde_json::json!({
++            "graph": graph, "sigma_m": 5.0, "radius_m": 40.0,
++        }))?;
++        ensure!(
++            ready["ready"].as_u64() == Some(graph.edges.len() as u64),
++            "Barefoot graph load failed"
++        );
++        Ok(matcher)
++    }
++
++    fn exchange<T: serde::de::DeserializeOwned>(
++        &mut self,
++        request: &serde_json::Value,
++    ) -> Result<T> {
++        let input = self.input.as_mut().context("Barefoot stdin closed")?;
++        serde_json::to_writer(&mut *input, request)?;
++        input.write_all(b"\n")?;
++        input.flush()?;
++        let mut response = String::new();
++        ensure!(
++            self.output.read_line(&mut response)? != 0,
++            "Barefoot terminated before responding"
++        );
++        serde_json::from_str(&response).context("decoding Barefoot response")
++    }
++
++    fn associate(
++        &mut self,
++        epoch: f64,
++        published: f64,
++        position: [f64; 2],
++    ) -> Result<BarefootSelection> {
++        let result: BarefootSelection = self.exchange(&serde_json::json!({
++            "epoch_s": epoch, "published_s": published, "position_en_m": position,
++        }))?;
++        ensure!(
++            (result.epoch_s - epoch).abs() < 1e-9,
++            "Barefoot response epoch mismatch"
++        );
++        ensure!(
++            (result.candidate_count == 0) == result.selected_edge_id.is_none(),
++            "Barefoot response is inconsistent"
++        );
++        Ok(result)
++    }
++
++    fn finish(mut self) -> Result<()> {
++        self.input.take();
++        ensure!(self.child.wait()?.success(), "Barefoot adapter failed");
++        Ok(())
++    }
++}
++
++impl Drop for BarefootMatcher {
++    fn drop(&mut self) {
++        let _ = self.child.kill();
++        let _ = self.child.wait();
++    }
++}
++
+ fn build_associations(
+     output: &mut RoadReplayOutput,
+     graph: &RoadGraph,
+     raw_epochs: &[RawEpoch],
+     benchmark: Option<&RoadBenchmark>,
+-) {
++) -> Result<()> {
+     let basis = graph.enu_basis_ecef();
++    let mut barefoot = benchmark
++        .and_then(|config| config.barefoot_classpath.as_deref())
++        .map(|classpath| BarefootMatcher::start(classpath, graph))
++        .transpose()?;
+     let mut matcher = RoadMatcher::default();
+     for raw in raw_epochs {
+         let Some(p_e) = raw.position_covariance_e else {
+@@ -319,13 +416,41 @@ fn build_associations(
+                 dot3(basis[r], weighted)
+             })
+         });
+-        let mut association = matcher.associate(
+-            graph,
+-            raw.epoch_s,
+-            graph.ecef_to_en(p),
+-            basis.map(|axis| dot3(axis, v)),
+-            covariance,
+-        );
++        let position = graph.ecef_to_en(p);
++        let velocity = basis.map(|axis| dot3(axis, v));
++        let barefoot_selection = barefoot
++            .as_mut()
++            .map(|matcher| {
++                matcher.associate(
++                    raw.epoch_s,
++                    raw.published_at_s.context("missing shadow publication")?,
++                    position,
++                )
++            })
++            .transpose()?;
++        let mut association = if let Some(selection) = &barefoot_selection {
++            let mut result = RoadAssociation {
++                epoch_s: raw.epoch_s,
++                reason: "Barefoot has no current candidate".into(),
++                ..RoadAssociation::default()
++            };
++            if let Some(id) = &selection.selected_edge_id {
++                let candidate = graph
++                    .known_candidate(id, position, velocity, covariance)
++                    .context("Barefoot selected unknown road geometry")?;
++                if candidate.compatible {
++                    result.selected_edge_id = Some(id.clone());
++                    result.reason = "Barefoot selected geometrically compatible road".into();
++                } else {
++                    result.reason =
++                        "Barefoot selection failed finite/heading/lateral geometry checks".into();
++                }
++                result.candidates.push(candidate);
++            }
++            result
++        } else {
++            matcher.associate(graph, raw.epoch_s, position, velocity, covariance)
++        };
+         let known_road = benchmark.filter(|config| config.known_roads.is_some()).map(|config| {
+             let label = config.label_at(raw.epoch_s);
+             let mut diagnostic = KnownRoadAdmission {
+@@ -383,6 +508,7 @@ fn build_associations(
+             requested_at_s: None,
+             withheld_reason: None,
+             known_road,
++            barefoot: barefoot_selection,
+             assisted_published_at_s: None,
+             assisted_position_enu_m: None,
+             assisted_position_covariance_enu_m2: None,
+@@ -393,6 +519,9 @@ fn build_associations(
+             baseline_position_covariance_enu_m2: covariance,
+         });
+     }
++    if let Some(matcher) = barefoot {
++        matcher.finish()?;
++    }
+     let used: std::collections::BTreeSet<_> = output
+         .associations
+         .iter()
+@@ -418,6 +547,7 @@ fn build_associations(
+                 .collect(),
+         })
+         .collect();
++    Ok(())
+ }
+ 
+ fn run_assisted(
+@@ -1052,6 +1182,7 @@ mod tests {
+                     requested_at_s: None,
+                     withheld_reason: None,
+                     known_road: None,
++                    barefoot: None,
+                     assisted_published_at_s: None,
+                     assisted_position_enu_m: None,
+                     assisted_position_covariance_enu_m2: None,

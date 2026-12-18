@@ -1,0 +1,2432 @@
+{
+  "full_run": {
+    "complete": false,
+    "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+    "binary_sha256": "8c7e2acc47e28a21677ffcc2113e67c8491eb6f984bbe4ddfacf4787fe50aa88",
+    "jar_sha256": "90edcd90c3d8f7f2131eb31d9e3488bac1d9fd6b1bab357cd1495b6562304429",
+    "source": {
+      "upstream_repository": "https://github.com/yongkyuns/imu_gnss_fusion.git",
+      "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+      "upstream_tree": "36bb9447278fc88b1fee9942b40c6cfa35f38632",
+      "rust_toolchain": "1.90.0",
+      "research_patch_sha256": "79327f1c971446bee5b924152dbe1bd50944baf758d5f4ae1e1167b67850e680",
+      "cargo_lock_sha256": "dcea6105e979de9eedcd631d814b492e39f8eea3b07b8e2f07123f079deb77ff",
+      "prepared_tree": "7060d835ebc77876be0c3700580e2dc4823dd981",
+      "baseline": false,
+      "benchmark_patch_sha256": "b4f6ddbe5fc803b4bd2bdbe14259fba2686b9fa0dcedb5b159867641871841e8",
+      "probe_sha256": {
+        "tools/examples/road_matcher_probe.rs": "26f181c9fafd18de2380209adb76924d585e55be36bb1f4b31b6a47ac3c8f47a",
+        "tools/examples/road_consistency_probe.rs": "c097f921140598eeb2a50e7b9f4bb3b9c2e1262b832a5135e526c8700ddd0f91",
+        "tools/examples/baseline_probe.rs": "ec44228f661cdafe231ef47f17b9df2b75f78abf2c5093ee679a35d967b0b97e"
+      },
+      "benchmark_tree": "c7a4479398eeeefcb7fe5486569544216164a45c"
+    },
+    "runner_sha256": "aee655df5a6ebc10ef9c503f784589dd8c7e3d2716860e87ab33f1803eadeec1",
+    "cases": [
+      {
+        "dataset": "urban-short-turn-loop-nominal-001",
+        "variant": "full",
+        "mask": null,
+        "inputs": {
+          "manifest_sha256": "edc26371d7298265ff1d20e3cb263d581e05f667012122fda7adfccf403d27f7",
+          "files": {
+            "gnss": {
+              "source_sha256": "a418674086cdb42743706259232695c31c8bbe3556c2c60afa7365985579c195",
+              "csv_sha256": "9e1cb0a68befc2a5f33b297e40da58508234e666fbca190abe893824a26c3801",
+              "rows": 354
+            },
+            "imu": {
+              "source_sha256": "db585024923ad4b4cc7f905b794901949d5465913f570da02704501d39db6308",
+              "csv_sha256": "155104cd0b41ffc6817efcde84e43418e067d179b52185e3ab90dbfb63a82ba3",
+              "rows": 17604
+            },
+            "reference_attitude": {
+              "source_sha256": "d43e84633e0f550ef940dcb3de5c1b329fc5047dfc8a1bf4b2f6e57de70e4e50",
+              "csv_sha256": "48b043cb8024bfc45223bcdc7d23a87a61c2b73cd2070da7ef364d1db0b3e4d1",
+              "rows": 5361
+            },
+            "reference_motion": {
+              "source_sha256": "d30d5e40222b914dca0e5075db345c42e0728a984490c4c0d1edf40a8852bd87",
+              "csv_sha256": "eccd64c6330d9abe8f5e33bb790fa703cc0677ec638a72b0f2201ef53a724ea0",
+              "rows": 5361
+            },
+            "reference_mount": {
+              "source_sha256": "bbaaab7033e524c040fda104019a7dc93e8fe62f6fdb5977ec4ef681188cd5b8",
+              "csv_sha256": "cb9e687799a3acb91b2b778c28e60d1b7c996cb7f48d67b0d1419739f1e655a5",
+              "rows": 354
+            },
+            "reference_position": {
+              "source_sha256": "53d871801d686ee053ee1f22e4e79785afc154ae96dc98629a53058e9e9041e5",
+              "csv_sha256": "1de4d19ae956b604dd4d13bb4f3511d0f1b5ba0e8cbdad1b28ce95a9495605db",
+              "rows": 5361
+            }
+          }
+        },
+        "arms": {
+          "none": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-001/full/none",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-001/full/none.benchmark.json"
+              ],
+              "returncode": 0,
+              "wall_seconds": 0.3756829999620095,
+              "log": "none.log",
+              "full_json_sha256": "739905a8ec9dadc3719b35d491476e35ffe210ae0dfecd9da8b1e4334c59f2f2"
+            },
+            "baseline_bits_sha256": "b38dc39b107531e2461f947d953bfc94655577e733328519dc5b9d0fb0def9b7",
+            "rmse_m": 3.5780052368096418,
+            "endpoint_m": 1.8937401678004535,
+            "reference_pairs": 16105,
+            "epochs": 16105,
+            "first_publication_s": 15.034146049022675,
+            "last_publication_s": 176.8877995237708,
+            "applied": 0
+          },
+          "native": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-001/full/native",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-001/full/native.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 0.2829325419734232,
+              "log": "native.log",
+              "full_json_sha256": "9c88500874d49a81e48b441aaf1e6d3734090316ea6bb2462018f304f8bed5b2"
+            },
+            "baseline_bits_sha256": "b38dc39b107531e2461f947d953bfc94655577e733328519dc5b9d0fb0def9b7",
+            "rmse_m": 3.5780577204589106,
+            "endpoint_m": 1.8937863021440278,
+            "reference_pairs": 16105,
+            "epochs": 16105,
+            "first_publication_s": 15.034146049022675,
+            "last_publication_s": 176.8877995237708,
+            "applied": 157
+          },
+          "barefoot": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-001/full/barefoot",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-001/full/barefoot.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 2.5876299159717746,
+              "log": "barefoot.log",
+              "full_json_sha256": "e03a7dc325e643c18461719e72ddacc38547279c83023355958ea52563be24f0"
+            },
+            "baseline_bits_sha256": "b38dc39b107531e2461f947d953bfc94655577e733328519dc5b9d0fb0def9b7",
+            "rmse_m": 3.5780500211292106,
+            "endpoint_m": 1.8938068095831517,
+            "reference_pairs": 16105,
+            "epochs": 16105,
+            "first_publication_s": 15.034146049022675,
+            "last_publication_s": 176.8877995237708,
+            "applied": 148
+          }
+        },
+        "complete": true
+      },
+      {
+        "dataset": "urban-short-turn-loop-nominal-002",
+        "variant": "full",
+        "mask": null,
+        "inputs": {
+          "manifest_sha256": "20c6a083bb8b9497c49344e863c7eac9ce133a77a82b62c1e75af1cb607e098c",
+          "files": {
+            "gnss": {
+              "source_sha256": "e189e0ea14515ca2a58e477063dcb4046b520eda02d554549e825dbf55171aa8",
+              "csv_sha256": "8e7cff07a86e7ee0ee77c3f3ca73cafd6e1c8536c69d302a5e4bdccbc70ff3b3",
+              "rows": 380
+            },
+            "imu": {
+              "source_sha256": "e2728d1318add67525a5098b942782f0964c0ee895882b09b459622677c95cbe",
+              "csv_sha256": "8bbb05adacdde4cd71551bd6020afe1256470ec30f8f1e5f2551459450e1df61",
+              "rows": 18904
+            },
+            "reference_attitude": {
+              "source_sha256": "baf72a30fe11a18c27faa20de2a7ed4fa32c1699772b7fcc3e368e508ce2c22e",
+              "csv_sha256": "64c4654df708e0672fe1f05878f5b4ca65007ee3a31380b38aa7562232ee0a59",
+              "rows": 5758
+            },
+            "reference_motion": {
+              "source_sha256": "40a4b2b9cc54b1806b60261d8cb3059b941b8bbb1511d9613e59b03e4ed1b100",
+              "csv_sha256": "5983177b51b4ac6a8cdb16c7b9d2ef257c0fc3543a00ea5638ef55fc44c43750",
+              "rows": 5758
+            },
+            "reference_mount": {
+              "source_sha256": "01f807da6dc7be285ac2958b767c51287c1871c8cb663a977f93a170f174617b",
+              "csv_sha256": "b847fc945792fa287bc1d1ddd37bb4c9de95e1e6127c3d23ffb833f95ffc307a",
+              "rows": 380
+            },
+            "reference_position": {
+              "source_sha256": "f8d9d8e19ab821a8957c9b34e610ee7820326ab67f109c0f6896f9aff3b7b1a2",
+              "csv_sha256": "960a0617bc09adffe8a6e49b54e0084ce71de2ad698ca3e3ce517bcd35b384ea",
+              "rows": 5758
+            }
+          }
+        },
+        "arms": {
+          "none": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-002/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-002/full/none",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-002/full/none.benchmark.json"
+              ],
+              "returncode": 0,
+              "wall_seconds": 0.17999579198658466,
+              "log": "none.log",
+              "full_json_sha256": "0827d1f64d6a568196133543852dcf1f054882bf1de54e8c457c2d43cfd421b1"
+            },
+            "baseline_bits_sha256": "c365f2aa3e578639e0823b8ea612e26706cb9fa5d45d4070e95f1f1efd3060e9",
+            "rmse_m": 0.5978997222797824,
+            "endpoint_m": 0.619814115690543,
+            "reference_pairs": 18247,
+            "epochs": 18247,
+            "first_publication_s": 6.591675892531872,
+            "last_publication_s": 189.97602326995136,
+            "applied": 0
+          },
+          "native": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-002/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-002/full/native",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-002/full/native.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 0.41662837500916794,
+              "log": "native.log",
+              "full_json_sha256": "631857ae11edf7c09eb84f04c2579bc95fcd01fec22732729123fad0ac259a76"
+            },
+            "baseline_bits_sha256": "c365f2aa3e578639e0823b8ea612e26706cb9fa5d45d4070e95f1f1efd3060e9",
+            "rmse_m": 0.597407838319447,
+            "endpoint_m": 0.6195849399104673,
+            "reference_pairs": 18247,
+            "epochs": 18247,
+            "first_publication_s": 6.591675892531872,
+            "last_publication_s": 189.97602326995136,
+            "applied": 147
+          },
+          "barefoot": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-002/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-002/full/barefoot",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/urban-short-turn-loop-nominal-002/full/barefoot.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 2.6644897089572623,
+              "log": "barefoot.log",
+              "full_json_sha256": "5b63876b2795d273d021054a449f899f5be3f79726b5ff3b0daf68c8d14aec2a"
+            },
+            "baseline_bits_sha256": "c365f2aa3e578639e0823b8ea612e26706cb9fa5d45d4070e95f1f1efd3060e9",
+            "rmse_m": 0.5975181800398168,
+            "endpoint_m": 0.6193847754986105,
+            "reference_pairs": 18247,
+            "epochs": 18247,
+            "first_publication_s": 6.591675892531872,
+            "last_publication_s": 189.97602326995136,
+            "applied": 140
+          }
+        },
+        "complete": true
+      },
+      {
+        "dataset": "urban-stop-go-tight-turns-nominal-001",
+        "variant": "full",
+        "mask": null,
+        "inputs": {
+          "manifest_sha256": "8724cbdb8d5ead4baf717a21687db1e5f155a87b9204d0251f725656323d335b",
+          "files": {
+            "gnss": {
+              "source_sha256": "551f4108469f611ca68a6eaa6feaf702177887c159d154aeb264b1517a77f44f",
+              "csv_sha256": "825b176a88f095f7462be43e7620ba99a21e38126dea4a7e28288c2d8c93be8b",
+              "rows": 1065
+            },
+            "imu": {
+              "source_sha256": "0f2bb818c010f1ae6eafa710d03432a91d171709cca4ec3d95e404e0ffa98620",
+              "csv_sha256": "bf791055a02707a016c6ba9e8cdd7ee17fda05c873943471771ab9bb093e6242",
+              "rows": 52994
+            },
+            "reference_attitude": {
+              "source_sha256": "830c3e5a86da1e1aff0e4fec25d4d905b684b28144aa5e8214f478f94c08c75d",
+              "csv_sha256": "73e537464dbf53a17b07f491bb9f860ca39aba6b4160069df86b086b8a02b0e8",
+              "rows": 16141
+            },
+            "reference_motion": {
+              "source_sha256": "7700ed2abe70614001910e0b0bfdb84954c02f8babe3809813d1abde0cc02f0b",
+              "csv_sha256": "b608b3ad1d4a919b624e25a5b9e788a0e14c821041dfecf7521e24fbe7099c29",
+              "rows": 16141
+            },
+            "reference_mount": {
+              "source_sha256": "810198844a4fca5dd82ebed47f31214365f1e1f6e33e60fde640ad7d4fa9477d",
+              "csv_sha256": "182b145e73090034431e09af07579fa34e983cd6c266fabe876115c908b64a88",
+              "rows": 1065
+            },
+            "reference_position": {
+              "source_sha256": "581c48de45431b2c638c1d9b8111e8e754795fba20a609c548256ba6f2165e2b",
+              "csv_sha256": "63691f2f539f99e3a81b2d28eef5c057570ee97267ad843dd85a8afb61aa90f4",
+              "rows": 16140
+            }
+          }
+        },
+        "arms": {
+          "none": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/urban-stop-go-tight-turns-nominal-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/urban-stop-go-tight-turns-nominal-001/full/none",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/urban-stop-go-tight-turns-nominal-001/full/none.benchmark.json"
+              ],
+              "returncode": 0,
+              "wall_seconds": 0.45177841698750854,
+              "log": "none.log",
+              "full_json_sha256": "1589a1b6555a0430ad09c77dca2d79af602ef96d35114f443216d0dcd2b68f93"
+            },
+            "baseline_bits_sha256": "789c540b6814e0e120c9f3353c8849423570bb02128b3a127746e3d0d1c9d3bc",
+            "rmse_m": 0.7261774268051856,
+            "endpoint_m": 2.4920512467823555,
+            "reference_pairs": 52631,
+            "epochs": 52631,
+            "first_publication_s": 3.6366963596343993,
+            "last_publication_s": 532.6163469404578,
+            "applied": 0
+          },
+          "native": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/urban-stop-go-tight-turns-nominal-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/urban-stop-go-tight-turns-nominal-001/full/native",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/urban-stop-go-tight-turns-nominal-001/full/native.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 0.7891922499984503,
+              "log": "native.log",
+              "full_json_sha256": "025988360fd498004c30b969554867781420164691b2ae327022fc987ed11d01"
+            },
+            "baseline_bits_sha256": "789c540b6814e0e120c9f3353c8849423570bb02128b3a127746e3d0d1c9d3bc",
+            "rmse_m": 0.7261700358973278,
+            "endpoint_m": 2.4921974499815343,
+            "reference_pairs": 52631,
+            "epochs": 52631,
+            "first_publication_s": 3.6366963596343993,
+            "last_publication_s": 532.6163469404578,
+            "applied": 341
+          },
+          "barefoot": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/urban-stop-go-tight-turns-nominal-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/urban-stop-go-tight-turns-nominal-001/full/barefoot",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/urban-stop-go-tight-turns-nominal-001/full/barefoot.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 4.836427374975756,
+              "log": "barefoot.log",
+              "full_json_sha256": "8407f078cab1e6435c1b0b385cae2e9b2970aff57d2750707a820b8ad8c76349"
+            },
+            "baseline_bits_sha256": "789c540b6814e0e120c9f3353c8849423570bb02128b3a127746e3d0d1c9d3bc",
+            "rmse_m": 0.7261562951294115,
+            "endpoint_m": 2.492071833839068,
+            "reference_pairs": 52631,
+            "epochs": 52631,
+            "first_publication_s": 3.6366963596343993,
+            "last_publication_s": 532.6163469404578,
+            "applied": 331
+          }
+        },
+        "complete": true
+      },
+      {
+        "dataset": "ios-mixed-road-drive-001",
+        "variant": "full",
+        "mask": null,
+        "inputs": {
+          "manifest_sha256": "d1dbb0c5feef2e18169685decc7ccb3e85f1f8af0afeea21d341e7f215e34958",
+          "files": {
+            "gnss": {
+              "source_sha256": "4d0ae8b11927f6b83ba24155ffadfc4b7750e9d9f0a619c7529819186b7f4c2f",
+              "csv_sha256": "15342afee073174a956a8b737b5e76707c0026e1643a96cc8f7946555646b320",
+              "rows": 673
+            },
+            "imu": {
+              "source_sha256": "168e260ba2180b73b2a7f7df88871e26e2c0133e12426aa8b964d749559213d5",
+              "csv_sha256": "6a6142d3aaf665c7cfcad68b7ca6afa01b65368460e7f578dfd128d350b3bcb6",
+              "rows": 67101
+            }
+          }
+        },
+        "arms": {},
+        "complete": false,
+        "error": "RuntimeError: Error: navigation rejected GNSS fix at 543.612842560 s: ObservationTooLate\n"
+      },
+      {
+        "dataset": "covered-parking-urban-drive-gnss-outage-001",
+        "variant": "full",
+        "mask": null,
+        "inputs": {
+          "manifest_sha256": "8c21098a86cf21a966cbd2173d4a8d232d7531fdb1a3c57ab2b6b92ae1f92d66",
+          "files": {
+            "gnss": {
+              "source_sha256": "aac22e84e37e6b829d6aaa33cbb3d5c852732315a8e326012fec14d44bb96816",
+              "csv_sha256": "b91c0c929ad4ffd728b9383fc7d300670fed4e3aacb643333be00af3ce7e4aa0",
+              "rows": 3710
+            },
+            "imu": {
+              "source_sha256": "2c78534d6e163174090d40975d7d36b2911fee393b5eef278333e6783e11ddb4",
+              "csv_sha256": "0e265d96a6b06143838ebfc9e7a0381ddc6502969a282ee7ecfddabf642b3362",
+              "rows": 213790
+            },
+            "reference_attitude": {
+              "source_sha256": "7f6b5241a2cb3df5b7a3ca13e8913752396ca4a6f8f36985992a3866af2f685f",
+              "csv_sha256": "f1320a05c06e6f2a09cf2eb5006f4b64200915dbf9e75f9108a25809ffd84390",
+              "rows": 65098
+            },
+            "reference_motion": {
+              "source_sha256": "fa1fb19cb93a55be93ff7c7e3f2d7b1816a88731cb6539767ef4c55abe547a1c",
+              "csv_sha256": "6d3ae11fc24e8e9b96041a7ca4607ee3a5d468d854dbfd800e0f63bce0a2e34f",
+              "rows": 65098
+            },
+            "reference_mount": {
+              "source_sha256": "cf9c7b0b2bc9afae64aa48ed7d2a1da15804e8d6e9bffff9b4e6aa325f07d41a",
+              "csv_sha256": "43b3e01c5f0fcec6eac3d105528a9f269d14a71cfa73896c3e14c065858ea57c",
+              "rows": 4297
+            },
+            "reference_position": {
+              "source_sha256": "b2a58d5508fff6dd5df725af8bfa3196e8e9939dd63f5558230344499be7e289",
+              "csv_sha256": "7201b8769c0ee0ffd99250d18e3f2055e1dc089b29941bc8d65e41fd433d9acc",
+              "rows": 61833
+            }
+          }
+        },
+        "arms": {
+          "none": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/full/none",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/full/none.benchmark.json"
+              ],
+              "returncode": 0,
+              "wall_seconds": 1.831455166975502,
+              "log": "none.log",
+              "full_json_sha256": "aa9347b4eadb7f4e96a458c76a473072ad7dd1e9e259ed560ceab0941599ac1a"
+            },
+            "baseline_bits_sha256": "47997806c68c1d8515be5bc181f949cf8afb251588da53809b3ef5cda1a81f72",
+            "rmse_m": 3.1120073172908596,
+            "endpoint_m": 2.493900813574246,
+            "reference_pairs": 201350,
+            "epochs": 201708,
+            "first_publication_s": 121.61092184185982,
+            "last_publication_s": 2148.6938741134404,
+            "applied": 0
+          },
+          "native": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/full/native",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/full/native.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 3.127499958034605,
+              "log": "native.log",
+              "full_json_sha256": "78d0d9678508b72fbb1059c7652dd6cb8bee171be3290ce52525b6ed3dd806f4"
+            },
+            "baseline_bits_sha256": "47997806c68c1d8515be5bc181f949cf8afb251588da53809b3ef5cda1a81f72",
+            "rmse_m": 3.070734671811935,
+            "endpoint_m": 2.4898798479778965,
+            "reference_pairs": 201350,
+            "epochs": 201708,
+            "first_publication_s": 121.61092184185982,
+            "last_publication_s": 2148.6938741134404,
+            "applied": 1229
+          }
+        },
+        "complete": false,
+        "error": "ValueError: barefoot: [\"assisted_failure: {'epoch_s': 1392.5890285699368, 'stage': 'input', 'reason': 'map-aided replay rejected input: ObservationTooLate'}\"]"
+      },
+      {
+        "dataset": "covered-parking-urban-drive-gnss-outage-001",
+        "variant": "outdoor_15s",
+        "mask": [
+          160,
+          175
+        ],
+        "inputs": {
+          "manifest_sha256": "8c21098a86cf21a966cbd2173d4a8d232d7531fdb1a3c57ab2b6b92ae1f92d66",
+          "files": {
+            "gnss": {
+              "source_sha256": "aac22e84e37e6b829d6aaa33cbb3d5c852732315a8e326012fec14d44bb96816",
+              "csv_sha256": "b91c0c929ad4ffd728b9383fc7d300670fed4e3aacb643333be00af3ce7e4aa0",
+              "rows": 3710
+            },
+            "imu": {
+              "source_sha256": "2c78534d6e163174090d40975d7d36b2911fee393b5eef278333e6783e11ddb4",
+              "csv_sha256": "0e265d96a6b06143838ebfc9e7a0381ddc6502969a282ee7ecfddabf642b3362",
+              "rows": 213790
+            },
+            "reference_attitude": {
+              "source_sha256": "7f6b5241a2cb3df5b7a3ca13e8913752396ca4a6f8f36985992a3866af2f685f",
+              "csv_sha256": "f1320a05c06e6f2a09cf2eb5006f4b64200915dbf9e75f9108a25809ffd84390",
+              "rows": 65098
+            },
+            "reference_motion": {
+              "source_sha256": "fa1fb19cb93a55be93ff7c7e3f2d7b1816a88731cb6539767ef4c55abe547a1c",
+              "csv_sha256": "6d3ae11fc24e8e9b96041a7ca4607ee3a5d468d854dbfd800e0f63bce0a2e34f",
+              "rows": 65098
+            },
+            "reference_mount": {
+              "source_sha256": "cf9c7b0b2bc9afae64aa48ed7d2a1da15804e8d6e9bffff9b4e6aa325f07d41a",
+              "csv_sha256": "43b3e01c5f0fcec6eac3d105528a9f269d14a71cfa73896c3e14c065858ea57c",
+              "rows": 4297
+            },
+            "reference_position": {
+              "source_sha256": "b2a58d5508fff6dd5df725af8bfa3196e8e9939dd63f5558230344499be7e289",
+              "csv_sha256": "7201b8769c0ee0ffd99250d18e3f2055e1dc089b29941bc8d65e41fd433d9acc",
+              "rows": 61833
+            }
+          }
+        },
+        "arms": {
+          "none": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_15s/none",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_15s/none.benchmark.json"
+              ],
+              "returncode": 0,
+              "wall_seconds": 1.78269183303928,
+              "log": "none.log",
+              "full_json_sha256": "ad0331af9b89c98cc103d8e496b65fa689a2e305333ffeaa9cad832fe978834f"
+            },
+            "baseline_bits_sha256": "913100d4fcb4a7f8219d4354e5c457ee5cc8a2442b3981ee161bf56e670ea565",
+            "rmse_m": 3.1361076450336487,
+            "endpoint_m": 2.4941134589118694,
+            "reference_pairs": 201350,
+            "epochs": 201708,
+            "first_publication_s": 121.61092184185982,
+            "last_publication_s": 2148.6938741134404,
+            "applied": 0,
+            "mask_metrics": {
+              "window_s": [
+                160,
+                175
+              ],
+              "scoring_clock": "publication time; reference evaluated at physical state epoch",
+              "navigation_epochs": 1493,
+              "shadow_association_epochs": 0,
+              "aided_covariance_epochs": 0,
+              "request_epochs": 0,
+              "baseline_reference_epochs": 1493,
+              "paired_reference_epochs": 0,
+              "missing_assisted_epochs": 1493,
+              "published_state_age_s": {
+                "minimum": 0.10049641072748727,
+                "maximum": 0.10049641084671634,
+                "mean": 0.10049641074786149
+              },
+              "paired_endpoint_time": null,
+              "reference_errors_m": {
+                "baseline": {
+                  "count": 1493,
+                  "rmse": 4.411291581814141,
+                  "p95": 7.967320082007772,
+                  "max": 8.641001430080733
+                },
+                "paired_baseline": null,
+                "assisted": null,
+                "paired_endpoint_baseline_m": null,
+                "paired_endpoint_assisted_m": null
+              },
+              "actual_applied_factors": 0,
+              "update_statuses": {},
+              "withholding": {},
+              "known_road_admission": {},
+              "horizontal_coverage_diagnostic": {
+                "baseline": {
+                  "samples": 0,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": null,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                },
+                "assisted": {
+                  "samples": 0,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": null,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                }
+              },
+              "kinematic_errors": {
+                "baseline": {
+                  "along_track_m": {
+                    "count": 1493,
+                    "rmse": 4.404250319292064,
+                    "p95": 7.96195991247252,
+                    "max": 8.629479735632351
+                  },
+                  "cross_track_m": {
+                    "count": 1493,
+                    "rmse": 0.2831002255536654,
+                    "p95": 0.47311083763492423,
+                    "max": 0.5287854453001226
+                  },
+                  "velocity_heading_deg": {
+                    "count": 1493,
+                    "rmse": 0.3200742932913369,
+                    "p95": 0.7697796599908658,
+                    "max": 1.2108785053874032
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                },
+                "assisted": {
+                  "along_track_m": null,
+                  "cross_track_m": null,
+                  "velocity_heading_deg": null,
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                }
+              }
+            }
+          },
+          "native": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_15s/native",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_15s/native.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 2.9036742500029504,
+              "log": "native.log",
+              "full_json_sha256": "ff8a4138739ad961bfdd6ec2a973091e37c5f14b8390923dee39eafe52777038"
+            },
+            "baseline_bits_sha256": "913100d4fcb4a7f8219d4354e5c457ee5cc8a2442b3981ee161bf56e670ea565",
+            "rmse_m": 3.09634887992156,
+            "endpoint_m": 2.4901035432317364,
+            "reference_pairs": 201350,
+            "epochs": 201708,
+            "first_publication_s": 121.61092184185982,
+            "last_publication_s": 2148.6938741134404,
+            "applied": 1229,
+            "mask_metrics": {
+              "window_s": [
+                160,
+                175
+              ],
+              "scoring_clock": "publication time; reference evaluated at physical state epoch",
+              "navigation_epochs": 1493,
+              "shadow_association_epochs": 150,
+              "aided_covariance_epochs": 150,
+              "request_epochs": 150,
+              "baseline_reference_epochs": 1493,
+              "paired_reference_epochs": 1493,
+              "missing_assisted_epochs": 0,
+              "published_state_age_s": {
+                "minimum": 0.10049641072748727,
+                "maximum": 0.10049641084671634,
+                "mean": 0.10049641074786149
+              },
+              "paired_endpoint_time": {
+                "epoch_s": 174.89411882030964,
+                "baseline_published_at_s": 174.99461523103713,
+                "assisted_published_at_s": 174.99461523103713
+              },
+              "reference_errors_m": {
+                "baseline": {
+                  "count": 1493,
+                  "rmse": 4.411291581814141,
+                  "p95": 7.967320082007772,
+                  "max": 8.641001430080733
+                },
+                "paired_baseline": {
+                  "count": 1493,
+                  "rmse": 4.411291581814141,
+                  "p95": 7.967320082007772,
+                  "max": 8.641001430080733
+                },
+                "assisted": {
+                  "count": 1493,
+                  "rmse": 4.466670203736608,
+                  "p95": 8.071673474803765,
+                  "max": 8.763088338991981
+                },
+                "paired_endpoint_baseline_m": 8.641001430080733,
+                "paired_endpoint_assisted_m": 8.763088338991981
+              },
+              "actual_applied_factors": 35,
+              "update_statuses": {
+                "no_update": 1,
+                "Applied": 35,
+                "DuplicateCell": 114
+              },
+              "withholding": {
+                "aiding disabled before assist_from_s": 1
+              },
+              "known_road_admission": {},
+              "horizontal_coverage_diagnostic": {
+                "baseline": {
+                  "samples": 150,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 1.0,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                },
+                "assisted": {
+                  "samples": 150,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 1.0,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                }
+              },
+              "kinematic_errors": {
+                "baseline": {
+                  "along_track_m": {
+                    "count": 1493,
+                    "rmse": 4.404250319292064,
+                    "p95": 7.96195991247252,
+                    "max": 8.629479735632351
+                  },
+                  "cross_track_m": {
+                    "count": 1493,
+                    "rmse": 0.2831002255536654,
+                    "p95": 0.47311083763492423,
+                    "max": 0.5287854453001226
+                  },
+                  "velocity_heading_deg": {
+                    "count": 1493,
+                    "rmse": 0.3200742932913369,
+                    "p95": 0.7697796599908658,
+                    "max": 1.2108785053874032
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                },
+                "assisted": {
+                  "along_track_m": {
+                    "count": 1493,
+                    "rmse": 4.408130118425818,
+                    "p95": 7.978859395859837,
+                    "max": 8.644018148215142
+                  },
+                  "cross_track_m": {
+                    "count": 1493,
+                    "rmse": 0.734489948765635,
+                    "p95": 1.2780181041206218,
+                    "max": 1.458381729245616
+                  },
+                  "velocity_heading_deg": {
+                    "count": 1493,
+                    "rmse": 0.34254374171164953,
+                    "p95": 0.7595521102431784,
+                    "max": 1.2354096013427291
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                }
+              }
+            }
+          },
+          "barefoot": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_15s/barefoot",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_15s/barefoot.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 15.57243970799027,
+              "log": "barefoot.log",
+              "full_json_sha256": "6532afbfa13b14d14db8c0205be8f86f07d50c3836416cb79dc3be980696ad94"
+            },
+            "baseline_bits_sha256": "913100d4fcb4a7f8219d4354e5c457ee5cc8a2442b3981ee161bf56e670ea565",
+            "rmse_m": 3.1102217658213043,
+            "endpoint_m": 2.497698327989102,
+            "reference_pairs": 201350,
+            "epochs": 201708,
+            "first_publication_s": 121.61092184185982,
+            "last_publication_s": 2148.6938741134404,
+            "applied": 1197,
+            "mask_metrics": {
+              "window_s": [
+                160,
+                175
+              ],
+              "scoring_clock": "publication time; reference evaluated at physical state epoch",
+              "navigation_epochs": 1493,
+              "shadow_association_epochs": 150,
+              "aided_covariance_epochs": 150,
+              "request_epochs": 150,
+              "baseline_reference_epochs": 1493,
+              "paired_reference_epochs": 1493,
+              "missing_assisted_epochs": 0,
+              "published_state_age_s": {
+                "minimum": 0.10049641072748727,
+                "maximum": 0.10049641084671634,
+                "mean": 0.10049641074786149
+              },
+              "paired_endpoint_time": {
+                "epoch_s": 174.89411882030964,
+                "baseline_published_at_s": 174.99461523103713,
+                "assisted_published_at_s": 174.99461523103713
+              },
+              "reference_errors_m": {
+                "baseline": {
+                  "count": 1493,
+                  "rmse": 4.411291581814141,
+                  "p95": 7.967320082007772,
+                  "max": 8.641001430080733
+                },
+                "paired_baseline": {
+                  "count": 1493,
+                  "rmse": 4.411291581814141,
+                  "p95": 7.967320082007772,
+                  "max": 8.641001430080733
+                },
+                "assisted": {
+                  "count": 1493,
+                  "rmse": 4.466170428219368,
+                  "p95": 8.07149571035286,
+                  "max": 8.763019588878711
+                },
+                "paired_endpoint_baseline_m": 8.641001430080733,
+                "paired_endpoint_assisted_m": 8.763019588878711
+              },
+              "actual_applied_factors": 34,
+              "update_statuses": {
+                "no_update": 9,
+                "Applied": 34,
+                "DuplicateCell": 107
+              },
+              "withholding": {
+                "aiding disabled before assist_from_s": 1,
+                "Barefoot selection failed finite/heading/lateral geometry checks": 8
+              },
+              "known_road_admission": {},
+              "horizontal_coverage_diagnostic": {
+                "baseline": {
+                  "samples": 150,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 1.0,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                },
+                "assisted": {
+                  "samples": 150,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 1.0,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                }
+              },
+              "kinematic_errors": {
+                "baseline": {
+                  "along_track_m": {
+                    "count": 1493,
+                    "rmse": 4.404250319292064,
+                    "p95": 7.96195991247252,
+                    "max": 8.629479735632351
+                  },
+                  "cross_track_m": {
+                    "count": 1493,
+                    "rmse": 0.2831002255536654,
+                    "p95": 0.47311083763492423,
+                    "max": 0.5287854453001226
+                  },
+                  "velocity_heading_deg": {
+                    "count": 1493,
+                    "rmse": 0.3200742932913369,
+                    "p95": 0.7697796599908658,
+                    "max": 1.2108785053874032
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                },
+                "assisted": {
+                  "along_track_m": {
+                    "count": 1493,
+                    "rmse": 4.408323070909964,
+                    "p95": 7.978984018887349,
+                    "max": 8.644193595502472
+                  },
+                  "cross_track_m": {
+                    "count": 1493,
+                    "rmse": 0.7302681745301,
+                    "p95": 1.2753106536842735,
+                    "max": 1.4569255276306592
+                  },
+                  "velocity_heading_deg": {
+                    "count": 1493,
+                    "rmse": 0.342175734398865,
+                    "p95": 0.7595521102431784,
+                    "max": 1.232070481601159
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                }
+              }
+            }
+          }
+        },
+        "complete": true
+      },
+      {
+        "dataset": "covered-parking-urban-drive-gnss-outage-001",
+        "variant": "outdoor_30s",
+        "mask": [
+          180,
+          210
+        ],
+        "inputs": {
+          "manifest_sha256": "8c21098a86cf21a966cbd2173d4a8d232d7531fdb1a3c57ab2b6b92ae1f92d66",
+          "files": {
+            "gnss": {
+              "source_sha256": "aac22e84e37e6b829d6aaa33cbb3d5c852732315a8e326012fec14d44bb96816",
+              "csv_sha256": "b91c0c929ad4ffd728b9383fc7d300670fed4e3aacb643333be00af3ce7e4aa0",
+              "rows": 3710
+            },
+            "imu": {
+              "source_sha256": "2c78534d6e163174090d40975d7d36b2911fee393b5eef278333e6783e11ddb4",
+              "csv_sha256": "0e265d96a6b06143838ebfc9e7a0381ddc6502969a282ee7ecfddabf642b3362",
+              "rows": 213790
+            },
+            "reference_attitude": {
+              "source_sha256": "7f6b5241a2cb3df5b7a3ca13e8913752396ca4a6f8f36985992a3866af2f685f",
+              "csv_sha256": "f1320a05c06e6f2a09cf2eb5006f4b64200915dbf9e75f9108a25809ffd84390",
+              "rows": 65098
+            },
+            "reference_motion": {
+              "source_sha256": "fa1fb19cb93a55be93ff7c7e3f2d7b1816a88731cb6539767ef4c55abe547a1c",
+              "csv_sha256": "6d3ae11fc24e8e9b96041a7ca4607ee3a5d468d854dbfd800e0f63bce0a2e34f",
+              "rows": 65098
+            },
+            "reference_mount": {
+              "source_sha256": "cf9c7b0b2bc9afae64aa48ed7d2a1da15804e8d6e9bffff9b4e6aa325f07d41a",
+              "csv_sha256": "43b3e01c5f0fcec6eac3d105528a9f269d14a71cfa73896c3e14c065858ea57c",
+              "rows": 4297
+            },
+            "reference_position": {
+              "source_sha256": "b2a58d5508fff6dd5df725af8bfa3196e8e9939dd63f5558230344499be7e289",
+              "csv_sha256": "7201b8769c0ee0ffd99250d18e3f2055e1dc089b29941bc8d65e41fd433d9acc",
+              "rows": 61833
+            }
+          }
+        },
+        "arms": {
+          "none": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_30s/none",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_30s/none.benchmark.json"
+              ],
+              "returncode": 0,
+              "wall_seconds": 1.765000167011749,
+              "log": "none.log",
+              "full_json_sha256": "6d3903edaa853102c2a36960b96e23e4fdee8ea863db456005a8ad9699bd0352"
+            },
+            "baseline_bits_sha256": "1f21f592cd5b82a31b3c5acf70b7b08961b2f9593c299ec8a7ef78030980363c",
+            "rmse_m": 3.147809388579623,
+            "endpoint_m": 2.4951040610909785,
+            "reference_pairs": 201350,
+            "epochs": 201708,
+            "first_publication_s": 121.61092184185982,
+            "last_publication_s": 2148.6938741134404,
+            "applied": 0,
+            "mask_metrics": {
+              "window_s": [
+                180,
+                210
+              ],
+              "scoring_clock": "publication time; reference evaluated at physical state epoch",
+              "navigation_epochs": 2985,
+              "shadow_association_epochs": 0,
+              "aided_covariance_epochs": 0,
+              "request_epochs": 0,
+              "baseline_reference_epochs": 2985,
+              "paired_reference_epochs": 0,
+              "missing_assisted_epochs": 2985,
+              "published_state_age_s": {
+                "minimum": 0.10049641072748727,
+                "maximum": 0.10049641084671634,
+                "mean": 0.10049641074786832
+              },
+              "paired_endpoint_time": null,
+              "reference_errors_m": {
+                "baseline": {
+                  "count": 2985,
+                  "rmse": 4.107537239748208,
+                  "p95": 9.54195918640879,
+                  "max": 11.26554132695426
+                },
+                "paired_baseline": null,
+                "assisted": null,
+                "paired_endpoint_baseline_m": null,
+                "paired_endpoint_assisted_m": null
+              },
+              "actual_applied_factors": 0,
+              "update_statuses": {},
+              "withholding": {},
+              "known_road_admission": {},
+              "horizontal_coverage_diagnostic": {
+                "baseline": {
+                  "samples": 0,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": null,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                },
+                "assisted": {
+                  "samples": 0,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": null,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                }
+              },
+              "kinematic_errors": {
+                "baseline": {
+                  "along_track_m": {
+                    "count": 2985,
+                    "rmse": 4.092689464248388,
+                    "p95": 9.493317924475368,
+                    "max": 11.224148546371318
+                  },
+                  "cross_track_m": {
+                    "count": 2985,
+                    "rmse": 0.3414503290838435,
+                    "p95": 0.946721978048962,
+                    "max": 1.038211809262501
+                  },
+                  "velocity_heading_deg": {
+                    "count": 2985,
+                    "rmse": 0.32564397110781745,
+                    "p95": 0.6919608432907388,
+                    "max": 0.9198716386898752
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                },
+                "assisted": {
+                  "along_track_m": null,
+                  "cross_track_m": null,
+                  "velocity_heading_deg": null,
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                }
+              }
+            }
+          },
+          "native": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_30s/native",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_30s/native.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 3.0300812090281397,
+              "log": "native.log",
+              "full_json_sha256": "1e96e7c4efb889b15b00e35033eaa8ceaf7cfcbc65a164d3eaa5bd0683f2cf6c"
+            },
+            "baseline_bits_sha256": "1f21f592cd5b82a31b3c5acf70b7b08961b2f9593c299ec8a7ef78030980363c",
+            "rmse_m": 3.1153354715256896,
+            "endpoint_m": 2.4913520540919913,
+            "reference_pairs": 201350,
+            "epochs": 201708,
+            "first_publication_s": 121.61092184185982,
+            "last_publication_s": 2148.6938741134404,
+            "applied": 1227,
+            "mask_metrics": {
+              "window_s": [
+                180,
+                210
+              ],
+              "scoring_clock": "publication time; reference evaluated at physical state epoch",
+              "navigation_epochs": 2985,
+              "shadow_association_epochs": 298,
+              "aided_covariance_epochs": 298,
+              "request_epochs": 298,
+              "baseline_reference_epochs": 2985,
+              "paired_reference_epochs": 2985,
+              "missing_assisted_epochs": 0,
+              "published_state_age_s": {
+                "minimum": 0.10049641072748727,
+                "maximum": 0.10049641084671634,
+                "mean": 0.10049641074786832
+              },
+              "paired_endpoint_time": {
+                "epoch_s": 209.89701868379117,
+                "baseline_published_at_s": 209.99751509451866,
+                "assisted_published_at_s": 209.99751509451866
+              },
+              "reference_errors_m": {
+                "baseline": {
+                  "count": 2985,
+                  "rmse": 4.107537239748208,
+                  "p95": 9.54195918640879,
+                  "max": 11.26554132695426
+                },
+                "paired_baseline": {
+                  "count": 2985,
+                  "rmse": 4.107537239748208,
+                  "p95": 9.54195918640879,
+                  "max": 11.26554132695426
+                },
+                "assisted": {
+                  "count": 2985,
+                  "rmse": 4.489089815542593,
+                  "p95": 10.20662417007583,
+                  "max": 11.916648111906687
+                },
+                "paired_endpoint_baseline_m": 11.26554132695426,
+                "paired_endpoint_assisted_m": 11.916648111906687
+              },
+              "actual_applied_factors": 39,
+              "update_statuses": {
+                "no_update": 2,
+                "Applied": 39,
+                "DuplicateCell": 257
+              },
+              "withholding": {
+                "aiding disabled before assist_from_s": 1,
+                "ambiguous roads; correction withheld": 1
+              },
+              "known_road_admission": {},
+              "horizontal_coverage_diagnostic": {
+                "baseline": {
+                  "samples": 298,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 1.0,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                },
+                "assisted": {
+                  "samples": 298,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 1.0,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                }
+              },
+              "kinematic_errors": {
+                "baseline": {
+                  "along_track_m": {
+                    "count": 2985,
+                    "rmse": 4.092689464248388,
+                    "p95": 9.493317924475368,
+                    "max": 11.224148546371318
+                  },
+                  "cross_track_m": {
+                    "count": 2985,
+                    "rmse": 0.3414503290838435,
+                    "p95": 0.946721978048962,
+                    "max": 1.038211809262501
+                  },
+                  "velocity_heading_deg": {
+                    "count": 2985,
+                    "rmse": 0.32564397110781745,
+                    "p95": 0.6919608432907388,
+                    "max": 0.9198716386898752
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                },
+                "assisted": {
+                  "along_track_m": {
+                    "count": 2985,
+                    "rmse": 4.224326566762809,
+                    "p95": 9.67677408814788,
+                    "max": 11.419925125920864
+                  },
+                  "cross_track_m": {
+                    "count": 2985,
+                    "rmse": 1.5176187803351964,
+                    "p95": 3.24281339525011,
+                    "max": 3.4174825723057527
+                  },
+                  "velocity_heading_deg": {
+                    "count": 2985,
+                    "rmse": 0.4940674512202078,
+                    "p95": 0.917768663418184,
+                    "max": 1.3494131121835702
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                }
+              }
+            }
+          },
+          "barefoot": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_30s/barefoot",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_30s/barefoot.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 14.4682740829885,
+              "log": "barefoot.log",
+              "full_json_sha256": "83c50a1471fd6fb5a52053e8342c5d953202577625c86b46ec36234eaf05518b"
+            },
+            "baseline_bits_sha256": "1f21f592cd5b82a31b3c5acf70b7b08961b2f9593c299ec8a7ef78030980363c",
+            "rmse_m": 3.1282563491473683,
+            "endpoint_m": 2.4984743312914115,
+            "reference_pairs": 201350,
+            "epochs": 201708,
+            "first_publication_s": 121.61092184185982,
+            "last_publication_s": 2148.6938741134404,
+            "applied": 1193,
+            "mask_metrics": {
+              "window_s": [
+                180,
+                210
+              ],
+              "scoring_clock": "publication time; reference evaluated at physical state epoch",
+              "navigation_epochs": 2985,
+              "shadow_association_epochs": 298,
+              "aided_covariance_epochs": 298,
+              "request_epochs": 298,
+              "baseline_reference_epochs": 2985,
+              "paired_reference_epochs": 2985,
+              "missing_assisted_epochs": 0,
+              "published_state_age_s": {
+                "minimum": 0.10049641072748727,
+                "maximum": 0.10049641084671634,
+                "mean": 0.10049641074786832
+              },
+              "paired_endpoint_time": {
+                "epoch_s": 209.89701868379117,
+                "baseline_published_at_s": 209.99751509451866,
+                "assisted_published_at_s": 209.99751509451866
+              },
+              "reference_errors_m": {
+                "baseline": {
+                  "count": 2985,
+                  "rmse": 4.107537239748208,
+                  "p95": 9.54195918640879,
+                  "max": 11.26554132695426
+                },
+                "paired_baseline": {
+                  "count": 2985,
+                  "rmse": 4.107537239748208,
+                  "p95": 9.54195918640879,
+                  "max": 11.26554132695426
+                },
+                "assisted": {
+                  "count": 2985,
+                  "rmse": 4.479184605288302,
+                  "p95": 10.20252752393732,
+                  "max": 11.910293801196483
+                },
+                "paired_endpoint_baseline_m": 11.26554132695426,
+                "paired_endpoint_assisted_m": 11.910293801196483
+              },
+              "actual_applied_factors": 36,
+              "update_statuses": {
+                "no_update": 40,
+                "Applied": 36,
+                "DuplicateCell": 222
+              },
+              "withholding": {
+                "aiding disabled before assist_from_s": 1,
+                "Barefoot selection failed finite/heading/lateral geometry checks": 39
+              },
+              "known_road_admission": {},
+              "horizontal_coverage_diagnostic": {
+                "baseline": {
+                  "samples": 298,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 1.0,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                },
+                "assisted": {
+                  "samples": 298,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 1.0,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                }
+              },
+              "kinematic_errors": {
+                "baseline": {
+                  "along_track_m": {
+                    "count": 2985,
+                    "rmse": 4.092689464248388,
+                    "p95": 9.493317924475368,
+                    "max": 11.224148546371318
+                  },
+                  "cross_track_m": {
+                    "count": 2985,
+                    "rmse": 0.3414503290838435,
+                    "p95": 0.946721978048962,
+                    "max": 1.038211809262501
+                  },
+                  "velocity_heading_deg": {
+                    "count": 2985,
+                    "rmse": 0.32564397110781745,
+                    "p95": 0.6919608432907388,
+                    "max": 0.9198716386898752
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                },
+                "assisted": {
+                  "along_track_m": {
+                    "count": 2985,
+                    "rmse": 4.226180121278902,
+                    "p95": 9.69096100812921,
+                    "max": 11.42901020567016
+                  },
+                  "cross_track_m": {
+                    "count": 2985,
+                    "rmse": 1.4827768308169154,
+                    "p95": 3.1870519880679358,
+                    "max": 3.362243495384583
+                  },
+                  "velocity_heading_deg": {
+                    "count": 2985,
+                    "rmse": 0.48499182844621636,
+                    "p95": 0.9048771218277801,
+                    "max": 1.3427147984965848
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                }
+              }
+            }
+          }
+        },
+        "complete": true
+      },
+      {
+        "dataset": "covered-parking-urban-drive-gnss-outage-001",
+        "variant": "outdoor_60s",
+        "mask": [
+          180,
+          240
+        ],
+        "inputs": {
+          "manifest_sha256": "8c21098a86cf21a966cbd2173d4a8d232d7531fdb1a3c57ab2b6b92ae1f92d66",
+          "files": {
+            "gnss": {
+              "source_sha256": "aac22e84e37e6b829d6aaa33cbb3d5c852732315a8e326012fec14d44bb96816",
+              "csv_sha256": "b91c0c929ad4ffd728b9383fc7d300670fed4e3aacb643333be00af3ce7e4aa0",
+              "rows": 3710
+            },
+            "imu": {
+              "source_sha256": "2c78534d6e163174090d40975d7d36b2911fee393b5eef278333e6783e11ddb4",
+              "csv_sha256": "0e265d96a6b06143838ebfc9e7a0381ddc6502969a282ee7ecfddabf642b3362",
+              "rows": 213790
+            },
+            "reference_attitude": {
+              "source_sha256": "7f6b5241a2cb3df5b7a3ca13e8913752396ca4a6f8f36985992a3866af2f685f",
+              "csv_sha256": "f1320a05c06e6f2a09cf2eb5006f4b64200915dbf9e75f9108a25809ffd84390",
+              "rows": 65098
+            },
+            "reference_motion": {
+              "source_sha256": "fa1fb19cb93a55be93ff7c7e3f2d7b1816a88731cb6539767ef4c55abe547a1c",
+              "csv_sha256": "6d3ae11fc24e8e9b96041a7ca4607ee3a5d468d854dbfd800e0f63bce0a2e34f",
+              "rows": 65098
+            },
+            "reference_mount": {
+              "source_sha256": "cf9c7b0b2bc9afae64aa48ed7d2a1da15804e8d6e9bffff9b4e6aa325f07d41a",
+              "csv_sha256": "43b3e01c5f0fcec6eac3d105528a9f269d14a71cfa73896c3e14c065858ea57c",
+              "rows": 4297
+            },
+            "reference_position": {
+              "source_sha256": "b2a58d5508fff6dd5df725af8bfa3196e8e9939dd63f5558230344499be7e289",
+              "csv_sha256": "7201b8769c0ee0ffd99250d18e3f2055e1dc089b29941bc8d65e41fd433d9acc",
+              "rows": 61833
+            }
+          }
+        },
+        "arms": {
+          "none": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_60s/none",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_60s/none.benchmark.json"
+              ],
+              "returncode": 0,
+              "wall_seconds": 1.7770891670370474,
+              "log": "none.log",
+              "full_json_sha256": "3304edee5a4f409e300f71de025be4a4e6d46649b59e368e3d77a1416f8f38d9"
+            },
+            "baseline_bits_sha256": "937f75fc9eb2c327a09995d83060450ef26a4b5f49ae6e66cfed40e3b81d9be2",
+            "rmse_m": 3.977400578370181,
+            "endpoint_m": 2.4924503115673535,
+            "reference_pairs": 201350,
+            "epochs": 201708,
+            "first_publication_s": 121.61092184185982,
+            "last_publication_s": 2148.6938741134404,
+            "applied": 0,
+            "mask_metrics": {
+              "window_s": [
+                180,
+                240
+              ],
+              "scoring_clock": "publication time; reference evaluated at physical state epoch",
+              "navigation_epochs": 5970,
+              "shadow_association_epochs": 0,
+              "aided_covariance_epochs": 0,
+              "request_epochs": 0,
+              "baseline_reference_epochs": 5970,
+              "paired_reference_epochs": 0,
+              "missing_assisted_epochs": 5970,
+              "published_state_age_s": {
+                "minimum": 0.10049641072748727,
+                "maximum": 0.10049641084671634,
+                "mean": 0.10049641074786833
+              },
+              "paired_endpoint_time": null,
+              "reference_errors_m": {
+                "baseline": {
+                  "count": 5970,
+                  "rmse": 14.481406774827356,
+                  "p95": 27.461667540950582,
+                  "max": 28.072168086260344
+                },
+                "paired_baseline": null,
+                "assisted": null,
+                "paired_endpoint_baseline_m": null,
+                "paired_endpoint_assisted_m": null
+              },
+              "actual_applied_factors": 0,
+              "update_statuses": {},
+              "withholding": {},
+              "known_road_admission": {},
+              "horizontal_coverage_diagnostic": {
+                "baseline": {
+                  "samples": 0,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": null,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                },
+                "assisted": {
+                  "samples": 0,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": null,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                }
+              },
+              "kinematic_errors": {
+                "baseline": {
+                  "along_track_m": {
+                    "count": 5970,
+                    "rmse": 13.719734165947596,
+                    "p95": 27.447872062014714,
+                    "max": 28.06264882134038
+                  },
+                  "cross_track_m": {
+                    "count": 5970,
+                    "rmse": 4.631246960650792,
+                    "p95": 12.573208872023805,
+                    "max": 14.680855837448075
+                  },
+                  "velocity_heading_deg": {
+                    "count": 5970,
+                    "rmse": 1.4190479124830087,
+                    "p95": 3.1732304948668077,
+                    "max": 9.315013863605333
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                },
+                "assisted": {
+                  "along_track_m": null,
+                  "cross_track_m": null,
+                  "velocity_heading_deg": null,
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                }
+              }
+            }
+          },
+          "native": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_60s/native",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_60s/native.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 2.960644249978941,
+              "log": "native.log",
+              "full_json_sha256": "253b5fc318b0b76920307532ca96c4d4ce3431e05327a32d93afd3870f877e40"
+            },
+            "baseline_bits_sha256": "937f75fc9eb2c327a09995d83060450ef26a4b5f49ae6e66cfed40e3b81d9be2",
+            "rmse_m": 4.2671574677646955,
+            "endpoint_m": 2.487661299914121,
+            "reference_pairs": 201350,
+            "epochs": 201708,
+            "first_publication_s": 121.61092184185982,
+            "last_publication_s": 2148.6938741134404,
+            "applied": 1222,
+            "mask_metrics": {
+              "window_s": [
+                180,
+                240
+              ],
+              "scoring_clock": "publication time; reference evaluated at physical state epoch",
+              "navigation_epochs": 5970,
+              "shadow_association_epochs": 597,
+              "aided_covariance_epochs": 597,
+              "request_epochs": 597,
+              "baseline_reference_epochs": 5970,
+              "paired_reference_epochs": 5970,
+              "missing_assisted_epochs": 0,
+              "published_state_age_s": {
+                "minimum": 0.10049641072748727,
+                "maximum": 0.10049641084671634,
+                "mean": 0.10049641074786833
+              },
+              "paired_endpoint_time": {
+                "epoch_s": 239.89519729208948,
+                "baseline_published_at_s": 239.99569370281696,
+                "assisted_published_at_s": 239.99569370281696
+              },
+              "reference_errors_m": {
+                "baseline": {
+                  "count": 5970,
+                  "rmse": 14.481406774827356,
+                  "p95": 27.461667540950582,
+                  "max": 28.072168086260344
+                },
+                "paired_baseline": {
+                  "count": 5970,
+                  "rmse": 14.481406774827356,
+                  "p95": 27.461667540950582,
+                  "max": 28.072168086260344
+                },
+                "assisted": {
+                  "count": 5970,
+                  "rmse": 14.816202865747124,
+                  "p95": 27.911201309187355,
+                  "max": 28.653622324324584
+                },
+                "paired_endpoint_baseline_m": 16.989031719618488,
+                "paired_endpoint_assisted_m": 17.10354227785163
+              },
+              "actual_applied_factors": 76,
+              "update_statuses": {
+                "no_update": 12,
+                "Applied": 76,
+                "DuplicateCell": 504,
+                "OutsideSegmentSupport": 5
+              },
+              "withholding": {
+                "aiding disabled before assist_from_s": 1,
+                "ambiguous roads; correction withheld": 11
+              },
+              "known_road_admission": {},
+              "horizontal_coverage_diagnostic": {
+                "baseline": {
+                  "samples": 597,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 1.0,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                },
+                "assisted": {
+                  "samples": 597,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 0.7420435510887772,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                }
+              },
+              "kinematic_errors": {
+                "baseline": {
+                  "along_track_m": {
+                    "count": 5970,
+                    "rmse": 13.719734165947596,
+                    "p95": 27.447872062014714,
+                    "max": 28.06264882134038
+                  },
+                  "cross_track_m": {
+                    "count": 5970,
+                    "rmse": 4.631246960650792,
+                    "p95": 12.573208872023805,
+                    "max": 14.680855837448075
+                  },
+                  "velocity_heading_deg": {
+                    "count": 5970,
+                    "rmse": 1.4190479124830087,
+                    "p95": 3.1732304948668077,
+                    "max": 9.315013863605333
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                },
+                "assisted": {
+                  "along_track_m": {
+                    "count": 5970,
+                    "rmse": 13.97336899973951,
+                    "p95": 27.383664872907904,
+                    "max": 28.067131316882147
+                  },
+                  "cross_track_m": {
+                    "count": 5970,
+                    "rmse": 4.923087888672037,
+                    "p95": 10.179832903533386,
+                    "max": 11.920511490453087
+                  },
+                  "velocity_heading_deg": {
+                    "count": 5970,
+                    "rmse": 1.4689337533776148,
+                    "p95": 2.786113678410002,
+                    "max": 8.734128459252558
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                }
+              }
+            }
+          },
+          "barefoot": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_60s/barefoot",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_60s/barefoot.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 14.00057883397676,
+              "log": "barefoot.log",
+              "full_json_sha256": "cf9eafac575ca0ac45adad1f3f288fbded5651ca46f8ebc2d9642ef683e3f957"
+            },
+            "baseline_bits_sha256": "937f75fc9eb2c327a09995d83060450ef26a4b5f49ae6e66cfed40e3b81d9be2",
+            "rmse_m": 4.407817814212404,
+            "endpoint_m": 2.4947161452535567,
+            "reference_pairs": 201350,
+            "epochs": 201708,
+            "first_publication_s": 121.61092184185982,
+            "last_publication_s": 2148.6938741134404,
+            "applied": 1187,
+            "mask_metrics": {
+              "window_s": [
+                180,
+                240
+              ],
+              "scoring_clock": "publication time; reference evaluated at physical state epoch",
+              "navigation_epochs": 5970,
+              "shadow_association_epochs": 597,
+              "aided_covariance_epochs": 597,
+              "request_epochs": 597,
+              "baseline_reference_epochs": 5970,
+              "paired_reference_epochs": 5970,
+              "missing_assisted_epochs": 0,
+              "published_state_age_s": {
+                "minimum": 0.10049641072748727,
+                "maximum": 0.10049641084671634,
+                "mean": 0.10049641074786833
+              },
+              "paired_endpoint_time": {
+                "epoch_s": 239.89519729208948,
+                "baseline_published_at_s": 239.99569370281696,
+                "assisted_published_at_s": 239.99569370281696
+              },
+              "reference_errors_m": {
+                "baseline": {
+                  "count": 5970,
+                  "rmse": 14.481406774827356,
+                  "p95": 27.461667540950582,
+                  "max": 28.072168086260344
+                },
+                "paired_baseline": {
+                  "count": 5970,
+                  "rmse": 14.481406774827356,
+                  "p95": 27.461667540950582,
+                  "max": 28.072168086260344
+                },
+                "assisted": {
+                  "count": 5970,
+                  "rmse": 15.121660011735552,
+                  "p95": 27.926891265822082,
+                  "max": 28.68440593398888
+                },
+                "paired_endpoint_baseline_m": 16.989031719618488,
+                "paired_endpoint_assisted_m": 18.628843668824636
+              },
+              "actual_applied_factors": 70,
+              "update_statuses": {
+                "no_update": 57,
+                "Applied": 70,
+                "DuplicateCell": 431,
+                "OutsideSegmentSupport": 39
+              },
+              "withholding": {
+                "aiding disabled before assist_from_s": 1,
+                "Barefoot selection failed finite/heading/lateral geometry checks": 56
+              },
+              "known_road_admission": {},
+              "horizontal_coverage_diagnostic": {
+                "baseline": {
+                  "samples": 597,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 1.0,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                },
+                "assisted": {
+                  "samples": 597,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 0.7420435510887772,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                }
+              },
+              "kinematic_errors": {
+                "baseline": {
+                  "along_track_m": {
+                    "count": 5970,
+                    "rmse": 13.719734165947596,
+                    "p95": 27.447872062014714,
+                    "max": 28.06264882134038
+                  },
+                  "cross_track_m": {
+                    "count": 5970,
+                    "rmse": 4.631246960650792,
+                    "p95": 12.573208872023805,
+                    "max": 14.680855837448075
+                  },
+                  "velocity_heading_deg": {
+                    "count": 5970,
+                    "rmse": 1.4190479124830087,
+                    "p95": 3.1732304948668077,
+                    "max": 9.315013863605333
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                },
+                "assisted": {
+                  "along_track_m": {
+                    "count": 5970,
+                    "rmse": 14.148619716187834,
+                    "p95": 27.402809871259215,
+                    "max": 28.08651645876568
+                  },
+                  "cross_track_m": {
+                    "count": 5970,
+                    "rmse": 5.333962022453658,
+                    "p95": 13.57852711004766,
+                    "max": 14.709828005192048
+                  },
+                  "velocity_heading_deg": {
+                    "count": 5970,
+                    "rmse": 1.3858184664950226,
+                    "p95": 3.120065758926032,
+                    "max": 8.532794690997038
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                }
+              }
+            }
+          }
+        },
+        "complete": true
+      },
+      {
+        "dataset": "covered-parking-urban-drive-gnss-outage-001",
+        "variant": "outdoor_120s",
+        "mask": [
+          700,
+          820
+        ],
+        "inputs": {
+          "manifest_sha256": "8c21098a86cf21a966cbd2173d4a8d232d7531fdb1a3c57ab2b6b92ae1f92d66",
+          "files": {
+            "gnss": {
+              "source_sha256": "aac22e84e37e6b829d6aaa33cbb3d5c852732315a8e326012fec14d44bb96816",
+              "csv_sha256": "b91c0c929ad4ffd728b9383fc7d300670fed4e3aacb643333be00af3ce7e4aa0",
+              "rows": 3710
+            },
+            "imu": {
+              "source_sha256": "2c78534d6e163174090d40975d7d36b2911fee393b5eef278333e6783e11ddb4",
+              "csv_sha256": "0e265d96a6b06143838ebfc9e7a0381ddc6502969a282ee7ecfddabf642b3362",
+              "rows": 213790
+            },
+            "reference_attitude": {
+              "source_sha256": "7f6b5241a2cb3df5b7a3ca13e8913752396ca4a6f8f36985992a3866af2f685f",
+              "csv_sha256": "f1320a05c06e6f2a09cf2eb5006f4b64200915dbf9e75f9108a25809ffd84390",
+              "rows": 65098
+            },
+            "reference_motion": {
+              "source_sha256": "fa1fb19cb93a55be93ff7c7e3f2d7b1816a88731cb6539767ef4c55abe547a1c",
+              "csv_sha256": "6d3ae11fc24e8e9b96041a7ca4607ee3a5d468d854dbfd800e0f63bce0a2e34f",
+              "rows": 65098
+            },
+            "reference_mount": {
+              "source_sha256": "cf9c7b0b2bc9afae64aa48ed7d2a1da15804e8d6e9bffff9b4e6aa325f07d41a",
+              "csv_sha256": "43b3e01c5f0fcec6eac3d105528a9f269d14a71cfa73896c3e14c065858ea57c",
+              "rows": 4297
+            },
+            "reference_position": {
+              "source_sha256": "b2a58d5508fff6dd5df725af8bfa3196e8e9939dd63f5558230344499be7e289",
+              "csv_sha256": "7201b8769c0ee0ffd99250d18e3f2055e1dc089b29941bc8d65e41fd433d9acc",
+              "rows": 61833
+            }
+          }
+        },
+        "arms": {
+          "none": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_120s/none",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_120s/none.benchmark.json"
+              ],
+              "returncode": 0,
+              "wall_seconds": 1.8347529579768889,
+              "log": "none.log",
+              "full_json_sha256": "a78a3646018b7619bec2abdfe6ddd7be52b4314ff4a64e808505d64d9ab0f25f"
+            },
+            "baseline_bits_sha256": "e739225dde762312d3717b4fd5762576fdaf975b4809e35e4d0ab8726b98294b",
+            "rmse_m": 4.184193922857932,
+            "endpoint_m": 2.492687582438851,
+            "reference_pairs": 201350,
+            "epochs": 201708,
+            "first_publication_s": 121.61092184185982,
+            "last_publication_s": 2148.6938741134404,
+            "applied": 0,
+            "mask_metrics": {
+              "window_s": [
+                700,
+                820
+              ],
+              "scoring_clock": "publication time; reference evaluated at physical state epoch",
+              "navigation_epochs": 11940,
+              "shadow_association_epochs": 0,
+              "aided_covariance_epochs": 0,
+              "request_epochs": 0,
+              "baseline_reference_epochs": 11940,
+              "paired_reference_epochs": 0,
+              "missing_assisted_epochs": 11940,
+              "published_state_age_s": {
+                "minimum": 0.10049641072748727,
+                "maximum": 0.10049641084674477,
+                "mean": 0.10049641074782838
+              },
+              "paired_endpoint_time": null,
+              "reference_errors_m": {
+                "baseline": {
+                  "count": 11940,
+                  "rmse": 11.650732449628713,
+                  "p95": 22.889986978720984,
+                  "max": 27.476210498937984
+                },
+                "paired_baseline": null,
+                "assisted": null,
+                "paired_endpoint_baseline_m": null,
+                "paired_endpoint_assisted_m": null
+              },
+              "actual_applied_factors": 0,
+              "update_statuses": {},
+              "withholding": {},
+              "known_road_admission": {},
+              "horizontal_coverage_diagnostic": {
+                "baseline": {
+                  "samples": 0,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": null,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                },
+                "assisted": {
+                  "samples": 0,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": null,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                }
+              },
+              "kinematic_errors": {
+                "baseline": {
+                  "along_track_m": {
+                    "count": 8939,
+                    "rmse": 11.907365717684128,
+                    "p95": 23.72174521883014,
+                    "max": 27.25269229953794
+                  },
+                  "cross_track_m": {
+                    "count": 8939,
+                    "rmse": 4.697187875972081,
+                    "p95": 13.661224734960497,
+                    "max": 17.704510454774258
+                  },
+                  "velocity_heading_deg": {
+                    "count": 8721,
+                    "rmse": 4.056671412763281,
+                    "p95": 8.780900036408074,
+                    "max": 18.083591280202373
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                },
+                "assisted": {
+                  "along_track_m": null,
+                  "cross_track_m": null,
+                  "velocity_heading_deg": null,
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                }
+              }
+            }
+          },
+          "native": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_120s/native",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_120s/native.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 2.9025506250327453,
+              "log": "native.log",
+              "full_json_sha256": "129dedb3eeca565ccac42b95615b7c5307b88d70fdbeac3cc7c2235581d4ebf0"
+            },
+            "baseline_bits_sha256": "e739225dde762312d3717b4fd5762576fdaf975b4809e35e4d0ab8726b98294b",
+            "rmse_m": 4.811759934253056,
+            "endpoint_m": 2.5062637497582303,
+            "reference_pairs": 201350,
+            "epochs": 201708,
+            "first_publication_s": 121.61092184185982,
+            "last_publication_s": 2148.6938741134404,
+            "applied": 1047,
+            "mask_metrics": {
+              "window_s": [
+                700,
+                820
+              ],
+              "scoring_clock": "publication time; reference evaluated at physical state epoch",
+              "navigation_epochs": 11940,
+              "shadow_association_epochs": 1194,
+              "aided_covariance_epochs": 1194,
+              "request_epochs": 1194,
+              "baseline_reference_epochs": 11940,
+              "paired_reference_epochs": 11940,
+              "missing_assisted_epochs": 0,
+              "published_state_age_s": {
+                "minimum": 0.10049641072748727,
+                "maximum": 0.10049641084674477,
+                "mean": 0.10049641074782838
+              },
+              "paired_endpoint_time": {
+                "epoch_s": 819.890132641077,
+                "baseline_published_at_s": 819.9906290519237,
+                "assisted_published_at_s": 819.9906290519237
+              },
+              "reference_errors_m": {
+                "baseline": {
+                  "count": 11940,
+                  "rmse": 11.650732449628713,
+                  "p95": 22.889986978720984,
+                  "max": 27.476210498937984
+                },
+                "paired_baseline": {
+                  "count": 11940,
+                  "rmse": 11.650732449628713,
+                  "p95": 22.889986978720984,
+                  "max": 27.476210498937984
+                },
+                "assisted": {
+                  "count": 11940,
+                  "rmse": 11.632914524225473,
+                  "p95": 24.209678836599632,
+                  "max": 28.663406870856207
+                },
+                "paired_endpoint_baseline_m": 17.439526014357295,
+                "paired_endpoint_assisted_m": 19.047697284947027
+              },
+              "actual_applied_factors": 70,
+              "update_statuses": {
+                "no_update": 384,
+                "Applied": 70,
+                "DuplicateCell": 729,
+                "OutsideSegmentSupport": 11
+              },
+              "withholding": {
+                "aiding disabled before assist_from_s": 1,
+                "ambiguous roads; correction withheld": 264,
+                "no supported connected road; correction withheld": 64,
+                "candidate limit; correction withheld": 55
+              },
+              "known_road_admission": {},
+              "horizontal_coverage_diagnostic": {
+                "baseline": {
+                  "samples": 1194,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 1.0,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                },
+                "assisted": {
+                  "samples": 1194,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 0.7252931323283082,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                }
+              },
+              "kinematic_errors": {
+                "baseline": {
+                  "along_track_m": {
+                    "count": 8939,
+                    "rmse": 11.907365717684128,
+                    "p95": 23.72174521883014,
+                    "max": 27.25269229953794
+                  },
+                  "cross_track_m": {
+                    "count": 8939,
+                    "rmse": 4.697187875972081,
+                    "p95": 13.661224734960497,
+                    "max": 17.704510454774258
+                  },
+                  "velocity_heading_deg": {
+                    "count": 8721,
+                    "rmse": 4.056671412763281,
+                    "p95": 8.780900036408074,
+                    "max": 18.083591280202373
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                },
+                "assisted": {
+                  "along_track_m": {
+                    "count": 8939,
+                    "rmse": 11.895162415021602,
+                    "p95": 24.411380483360816,
+                    "max": 28.08321442832545
+                  },
+                  "cross_track_m": {
+                    "count": 8939,
+                    "rmse": 4.411986702478278,
+                    "p95": 7.032018309082591,
+                    "max": 15.29830348420181
+                  },
+                  "velocity_heading_deg": {
+                    "count": 8723,
+                    "rmse": 4.039386304840756,
+                    "p95": 9.22587648685065,
+                    "max": 17.41794101361565
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                }
+              }
+            }
+          },
+          "barefoot": {
+            "command": {
+              "command": [
+                "/private/tmp/navigation-barefoot-map/target/release/visualizer",
+                "--generic-replay-dir",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/inputs",
+                "--profile-only",
+                "--export-run",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_120s/barefoot",
+                "--road-benchmark",
+                "/private/tmp/navigation-barefoot-map/full/covered-parking-urban-drive-gnss-outage-001/outdoor_120s/barefoot.benchmark.json",
+                "--road-map",
+                "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+                "--road-mode",
+                "assist"
+              ],
+              "returncode": 0,
+              "wall_seconds": 14.407684459001757,
+              "log": "barefoot.log",
+              "full_json_sha256": "73a337fffaa0f28f6f4735cf69240824bd5be892cdbaf8c57cd23ff3d6839ad0"
+            },
+            "baseline_bits_sha256": "e739225dde762312d3717b4fd5762576fdaf975b4809e35e4d0ab8726b98294b",
+            "rmse_m": 4.5374040614044695,
+            "endpoint_m": 2.494285211181809,
+            "reference_pairs": 201350,
+            "epochs": 201708,
+            "first_publication_s": 121.61092184185982,
+            "last_publication_s": 2148.6938741134404,
+            "applied": 1008,
+            "mask_metrics": {
+              "window_s": [
+                700,
+                820
+              ],
+              "scoring_clock": "publication time; reference evaluated at physical state epoch",
+              "navigation_epochs": 11940,
+              "shadow_association_epochs": 1194,
+              "aided_covariance_epochs": 1194,
+              "request_epochs": 1194,
+              "baseline_reference_epochs": 11940,
+              "paired_reference_epochs": 11940,
+              "missing_assisted_epochs": 0,
+              "published_state_age_s": {
+                "minimum": 0.10049641072748727,
+                "maximum": 0.10049641084674477,
+                "mean": 0.10049641074782838
+              },
+              "paired_endpoint_time": {
+                "epoch_s": 819.890132641077,
+                "baseline_published_at_s": 819.9906290519237,
+                "assisted_published_at_s": 819.9906290519237
+              },
+              "reference_errors_m": {
+                "baseline": {
+                  "count": 11940,
+                  "rmse": 11.650732449628713,
+                  "p95": 22.889986978720984,
+                  "max": 27.476210498937984
+                },
+                "paired_baseline": {
+                  "count": 11940,
+                  "rmse": 11.650732449628713,
+                  "p95": 22.889986978720984,
+                  "max": 27.476210498937984
+                },
+                "assisted": {
+                  "count": 11940,
+                  "rmse": 13.756615669132337,
+                  "p95": 24.580013351139527,
+                  "max": 28.9084183156771
+                },
+                "paired_endpoint_baseline_m": 17.439526014357295,
+                "paired_endpoint_assisted_m": 23.406577311025668
+              },
+              "actual_applied_factors": 62,
+              "update_statuses": {
+                "no_update": 337,
+                "Applied": 62,
+                "DuplicateCell": 603,
+                "OutsideSegmentSupport": 5,
+                "InconsistentCorridor": 187
+              },
+              "withholding": {
+                "aiding disabled before assist_from_s": 1,
+                "Barefoot selection failed finite/heading/lateral geometry checks": 336
+              },
+              "known_road_admission": {},
+              "horizontal_coverage_diagnostic": {
+                "baseline": {
+                  "samples": 1194,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 1.0,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                },
+                "assisted": {
+                  "samples": 1194,
+                  "missing": 0,
+                  "missing_reference": 0,
+                  "unpublished_estimator": 0,
+                  "missing_estimator_covariance": 0,
+                  "explicit_covariance_errors": 0,
+                  "fraction_in_gaussian_95pct_ellipse": 0.46147403685092125,
+                  "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+                }
+              },
+              "kinematic_errors": {
+                "baseline": {
+                  "along_track_m": {
+                    "count": 8939,
+                    "rmse": 11.907365717684128,
+                    "p95": 23.72174521883014,
+                    "max": 27.25269229953794
+                  },
+                  "cross_track_m": {
+                    "count": 8939,
+                    "rmse": 4.697187875972081,
+                    "p95": 13.661224734960497,
+                    "max": 17.704510454774258
+                  },
+                  "velocity_heading_deg": {
+                    "count": 8721,
+                    "rmse": 4.056671412763281,
+                    "p95": 8.780900036408074,
+                    "max": 18.083591280202373
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                },
+                "assisted": {
+                  "along_track_m": {
+                    "count": 8939,
+                    "rmse": 12.42288374381446,
+                    "p95": 24.664477871055844,
+                    "max": 28.28511598597452
+                  },
+                  "cross_track_m": {
+                    "count": 8939,
+                    "rmse": 5.138721436838968,
+                    "p95": 8.741538964164135,
+                    "max": 17.82825742565142
+                  },
+                  "velocity_heading_deg": {
+                    "count": 8617,
+                    "rmse": 4.10144081636712,
+                    "p95": 9.12040040861812,
+                    "max": 17.528389256607266
+                  },
+                  "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+                }
+              }
+            }
+          }
+        },
+        "complete": true
+      }
+    ]
+  },
+  "incomplete_case_views": [
+    {
+      "dataset": "ios-mixed-road-drive-001",
+      "variant": "full",
+      "failure": "RuntimeError: Error: navigation rejected GNSS fix at 543.612842560 s: ObservationTooLate\n"
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "full",
+      "failure": {
+        "epoch_s": 1392.5890285699368,
+        "stage": "input",
+        "reason": "map-aided replay rejected input: ObservationTooLate"
+      },
+      "partial_metrics": {
+        "rmse_m": 2.8168583953185222,
+        "endpoint_m": 2.6836035366163418,
+        "reference_pairs": 126112,
+        "partial": true,
+        "applied": 847,
+        "last_publication_s": 1392.5789789288044,
+        "epochs": 126470
+      },
+      "full_baseline_bits_sha256": "47997806c68c1d8515be5bc181f949cf8afb251588da53809b3ef5cda1a81f72",
+      "native_replay_sha256": "78d0d9678508b72fbb1059c7652dd6cb8bee171be3290ce52525b6ed3dd806f4"
+    }
+  ],
+  "comparison_sha256": "3805d19b48417784e197476cf8e9d0aebbc84f707511e8f32b984314cabf34e3"
+}

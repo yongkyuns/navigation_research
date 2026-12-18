@@ -1,0 +1,241 @@
+diff --git a/sensor_fusion/src/research_road.rs b/sensor_fusion/src/research_road.rs
+index 5d265ab..6355e22 100644
+--- a/sensor_fusion/src/research_road.rs
++++ b/sensor_fusion/src/research_road.rs
+@@ -89,6 +89,7 @@ pub struct CorridorObservation {
+     pub tangent_e: Vector3<Ecef, f64>,
+     pub length_m: f64,
+     pub normal_e: Vector3<Ecef>,
++    /// Zero selects the Gaussian equality limit of the occupancy interval.
+     pub half_width_m: f32,
+     pub local_variance_m2: f32,
+ }
+@@ -209,7 +210,7 @@ impl RoadState {
+             || !observation.normal_e.is_finite()
+             || (observation.normal_e.as_vector().squared_norm() - 1.).abs() > 1e-5
+             || !observation.half_width_m.is_finite()
+-            || observation.half_width_m <= 0.
++            || observation.half_width_m < 0.
+             || !observation.local_variance_m2.is_finite()
+             || observation.local_variance_m2 < 0.
+         {
+@@ -326,16 +327,30 @@ pub(crate) fn condition_corridor(
+     }
+     report.prior_cross_track_m = Some(distance as f32);
+     report.innovation_variance_m2 = Some(variance as f32);
+-    let Some((probability, mean, unit_variance)) = interval_moments(
+-        distance,
+-        variance.sqrt(),
+-        f64::from(observation.half_width_m),
+-    ) else {
+-        report.status = CorridorStatus::InconsistentCorridor;
+-        return Some(report);
++    let (mean, information) = if observation.half_width_m == 0. {
++        // Condition the noisy lateral residual on zero. As the interval width
++        // tends to zero its conditional standardized variance tends to zero,
++        // and its conditional mean tends to the negative normalized residual.
++        // An interval mass is undefined as a meaningful gate at zero width;
++        // use the same exp(-12) cutoff on the Gaussian relative likelihood.
++        let standardized = distance / variance.sqrt();
++        if !standardized.is_finite() || standardized * standardized > 24. {
++            report.status = CorridorStatus::InconsistentCorridor;
++            return Some(report);
++        }
++        (-standardized, 1.)
++    } else {
++        let Some((probability, mean, unit_variance)) = interval_moments(
++            distance,
++            variance.sqrt(),
++            f64::from(observation.half_width_m),
++        ) else {
++            report.status = CorridorStatus::InconsistentCorridor;
++            return Some(report);
++        };
++        report.interval_probability = Some(probability);
++        (mean, 1. - unit_variance)
+     };
+-    report.interval_probability = Some(probability);
+-    let information = 1. - unit_variance;
+     report.information_fraction = Some(information as f32);
+     if information <= 1e-12 {
+         report.status = CorridorStatus::NoInformation;
+diff --git a/sensor_fusion/src/research_road/tests.rs b/sensor_fusion/src/research_road/tests.rs
+index d1bf1bf..33a051d 100644
+--- a/sensor_fusion/src/research_road/tests.rs
++++ b/sensor_fusion/src/research_road/tests.rs
+@@ -109,13 +109,18 @@ pub(crate) fn reference_interval(
+                 .dot(map.basis_e[k].as_vector()),
+         );
+     }
+-    let distance = (0..3)
++    let distance: f64 = (0..3)
+         .map(|i| h[i] * (position[i] - observation.point_e[i] + mean[i]))
+         .sum();
+     let a: [f64; 23] = core::array::from_fn(|i| (0..23).map(|j| q[i][j] * h[j]).sum());
+     let s = (0..23).map(|i| h[i] * a[i]).sum::<f64>() + f64::from(observation.local_variance_m2);
+-    let (_, zmean, zvar) =
+-        reference_moments(distance, s.sqrt(), f64::from(observation.half_width_m));
++    let (zmean, zvar) = if observation.half_width_m == 0. {
++        (-distance / s.sqrt(), 0.)
++    } else {
++        let (_, mean, var) =
++            reference_moments(distance, s.sqrt(), f64::from(observation.half_width_m));
++        (mean, var)
++    };
+     let beta = 1. - zvar;
+     let gain: [f64; 23] = core::array::from_fn(|i| {
+         if i < 21 && !considered[i] {
+@@ -150,6 +155,11 @@ pub(crate) fn reference_interval(
+ 
+ #[test]
+ fn corridor_matches_augmented_joseph_with_considered_calibration() {
++    check_augmented_joseph(1.);
++    check_augmented_joseph(0.);
++}
++
++fn check_augmented_joseph(width: f32) {
+     let p = Matrix::<21, 21>::from_fn(|i, j| if i == j { 1. + i as f32 * 0.03 } else { 0.02 });
+     let c = MapCross::from_fn(|i, a| 0.004 * (i as f32 + a as f32 + 1.));
+     let map = prior();
+@@ -157,7 +167,10 @@ fn corridor_matches_augmented_joseph_with_considered_calibration() {
+         prior: &map,
+         cross: &c,
+         position_e: Position::new(6_378_137., 0., 0.),
+-        observation: Some(corridor(1., 7)),
++        observation: Some(CorridorObservation {
++            half_width_m: width,
++            ..corridor(1., 7)
++        }),
+     };
+     let mut actual_p = p;
+     let mut actual_c = c;
+@@ -175,17 +188,19 @@ fn corridor_matches_augmented_joseph_with_considered_calibration() {
+         context.position_e,
+         &considered,
+     );
+-    assert!(
+-        condition_corridor(
+-            context,
+-            &mut actual_p,
+-            &mut actual_c,
+-            &mut delta,
+-            &considered
+-        )
+-        .unwrap()
+-        .applied()
+-    );
++    let report = condition_corridor(
++        context,
++        &mut actual_p,
++        &mut actual_c,
++        &mut delta,
++        &considered,
++    )
++    .unwrap();
++    assert!(report.applied());
++    if width == 0. {
++        assert_eq!(report.information_fraction, Some(1.));
++        assert_eq!(report.interval_probability, None);
++    }
+     let actual_q = joint(&actual_p, &actual_c, &map.covariance_m2);
+     for i in 0..23 {
+         for j in 0..23 {
+@@ -339,3 +354,37 @@ fn finite_support_requires_a_valid_orthogonal_map_tangent() {
+         );
+     }
+ }
++
++#[test]
++fn zero_width_outlier_is_rejected_without_state_change() {
++    let map = prior();
++    let mut p = Matrix::<21, 21>::eye();
++    let mut c = MapCross::zeros();
++    let original_c = c;
++    let mut delta = Vector::zeros();
++    let observation = CorridorObservation {
++        half_width_m: 0.,
++        ..corridor(1., 1)
++    };
++    RoadState::new(map, 1.)
++        .unwrap()
++        .prepare(observation, 1.)
++        .unwrap();
++    let report = condition_corridor(
++        RoadConditioning {
++            prior: &map,
++            cross: &original_c,
++            position_e: Position::new(6_378_137., 30., 0.),
++            observation: Some(observation),
++        },
++        &mut p,
++        &mut c,
++        &mut delta,
++        &[false; 21],
++    )
++    .unwrap();
++    assert_eq!(report.status, CorridorStatus::InconsistentCorridor);
++    assert_eq!(p, Matrix::eye());
++    assert_eq!(c, original_c);
++    assert_eq!(delta, Vector::zeros());
++}
+diff --git a/tools/src/visualizer/road_benchmark.rs b/tools/src/visualizer/road_benchmark.rs
+index b976725..72900b8 100644
+--- a/tools/src/visualizer/road_benchmark.rs
++++ b/tools/src/visualizer/road_benchmark.rs
+@@ -27,6 +27,9 @@ pub struct RoadBenchmark {
+     /// Host-only Barefoot Java adapter; mutually exclusive with privileged labels.
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub barefoot_classpath: Option<String>,
++    /// Override the factor width; zero is the Gaussian centerline limit.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub road_update_half_width_m: Option<f32>,
+ }
+ 
+ #[derive(Clone, Debug, Deserialize, Serialize)]
+@@ -90,6 +93,12 @@ impl RoadBenchmark {
+             "GNSS arrival delay must be finite and nonnegative"
+         );
+         validate_intervals(&self.gnss_masks_s, "GNSS masks")?;
++        if let Some(width) = self.road_update_half_width_m {
++            ensure!(
++                graph.is_some() && width.is_finite() && width >= 0.,
++                "road-update half width must be finite, nonnegative, and requires a map"
++            );
++        }
+         if let Some(classpath) = &self.barefoot_classpath {
+             ensure!(
+                 graph.is_some() && self.known_roads.is_none() && !classpath.trim().is_empty(),
+diff --git a/tools/src/visualizer/road_replay.rs b/tools/src/visualizer/road_replay.rs
+index 8799a7c..9cfaaa4 100644
+--- a/tools/src/visualizer/road_replay.rs
++++ b/tools/src/visualizer/road_replay.rs
+@@ -597,6 +597,10 @@ fn run_assisted(
+             .road_benchmark
+             .as_ref()
+             .and_then(|config| config.assist_from_s),
++        road_update_half_width_m: replay
++            .road_benchmark
++            .as_ref()
++            .and_then(|config| config.road_update_half_width_m),
+     };
+     let mut epoch = None;
+     let input_result = replay.for_each_input_event(|event, available_at_s| {
+@@ -659,6 +663,7 @@ struct AssistedReplay<'a> {
+     epochs: Vec<(f64, [f64; 23], Option<f64>)>,
+     published_at_s: Option<f64>,
+     assist_from_s: Option<f64>,
++    road_update_half_width_m: Option<f32>,
+ }
+ impl RoadCallbacks for AssistedReplay<'_> {
+     fn corridor(&mut self, epoch_s: f64, _prior: &NavigationFilter) -> Option<CorridorObservation> {
+@@ -715,7 +720,9 @@ impl RoadCallbacks for AssistedReplay<'_> {
+             normal_e: Vector3::new(normal[0] as f32, normal[1] as f32, normal[2] as f32),
+             tangent_e: Vector3::new(tangent[0], tangent[1], tangent[2]),
+             length_m: (end[0] - start[0]).hypot(end[1] - start[1]),
+-            half_width_m: candidate.half_width_m as f32,
++            half_width_m: self
++                .road_update_half_width_m
++                .unwrap_or(candidate.half_width_m as f32),
+             local_variance_m2: 1.0,
+         })
+     }

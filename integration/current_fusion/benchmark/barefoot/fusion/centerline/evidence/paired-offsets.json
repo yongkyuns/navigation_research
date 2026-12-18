@@ -1,0 +1,58 @@
+{
+  "outdoor_15s": {
+    "native": {
+      "comparable_epochs": 150,
+      "baseline_rms_m": 2.552420752378625,
+      "corridor_rms_m": 2.200489498145119,
+      "zero_width_rms_m": 1.3227475189560844
+    },
+    "barefoot": {
+      "comparable_epochs": 142,
+      "baseline_rms_m": 2.5519402489346885,
+      "corridor_rms_m": 2.200864182588186,
+      "zero_width_rms_m": 1.3381127797373975
+    }
+  },
+  "outdoor_30s": {
+    "native": {
+      "comparable_epochs": 293,
+      "baseline_rms_m": 3.8193280551749624,
+      "corridor_rms_m": 2.8116430554656686,
+      "zero_width_rms_m": 1.3318770384038767
+    },
+    "barefoot": {
+      "comparable_epochs": 257,
+      "baseline_rms_m": 3.784815148512725,
+      "corridor_rms_m": 2.8098189034764336,
+      "zero_width_rms_m": 1.3749227696856956
+    }
+  },
+  "outdoor_60s": {
+    "native": {
+      "comparable_epochs": 542,
+      "baseline_rms_m": 4.452796294178927,
+      "corridor_rms_m": 2.358535581848569,
+      "zero_width_rms_m": 4.857295896270024
+    },
+    "barefoot": {
+      "comparable_epochs": 478,
+      "baseline_rms_m": 4.560031425040966,
+      "corridor_rms_m": 2.152928869546144,
+      "zero_width_rms_m": 1.0719475698968035
+    }
+  },
+  "outdoor_120s": {
+    "native": {
+      "comparable_epochs": 756,
+      "baseline_rms_m": 5.3521362296509825,
+      "corridor_rms_m": 0.9343730671435402,
+      "zero_width_rms_m": 0.8629255564150817
+    },
+    "barefoot": {
+      "comparable_epochs": 832,
+      "baseline_rms_m": 4.091799962338844,
+      "corridor_rms_m": 6.9467681413281275,
+      "zero_width_rms_m": 1.5505240458885785
+    }
+  }
+}

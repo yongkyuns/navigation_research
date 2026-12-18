@@ -1,0 +1,224 @@
+diff --git a/sensor_fusion/src/research_road.rs b/sensor_fusion/src/research_road.rs
+index 6355e22..6f50b18 100644
+--- a/sensor_fusion/src/research_road.rs
++++ b/sensor_fusion/src/research_road.rs
+@@ -35,6 +35,9 @@ pub struct MapPrior {
+     /// Orthonormal fixed east/north directions expressed in ECEF.
+     pub basis_e: [Vector3<Ecef>; 2],
+     pub covariance_m2: Matrix<2, 2>,
++    /// Research-only deterministic-road hypothesis: allow a lateral constraint
++    /// per admitted sample without treating a static map error as fresh noise.
++    continuous_centerline: bool,
+ }
+ 
+ impl MapPrior {
+@@ -47,11 +50,20 @@ impl MapPrior {
+             patch_id,
+             basis_e,
+             covariance_m2,
++            continuous_centerline: false,
+         };
+         prior.validate()?;
+         Ok(prior)
+     }
+ 
++    /// A deliberately high-trust centerline sensitivity arm. The map mean is
++    /// assumed exact. The caller must supply a zero-width road constraint.
++    pub fn exact_centerline(patch_id: u64, basis_e: [Vector3<Ecef>; 2]) -> Result<Self, RoadError> {
++        let mut prior = Self::new(patch_id, basis_e, Matrix::zeros())?;
++        prior.continuous_centerline = true;
++        Ok(prior)
++    }
++
+     pub(crate) fn validate(&self) -> Result<(), RoadError> {
+         let [a, b] = self.basis_e;
+         let u = &self.covariance_m2;
+@@ -237,6 +249,13 @@ impl RoadState {
+         if observation.patch_id != self.prior.patch_id {
+             return Err(CorridorStatus::WrongPatch);
+         }
++        if self.prior.continuous_centerline {
++            return if observation.half_width_m == 0. {
++                Ok(())
++            } else {
++                Err(CorridorStatus::InvalidInput)
++            };
++        }
+         if self.cells[..self.cells_len].contains(&observation.cell_id) {
+             return Err(CorridorStatus::DuplicateCell);
+         }
+@@ -247,6 +266,9 @@ impl RoadState {
+     }
+ 
+     pub fn consume(&mut self, cell: u64) {
++        if self.prior.continuous_centerline {
++            return;
++        }
+         debug_assert!(self.cells_len < MAX_ROAD_CELLS);
+         self.cells[self.cells_len] = cell;
+         self.cells_len += 1;
+@@ -334,7 +356,9 @@ pub(crate) fn condition_corridor(
+         // An interval mass is undefined as a meaningful gate at zero width;
+         // use the same exp(-12) cutoff on the Gaussian relative likelihood.
+         let standardized = distance / variance.sqrt();
+-        if !standardized.is_finite() || standardized * standardized > 24. {
++        if !standardized.is_finite()
++            || (!context.prior.continuous_centerline && standardized * standardized > 24.)
++        {
+             report.status = CorridorStatus::InconsistentCorridor;
+             return Some(report);
+         }
+diff --git a/sensor_fusion/src/research_road/tests.rs b/sensor_fusion/src/research_road/tests.rs
+index 33a051d..46da765 100644
+--- a/sensor_fusion/src/research_road/tests.rs
++++ b/sensor_fusion/src/research_road/tests.rs
+@@ -388,3 +388,38 @@ fn zero_width_outlier_is_rejected_without_state_change() {
+     assert_eq!(c, original_c);
+     assert_eq!(delta, Vector::zeros());
+ }
++
++#[test]
++fn continuous_exact_centerline_reuses_geometry_and_corrects_large_offset() {
++    let map = MapPrior::exact_centerline(17, prior().basis_e).unwrap();
++    let mut state = RoadState::new(map, 1.).unwrap();
++    let observation = CorridorObservation {
++        half_width_m: 0.,
++        local_variance_m2: 0.01,
++        ..corridor(1., 7)
++    };
++    state.prepare(observation, 1.).unwrap();
++    state.consume(observation.cell_id);
++    state.prepare(observation, 1.).unwrap();
++    assert_eq!(state.snapshot().used_cells, 0);
++    let mut covariance = Matrix::<21, 21>::eye();
++    let mut cross = MapCross::zeros();
++    let initial_cross = cross;
++    let mut delta = Vector::zeros();
++    let report = condition_corridor(
++        RoadConditioning {
++            prior: &map,
++            cross: &initial_cross,
++            position_e: Position::new(6_378_137., 10., 0.),
++            observation: Some(observation),
++        },
++        &mut covariance,
++        &mut cross,
++        &mut delta,
++        &[false; 21],
++    )
++    .unwrap();
++    assert!(report.applied());
++    assert!((delta[1] + 7. / 1.01).abs() < 1e-5);
++    assert_eq!(cross, initial_cross);
++}
+diff --git a/tools/src/visualizer/road_benchmark.rs b/tools/src/visualizer/road_benchmark.rs
+index 72900b8..f412c98 100644
+--- a/tools/src/visualizer/road_benchmark.rs
++++ b/tools/src/visualizer/road_benchmark.rs
+@@ -30,6 +30,9 @@ pub struct RoadBenchmark {
+     /// Override the factor width; zero is the Gaussian centerline limit.
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub road_update_half_width_m: Option<f32>,
++    /// Diagnostic only: continuously constrain an admitted road as exact.
++    #[serde(default)]
++    pub continuous_centerline: bool,
+ }
+ 
+ #[derive(Clone, Debug, Deserialize, Serialize)]
+@@ -93,6 +96,12 @@ impl RoadBenchmark {
+             "GNSS arrival delay must be finite and nonnegative"
+         );
+         validate_intervals(&self.gnss_masks_s, "GNSS masks")?;
++        if self.continuous_centerline {
++            ensure!(
++                self.road_update_half_width_m == Some(0.) && graph.is_some(),
++                "continuous centerline requires an explicit zero-width update and a road map"
++            );
++        }
+         if let Some(width) = self.road_update_half_width_m {
+             ensure!(
+                 graph.is_some() && width.is_finite() && width >= 0.,
+diff --git a/tools/src/visualizer/road_replay.rs b/tools/src/visualizer/road_replay.rs
+index 9cfaaa4..10eb618 100644
+--- a/tools/src/visualizer/road_replay.rs
++++ b/tools/src/visualizer/road_replay.rs
+@@ -225,7 +225,8 @@ pub fn evaluate_roads(
+             "known_road_identity_is_privileged": config.known_roads.is_some(),
+             "matcher": if config.barefoot_classpath.is_some() {"Barefoot 0.1.5 online; sigma 5 m, radius 40 m"} else {"native"},
+             "association_gates_bypassed_for_labels": ["spatial query", "lateral proximity", "heading", "transition", "relative support"],
+-            "retained_checks": ["finite shadow segment support", "finite aided/proposed support", "all corridor update checks"],
++            "retained_checks": ["finite shadow and aided/proposed segment support", "covariance validity"],
++            "continuous_centerline": config.continuous_centerline,
+             "end_of_stream_flush": false,
+             "mounting": "automatic, past/current sensor inputs only",
+             "acquisition_clock": "receiver CSV t_s; estimated GNSS-to-IMU offset is separate",
+@@ -242,7 +243,8 @@ pub fn evaluate_roads(
+         settings: serde_json::json!({"navigation":cfg,"gnss_outages":outages,
+             "measurement_note":"Reference agreement, not independently established absolute accuracy",
+             "map_association":"Causal map-free shadow only; relative geometric support is not a calibrated probability",
+-            "map_local_residual_variance_m2":1.0,"map_independent_spatial_cell_m":10.0}),
++            "map_local_residual_variance_m2":if replay.road_benchmark.as_ref().is_some_and(|c| c.continuous_centerline) {0.01} else {1.0},
++            "map_independent_spatial_cell_m":if replay.road_benchmark.as_ref().is_some_and(|c| c.continuous_centerline) {None} else {Some(10.0)}}),
+         map: replay.road_map.as_ref().map(|g| {
+             serde_json::json!({
+             "source":g.source,"coverage":g.coverage,"assumptions":g.assumptions,
+@@ -558,17 +560,25 @@ fn run_assisted(
+     seed: Option<[f32; 4]>,
+     outage_windows: &[(f64, f64)],
+ ) -> AssistedResult {
++    let continuous_centerline = replay
++        .road_benchmark
++        .as_ref()
++        .is_some_and(|config| config.continuous_centerline);
+     let setup = (|| -> Result<_> {
+         let mut fusion = cfg.create_filter(seed)?;
+         let basis = graph
+             .enu_basis_ecef()
+             .map(|a| Vector3::new(a[0] as f32, a[1] as f32, a[2] as f32));
+         let variance = graph.map_horizontal_sigma_m.powi(2) as f32;
+-        let prior = MapPrior::new(
+-            1,
+-            basis,
+-            Matrix::from_rows([[variance, 0.0], [0.0, variance]]),
+-        )
++        let prior = if continuous_centerline {
++            MapPrior::exact_centerline(1, basis)
++        } else {
++            MapPrior::new(
++                1,
++                basis,
++                Matrix::from_rows([[variance, 0.0], [0.0, variance]]),
++            )
++        }
+         .map_err(|error| anyhow::anyhow!("invalid road prior: {error:?}"))?;
+         fusion
+             .enable_research_road(prior)
+@@ -597,6 +607,7 @@ fn run_assisted(
+             .road_benchmark
+             .as_ref()
+             .and_then(|config| config.assist_from_s),
++        continuous_centerline,
+         road_update_half_width_m: replay
+             .road_benchmark
+             .as_ref()
+@@ -664,6 +675,7 @@ struct AssistedReplay<'a> {
+     published_at_s: Option<f64>,
+     assist_from_s: Option<f64>,
+     road_update_half_width_m: Option<f32>,
++    continuous_centerline: bool,
+ }
+ impl RoadCallbacks for AssistedReplay<'_> {
+     fn corridor(&mut self, epoch_s: f64, _prior: &NavigationFilter) -> Option<CorridorObservation> {
+@@ -723,7 +735,11 @@ impl RoadCallbacks for AssistedReplay<'_> {
+             half_width_m: self
+                 .road_update_half_width_m
+                 .unwrap_or(candidate.half_width_m as f32),
+-            local_variance_m2: 1.0,
++            local_variance_m2: if self.continuous_centerline {
++                0.01
++            } else {
++                1.0
++            },
+         })
+     }
+     fn committed(

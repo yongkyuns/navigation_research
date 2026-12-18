@@ -1,0 +1,532 @@
+diff --git a/tools/src/bin/visualizer.rs b/tools/src/bin/visualizer.rs
+index 36bdd7d..917304f 100644
+--- a/tools/src/bin/visualizer.rs
++++ b/tools/src/bin/visualizer.rs
+@@ -49,6 +49,9 @@ struct Args {
+     logfile: Option<PathBuf>,
+     #[arg(long, value_name = "DIR")]
+     generic_replay_dir: Option<PathBuf>,
++    /// Open the retained three-arm outage comparison in the egui map.
++    #[arg(long, value_name = "JSON", conflicts_with_all = ["generic_replay_dir", "logfile", "synthetic_motion_def", "profile_only"])]
++    outage_comparison: Option<PathBuf>,
+     #[arg(long, alias = "synthetic-scenario")]
+     synthetic_motion_def: Option<PathBuf>,
+     #[arg(long, value_enum, default_value_t = SyntheticNoiseArg::Truth)]
+@@ -142,6 +145,18 @@ impl From<SyntheticNoiseArg> for SyntheticNoiseMode {
+ #[cfg(not(target_arch = "wasm32"))]
+ fn main() -> Result<()> {
+     let args = Args::parse();
++    if let Some(path) = &args.outage_comparison {
++        return fusion_tools::visualizer::ui::outage_comparison::run(path);
++    }
++    if std::env::args_os().len() == 1
++        && let Ok(exe) = std::env::current_exe()
++        && let Some(contents) = exe.parent().and_then(std::path::Path::parent)
++    {
++        let bundled = contents.join("Resources/comparison.json");
++        if bundled.is_file() {
++            return fusion_tools::visualizer::ui::outage_comparison::run(&bundled);
++        }
++    }
+     let t0 = Instant::now();
+     let mut filter_cfg = if let Some(path) = &args.navigation_profile {
+         serde_json::from_str::<FusionTuningConfig>(&std::fs::read_to_string(path)?)?
+diff --git a/tools/src/visualizer/ui.rs b/tools/src/visualizer/ui.rs
+index 11edef5..53e9c1e 100644
+--- a/tools/src/visualizer/ui.rs
++++ b/tools/src/visualizer/ui.rs
+@@ -15,6 +15,8 @@ mod downloads;
+ mod inspector;
+ mod maps;
+ mod orthogonal;
++#[cfg(not(target_arch = "wasm32"))]
++pub mod outage_comparison;
+ mod pages;
+ mod plots;
+ mod preferences;
+diff --git a/tools/src/visualizer/ui/colors.rs b/tools/src/visualizer/ui/colors.rs
+index 3ef1e2f..8b39c63 100644
+--- a/tools/src/visualizer/ui/colors.rs
++++ b/tools/src/visualizer/ui/colors.rs
+@@ -69,6 +69,8 @@ pub(super) fn series_source(name: &str) -> Option<SeriesColor> {
+         Some(SeriesColor::Outage)
+     } else if name.starts_with("Navigation") || name.starts_with("navigation") {
+         Some(SeriesColor::Navigation)
++    } else if name.starts_with("Barefoot") {
++        Some(SeriesColor::Barefoot)
+     } else if name.starts_with("Road-aided") {
+         Some(SeriesColor::RoadAided)
+     } else if name.contains("GNSS") {
+@@ -179,6 +181,8 @@ impl MapPalette {
+             (SeriesColor::Outage, true) => [240, 190, 85],
+             (SeriesColor::RoadAided, false) => [161, 53, 133],
+             (SeriesColor::RoadAided, true) => [234, 134, 211],
++            (SeriesColor::Barefoot, false) => [174, 95, 0],
++            (SeriesColor::Barefoot, true) => [240, 190, 85],
+         };
+         Color32::from_rgb(r, g, b)
+     }
+@@ -205,6 +209,7 @@ pub(super) enum SeriesColor {
+     Reference,
+     Navigation,
+     RoadAided,
++    Barefoot,
+     Gnss,
+     Outage,
+ }
+@@ -227,6 +232,8 @@ impl SeriesColor {
+             (Self::Outage, false) => [[139, 92, 0]; 3],
+             (Self::RoadAided, true) => [[234, 134, 211], [246, 172, 206], [212, 152, 243]],
+             (Self::RoadAided, false) => [[161, 53, 133], [173, 61, 104], [129, 64, 164]],
++            (Self::Barefoot, true) => [[240, 190, 85]; 3],
++            (Self::Barefoot, false) => [[174, 95, 0]; 3],
+         };
+         let [r, g, b] = colors[index];
+         Color32::from_rgb(r, g, b)
+diff --git a/tools/src/visualizer/ui/maps.rs b/tools/src/visualizer/ui/maps.rs
+index b143fd5..178ea47 100644
+--- a/tools/src/visualizer/ui/maps.rs
++++ b/tools/src/visualizer/ui/maps.rs
+@@ -482,6 +482,7 @@ fn draw_road_graph_overlay(
+ 
+ pub(super) struct TrackOverlay<'a> {
+     pub(super) road_replay: Option<&'a crate::visualizer::road_replay::RoadReplayOutput>,
++    pub(super) comparison_roads: Option<&'a [crate::visualizer::road_replay::RoadGeometry]>,
+     pub(super) palette: MapPalette,
+     pub(super) traces: Vec<&'a Trace>,
+     pub(super) baseline_traces: Vec<&'a Trace>,
+@@ -511,6 +512,17 @@ impl Plugin for TrackOverlay<'_> {
+         if let Some(road) = self.road_replay {
+             draw_road_graph_overlay(&painter, projection, road, self.cursor_t_s);
+         }
++        if let Some(roads) = self.comparison_roads {
++            let muted = egui::Color32::from_rgba_unmultiplied(150, 160, 180, 110);
++            for edge in roads {
++                for pair in edge.points_lonlat.windows(2) {
++                    painter.line_segment(
++                        [pair[0], pair[1]].map(|p| projection.project(p[0], p[1])),
++                        egui::Stroke::new(1.3, muted),
++                    );
++                }
++            }
++        }
+         let point_stride = map_trace_point_stride(map_memory.zoom());
+         let min_step = map_trace_min_pixel_step(map_memory.zoom());
+         let min_step_sq = min_step * min_step;
+@@ -544,7 +556,12 @@ impl Plugin for TrackOverlay<'_> {
+                 continue;
+             }
+             let width = match series_source(&tr.name) {
+-                Some(SeriesColor::Navigation | SeriesColor::Outage) => 2.6,
++                Some(
++                    SeriesColor::Navigation
++                    | SeriesColor::Outage
++                    | SeriesColor::Barefoot
++                    | SeriesColor::RoadAided,
++                ) => 2.6,
+                 Some(SeriesColor::Reference) => 1.9,
+                 _ => 2.1,
+             };
+@@ -1028,13 +1045,21 @@ fn draw_map_source_legend(
+     let sources = [
+         (
+             SeriesColor::Navigation,
+-            if overlay.road_replay.is_some() {
++            if overlay.road_replay.is_some() || overlay.comparison_roads.is_some() {
+                 "Map-free"
+             } else {
+                 "Navigation"
+             },
+         ),
+-        (SeriesColor::RoadAided, "Road-aided"),
++        (
++            SeriesColor::RoadAided,
++            if overlay.comparison_roads.is_some() {
++                "Native aided"
++            } else {
++                "Road-aided"
++            },
++        ),
++        (SeriesColor::Barefoot, "Barefoot aided"),
+         (SeriesColor::Gnss, "Input GNSS"),
+         (SeriesColor::Reference, reference_label),
+         (SeriesColor::Outage, "GNSS outage"),
+diff --git a/tools/src/visualizer/ui/outage_comparison.rs b/tools/src/visualizer/ui/outage_comparison.rs
+new file mode 100644
+index 0000000..b312664
+--- /dev/null
++++ b/tools/src/visualizer/ui/outage_comparison.rs
+@@ -0,0 +1,361 @@
++//! Retained full-recording results in the existing egui geographic map renderer.
++use anyhow::{Result, ensure};
++use eframe::egui;
++use serde::Deserialize;
++use std::path::Path;
++use walkers::{HttpTiles, Map, MapMemory, Position, Tiles, lon_lat};
++
++use super::colors::{MapPalette, SeriesColor};
++use super::maps::{
++    BasemapTheme, TrackOverlay, draw_map_attribution, fitted_route_view, map_tiles_from_token,
++};
++use crate::visualizer::model::{MapCursorSample, Trace};
++use crate::visualizer::road_replay::RoadGeometry;
++use crate::visualizer::theme::{self, UiDensity, UiTheme};
++
++#[derive(Deserialize)]
++struct Input {
++    cases: Vec<Case>,
++}
++#[derive(Deserialize)]
++struct Case {
++    #[serde(default)]
++    dataset: String,
++    mask: Option<[f64; 2]>,
++    traces: Vec<Track>,
++    roads: Vec<RoadGeometry>,
++    metrics: Vec<Metric>,
++    #[serde(default)]
++    status: Option<String>,
++}
++impl Case {
++    fn label(&self) -> String {
++        let name = self.dataset.replace("-nominal", "");
++        if let Some(mask) = self.mask {
++            format!("{name} · {:.0}s mask", mask[1] - mask[0])
++        } else {
++            format!("{name} · full recording")
++        }
++    }
++}
++#[derive(Deserialize)]
++struct Track {
++    name: String,
++    // Publication timestamp, longitude, latitude, optional horizontal reference error.
++    samples: Vec<(f64, f64, f64, Option<f64>)>,
++}
++#[derive(Deserialize)]
++struct Metric {
++    rmse_m: Option<f64>,
++    endpoint_m: Option<f64>,
++    applied: usize,
++    #[serde(default)]
++    partial: bool,
++    #[serde(default)]
++    mask_metrics: Option<serde_json::Value>,
++}
++
++struct ComparisonApp {
++    cases: Vec<Case>,
++    selected: usize,
++    visible: [bool; 4],
++    cursor: f64,
++    center: Position,
++    memory: MapMemory,
++    tiles: HttpTiles,
++    fit: bool,
++    fit_mask: bool,
++    traces: Vec<Trace>,
++    cursors: Vec<MapCursorSample>,
++}
++
++impl ComparisonApp {
++    fn new(cases: Vec<Case>, tiles: HttpTiles) -> Self {
++        let selected = cases.len() - 1;
++        let mut app = Self {
++            cases,
++            selected,
++            visible: [true; 4],
++            cursor: 0.0,
++            center: lon_lat(0.0, 0.0),
++            memory: MapMemory::default(),
++            tiles,
++            fit: true,
++            fit_mask: false,
++            traces: Vec::new(),
++            cursors: Vec::new(),
++        };
++        app.select(selected);
++        app
++    }
++    fn select(&mut self, index: usize) {
++        self.selected = index;
++        let case = &self.cases[index];
++        self.cursor = case
++            .traces
++            .iter()
++            .filter_map(|t| t.samples.last().map(|s| s.0))
++            .fold(f64::NEG_INFINITY, f64::max);
++        self.traces.clear();
++        self.cursors.clear();
++        for track in &case.traces {
++            self.traces.push(Trace {
++                name: track.name.clone(),
++                points: track.samples.iter().map(|s| [s.1, s.2]).collect(),
++            });
++            self.cursors
++                .extend(track.samples.iter().map(|s| MapCursorSample {
++                    trace_name: track.name.clone(),
++                    t_s: s.0,
++                    lon_deg: s.1,
++                    lat_deg: s.2,
++                    yaw_deg: None,
++                }));
++        }
++        self.cursors.sort_by(|a, b| a.t_s.total_cmp(&b.t_s));
++        self.fit = true;
++        self.fit_mask = false;
++    }
++}
++
++impl eframe::App for ComparisonApp {
++    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
++        egui::CentralPanel::default().show(ctx, |ui| {
++            ui.heading("Full recording · road-aiding comparison");
++            ui.horizontal_wrapped(|ui| {
++                let mut selected = self.selected;
++                egui::ComboBox::from_id_salt("recording")
++                    .selected_text(self.cases[self.selected].label())
++                    .show_ui(ui, |ui| {
++                        for (i, case) in self.cases.iter().enumerate() {
++                            ui.selectable_value(&mut selected, i, case.label());
++                        }
++                    });
++                if selected != self.selected {
++                    self.select(selected);
++                }
++                if ui.button("Fit full drive").clicked() {
++                    self.fit = true;
++                    self.fit_mask = false;
++                }
++                if self.cases[self.selected].mask.is_some()
++                    && ui.button("Fit GNSS outage").clicked()
++                {
++                    self.fit = true;
++                    self.fit_mask = true;
++                }
++            });
++            let case = &self.cases[self.selected];
++            let controls_palette = MapPalette::new(true);
++            let names = [
++                if case.traces[0].name.starts_with("GNSS") {
++                    "Input GNSS"
++                } else {
++                    "Reference"
++                },
++                "INS/GNSS baseline",
++                "Native aided",
++                "Barefoot aided",
++            ];
++            let colors = [
++                if case.traces[0].name.starts_with("GNSS") {
++                    SeriesColor::Gnss
++                } else {
++                    SeriesColor::Reference
++                },
++                SeriesColor::Navigation,
++                SeriesColor::RoadAided,
++                SeriesColor::Barefoot,
++            ];
++            ui.horizontal_wrapped(|ui| {
++                for (i, name) in names.iter().enumerate() {
++                    ui.add_enabled(
++                        !case.traces[i].samples.is_empty(),
++                        egui::Checkbox::new(
++                            &mut self.visible[i],
++                            egui::RichText::new(*name)
++                                .color(controls_palette.source_color(colors[i])),
++                        ),
++                    );
++                }
++            });
++            if let Some(status) = &case.status {
++                ui.colored_label(ui.visuals().warn_fg_color, status);
++            }
++            if let Some(mask) = case.mask {
++                ui.label(format!(
++                    "GNSS acquisition mask {:.0}–{:.0} s · full trajectory",
++                    mask[0], mask[1]
++                ));
++            }
++            let fmt = |v: Option<f64>| v.map_or("—".into(), |v| format!("{v:.2}"));
++            egui::Grid::new("outage_metrics")
++                .striped(true)
++                .show(ui, |ui| {
++                    for header in [
++                        "Estimator",
++                        "Full RMSE (m)",
++                        "Endpoint (m)",
++                        "Applied factors",
++                        "At cursor (m)",
++                    ] {
++                        ui.label(header);
++                    }
++                    if case.mask.is_some() {
++                        ui.label("Outage RMSE (m)");
++                    }
++                    ui.end_row();
++                    for (i, metric) in case.metrics.iter().enumerate() {
++                        let track = &case.traces[i + 1];
++                        let current = track
++                            .samples
++                            .partition_point(|s| s.0 <= self.cursor)
++                            .checked_sub(1)
++                            .and_then(|k| track.samples.get(k))
++                            .filter(|_| track.samples.last().is_some_and(|s| s.0 >= self.cursor))
++                            .and_then(|s| s.3);
++                        ui.colored_label(
++                            controls_palette.source_color(colors[i + 1]),
++                            names[i + 1],
++                        );
++                        ui.monospace(if metric.partial {
++                            "Incomplete".into()
++                        } else {
++                            fmt(metric.rmse_m)
++                        });
++                        ui.monospace(if metric.partial {
++                            "—".into()
++                        } else {
++                            fmt(metric.endpoint_m)
++                        });
++                        ui.monospace(format!("{}", metric.applied));
++                        ui.monospace(fmt(current));
++                        if case.mask.is_some() {
++                            let key = if i == 0 { "baseline" } else { "assisted" };
++                            let rmse = metric
++                                .mask_metrics
++                                .as_ref()
++                                .and_then(|w| w["reference_errors_m"][key]["rmse"].as_f64());
++                            ui.monospace(fmt(rmse));
++                        }
++                        ui.end_row();
++                    }
++                });
++            let first = case
++                .traces
++                .iter()
++                .filter_map(|t| t.samples.first().map(|s| s.0))
++                .fold(f64::INFINITY, f64::min);
++            let last = case
++                .traces
++                .iter()
++                .filter_map(|t| t.samples.last().map(|s| s.0))
++                .fold(f64::NEG_INFINITY, f64::max);
++            ui.add(
++                egui::Slider::new(&mut self.cursor, first..=last)
++                    .text("Publication time (s)")
++                    .fixed_decimals(2),
++            );
++            ui.separator();
++            let size = egui::vec2(
++                ui.available_width(),
++                (ui.available_height() - 23.0).max(80.0),
++            );
++            let all: Vec<_> = self.traces.iter().collect();
++            if !ctx.will_discard() && self.fit {
++                let focus: Vec<Trace> = if self.fit_mask {
++                    case.mask
++                        .map(|mask| {
++                            case.traces
++                                .iter()
++                                .map(|t| Trace {
++                                    name: t.name.clone(),
++                                    points: t
++                                        .samples
++                                        .iter()
++                                        .filter(|s| s.0 >= mask[0] && s.0 < mask[1])
++                                        .map(|s| [s.1, s.2])
++                                        .collect(),
++                                })
++                                .collect()
++                        })
++                        .unwrap_or_default()
++                } else {
++                    Vec::new()
++                };
++                let focus_refs: Vec<_> = focus.iter().collect();
++                if let Some((center, zoom)) =
++                    fitted_route_view(if self.fit_mask { &focus_refs } else { &all }, size)
++                {
++                    self.center = center;
++                    let _ = self.memory.set_zoom(zoom);
++                    self.memory.follow_my_position();
++                    self.fit = false;
++                }
++            }
++            let attribution = self.tiles.attribution();
++            let basemap = BasemapTheme::new(UiTheme::Dark, &attribution);
++            let traces = all
++                .into_iter()
++                .zip(self.visible)
++                .filter_map(|(t, v)| v.then_some(t))
++                .collect();
++            let overlay = TrackOverlay {
++                road_replay: None,
++                comparison_roads: Some(&case.roads),
++                palette: basemap.palette(),
++                traces,
++                baseline_traces: Vec::new(),
++                headings: Vec::new(),
++                cursor_samples: self.cursors.iter().collect(),
++                road_events: Vec::new(),
++                road_segments: Vec::new(),
++                map_color: None,
++                show_heading: false,
++                cursor_t_s: Some(self.cursor),
++                selected_range: case.mask,
++            };
++            let response = ui.add_sized(
++                size,
++                Map::new(Some(&mut self.tiles), &mut self.memory, self.center)
++                    .with_plugin(basemap)
++                    .with_plugin(overlay)
++                    .double_click_to_zoom(true),
++            );
++            draw_map_attribution(ui, response.rect, &attribution);
++            ui.small("Frozen OSM graph over geographic basemap · scroll to zoom, drag to pan");
++        });
++    }
++}
++
++pub fn run(path: &Path) -> Result<()> {
++    let input: Input = serde_json::from_str(&std::fs::read_to_string(path)?)?;
++    ensure!(!input.cases.is_empty(), "No comparison cases");
++    for case in &input.cases {
++        ensure!(
++            case.traces.len() == 4
++                && case.metrics.len() == 3
++                && case.traces.iter().any(|t| t.samples.len() >= 2)
++                && case.traces.iter().all(|t| t
++                    .samples
++                    .iter()
++                    .all(|s| s.0.is_finite() && s.1.is_finite() && s.2.is_finite())),
++            "Incomplete map case"
++        );
++    }
++    eframe::run_native(
++        "IMU/GNSS Filter Evaluation · full recording comparison",
++        eframe::NativeOptions {
++            viewport: egui::ViewportBuilder::default().with_inner_size([1150.0, 780.0]),
++            ..Default::default()
++        },
++        Box::new(move |cc| {
++            theme::apply(&cc.egui_ctx, UiDensity::Comfortable, UiTheme::Dark);
++            let token = std::env::var(super::MAPBOX_ACCESS_TOKEN_ENV).unwrap_or_default();
++            let tiles = map_tiles_from_token(&token, UiTheme::Dark, cc.egui_ctx.clone());
++            Ok(Box::new(ComparisonApp::new(input.cases, tiles)))
++        }),
++    )
++    .map_err(|e| anyhow::anyhow!("eframe error: {e}"))?;
++    Ok(())
++}
+diff --git a/tools/src/visualizer/ui/pages.rs b/tools/src/visualizer/ui/pages.rs
+index c5c3587..8e31069 100644
+--- a/tools/src/visualizer/ui/pages.rs
++++ b/tools/src/visualizer/ui/pages.rs
+@@ -844,6 +844,7 @@ impl App {
+         let basemap = BasemapTheme::new(self.ui_theme, &attribution);
+         let track = TrackOverlay {
+             road_replay: self.data.road_replay.as_ref(),
++            comparison_roads: None,
+             palette: basemap.palette(),
+             baseline_traces,
+             traces: map_traces,

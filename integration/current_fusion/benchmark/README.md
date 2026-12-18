@@ -4,6 +4,10 @@ This experiment separates three questions: whether the estimator benefits from
 a supplied road identity, whether an online matcher can recover that identity,
 and whether the stated road-error model produces defensible uncertainty. See the
 [executed report](REPORT.md) for measurements and the next research decision.
+The [Barefoot follow-up](barefoot/README.md) compares another actual online and
+offline HMM matcher on the same eight retained labeled traces.
+The [Barefoot-aided sensor-fusion replay](barefoot/fusion/README.md) evaluates
+that matcher inside the existing online estimator replay during all four GNSS masks.
 
 The implementation remains in `navigation_research`. It uses the existing native
 evaluator and actual road-update API, with a second checked patch layered over

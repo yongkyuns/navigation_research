@@ -1,0 +1,19 @@
+   Compiling num-traits v0.2.19
+   Compiling approx v0.5.1
+   Compiling stack-algebra v0.4.0 (https://github.com/yongkyuns/stack-algebra?rev=1b56af6c405ebca63554683be78f2456662e61bf#1b56af6c)
+   Compiling sensor_fusion v0.1.0 (/private/tmp/navigation-latch/evaluator/sensor_fusion)
+    Finished `release` profile [optimized] target(s) in 3.75s
+     Running unittests src/lib.rs (/tmp/navigation-latch/target/release/deps/sensor_fusion-f966c0eccf83959a)
+
+running 8 tests
+test research_road::tests::zero_width_outlier_is_rejected_without_state_change ... ok
+test research_road::tests::continuous_exact_centerline_reuses_geometry_and_corrects_large_offset ... ok
+test research_road::tests::finite_support_uses_sensor_conditioned_mean_and_withholds_endpoint_crossing ... ok
+test research_road::tests::finite_support_requires_a_valid_orthogonal_map_tangent ... ok
+test research_road::tests::corridor_matches_augmented_joseph_with_considered_calibration ... ok
+test research_road::tests::indefinite_joint_prior_and_reused_cells_are_rejected_without_mutation ... ok
+test research_road::tests::interval_quadrature_matches_independent_integration ... ok
+test research_road::tests::shared_map_uncertainty_is_not_reintroduced_as_independent_noise ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 53 filtered out; finished in 0.00s
+

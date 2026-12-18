@@ -1,0 +1,557 @@
+diff --git a/sensor_fusion/src/fusion.rs b/sensor_fusion/src/fusion.rs
+index ee0783f..22956a7 100644
+--- a/sensor_fusion/src/fusion.rs
++++ b/sensor_fusion/src/fusion.rs
+@@ -1240,7 +1240,11 @@ impl SensorFusion {
+                     observation = Some(g);
+                 }
+             }
+-            let corridor = callbacks.corridor(entry.interval.end_s, filter);
++            let corridor = callbacks.corridor_for_aperture(
++                entry.interval.end_s,
++                filter,
++                observation.is_some(),
++            );
+             let report = match filter.step_with_aperture_and_road(
+                 entry.interval,
+                 Observations {
+diff --git a/sensor_fusion/src/navigation/dense.rs b/sensor_fusion/src/navigation/dense.rs
+index 7a55201..120e36d 100644
+--- a/sensor_fusion/src/navigation/dense.rs
++++ b/sensor_fusion/src/navigation/dense.rs
+@@ -189,6 +189,14 @@ impl<'a, const C: usize> DenseConditioner<'a, C> {
+         &self,
+         road: Option<RoadConditioning<'_>>,
+     ) -> Result<DenseCorrection, NumericalError> {
++        let road = road.map(|mut context| {
++            if context.prior.requires_gnss_position()
++                && !self.diagnostics.blocks[MeasurementKind::GnssPosition.index()].accepted
++            {
++                context.observation = None;
++            }
++            context
++        });
+         let mut road_cross = road.map(|r| research_road::forecast_cross(&self.error, r.cross));
+         // Prediction-only epochs have no joint observation covariance to build.
+         if self.rows == 0 {
+diff --git a/sensor_fusion/src/navigation/filter.rs b/sensor_fusion/src/navigation/filter.rs
+index d6e7b1e..b13554c 100644
+--- a/sensor_fusion/src/navigation/filter.rs
++++ b/sensor_fusion/src/navigation/filter.rs
+@@ -390,6 +390,15 @@ impl NavigationFilter {
+         let original_observations = observations;
+         let mut withheld_report = None;
+         let corridor = corridor.filter(|observation| {
++            if observations.gnss.is_none()
++                && self
++                    .road
++                    .as_ref()
++                    .is_some_and(|road| road.prior.requires_gnss_position())
++            {
++                return false;
++            }
++
+             let check = self
+                 .road
+                 .as_ref()
+diff --git a/sensor_fusion/src/research_road.rs b/sensor_fusion/src/research_road.rs
+index 33cbdf3..2ce8ebe 100644
+--- a/sensor_fusion/src/research_road.rs
++++ b/sensor_fusion/src/research_road.rs
+@@ -39,6 +39,7 @@ pub struct MapPrior {
+     /// per admitted sample without treating a static map error as fresh noise.
+     continuous_centerline: bool,
+     lateral_position_only: bool,
++    gnss_position_only: bool,
+ }
+ 
+ impl MapPrior {
+@@ -53,6 +54,7 @@ impl MapPrior {
+             covariance_m2,
+             continuous_centerline: false,
+             lateral_position_only: false,
++            gnss_position_only: false,
+         };
+         prior.validate()?;
+         Ok(prior)
+@@ -76,6 +78,20 @@ impl MapPrior {
+         Ok(prior)
+     }
+ 
++    /// Lateral map factors are allowed only during accepted GNSS position updates.
++    pub fn exact_lateral_at_gnss(
++        patch_id: u64,
++        basis_e: [Vector3<Ecef>; 2],
++    ) -> Result<Self, RoadError> {
++        let mut prior = Self::exact_lateral_position(patch_id, basis_e)?;
++        prior.gnss_position_only = true;
++        Ok(prior)
++    }
++
++    pub(crate) fn requires_gnss_position(&self) -> bool {
++        self.gnss_position_only
++    }
++
+     pub(crate) fn validate(&self) -> Result<(), RoadError> {
+         let [a, b] = self.basis_e;
+         let u = &self.covariance_m2;
+@@ -176,6 +192,14 @@ pub trait RoadCallbacks {
+     ) -> Option<CorridorObservation> {
+         None
+     }
++    fn corridor_for_aperture(
++        &mut self,
++        epoch_s: f64,
++        prior: &NavigationFilter,
++        _gnss_present: bool,
++    ) -> Option<CorridorObservation> {
++        self.corridor(epoch_s, prior)
++    }
+     fn committed(
+         &mut self,
+         _filter: &NavigationFilter,
+diff --git a/sensor_fusion/tests/road_corridor.rs b/sensor_fusion/tests/road_corridor.rs
+index 384fc05..3cae12e 100644
+--- a/sensor_fusion/tests/road_corridor.rs
++++ b/sensor_fusion/tests/road_corridor.rs
+@@ -430,3 +430,56 @@ fn callback_reports_every_actual_aperture_and_eof_without_changing_baseline() {
+         (1..=30).map(|i| i as f64 * 0.01).collect::<Vec<_>>()
+     );
+ }
++
++#[test]
++fn gnss_synchronized_lateral_requires_accepted_position_block() {
++    use sensor_fusion::navigation::estimation::MeasurementKind;
++
++    for case in 0..3 {
++        let mut raw = filter();
++        let mut aided = filter();
++        aided
++            .enable_research_road(MapPrior::exact_lateral_at_gnss(1, prior().basis_e).unwrap())
++            .unwrap();
++        let event = interval(&raw, 0.01);
++        let prediction = Prediction::new(raw.state(), event.input, 0.01).unwrap();
++        let model = prediction.gnss_at(0.005, &Geometry::default()).unwrap();
++        let gnss = GnssObservation {
++            stamp_s: 0.005,
++            position_e: Position::new(
++                model.value[0],
++                model.value[1] + if case == 2 { 1000. } else { 0. },
++                model.value[2],
++            ),
++            velocity_e: Vector3::new(0., 0., 0.),
++            velocity_projection: VelocityProjection::Unavailable,
++            covariance: MeasurementCovariance::diagonal(Vector::from_array([1.; 6])).unwrap(),
++        };
++        let observations = Observations {
++            gnss: (case != 0).then_some(gnss),
++            ..Observations::default()
++        };
++        let road = CorridorObservation {
++            half_width_m: 0.,
++            local_variance_m2: 1.,
++            ..observation(event.end_s, 1)
++        };
++        let report = aided
++            .step_with_road(event, observations, Some(road))
++            .unwrap();
++        raw.step(event, observations).unwrap();
++        let accepted = report.diagnostics.blocks[MeasurementKind::GnssPosition.index()].accepted;
++        assert_eq!(accepted, case == 1);
++        assert_eq!(
++            aided
++                .research_road_report()
++                .is_some_and(|report| report.applied()),
++            accepted
++        );
++        if !accepted {
++            same_navigation(&raw, &aided);
++        } else {
++            assert!(aided.state().x_e[1] > raw.state().x_e[1]);
++        }
++    }
++}
+diff --git a/tools/src/visualizer/pipeline/generic.rs b/tools/src/visualizer/pipeline/generic.rs
+index 372f5dd..2905bdc 100644
+--- a/tools/src/visualizer/pipeline/generic.rs
++++ b/tools/src/visualizer/pipeline/generic.rs
+@@ -581,7 +581,13 @@ fn build_generic_replay_plot_data_impl(
+     let seed_q_cs = navigation_mount_seed_q_cs.or_else(|| ctx.reference_mount_seed_q_cs());
+     let mut fusion = ctx.filter_cfg.create_filter(seed_q_cs)?;
+     let mut road_recorder = (replay.capture_navigation || replay.road_map.is_some()).then(|| {
+-        crate::visualizer::road_replay::NavigationRecorder::new(replay.road_map.is_some())
++        crate::visualizer::road_replay::NavigationRecorder::new(
++            replay.road_map.is_some(),
++            replay
++                .road_benchmark
++                .as_ref()
++                .is_some_and(|config| config.gnss_synchronized_lateral),
++        )
+     });
+ 
+     let ref_gnss = replay.gnss.first().copied();
+diff --git a/tools/src/visualizer/road_benchmark.rs b/tools/src/visualizer/road_benchmark.rs
+index 6820a46..fe6e359 100644
+--- a/tools/src/visualizer/road_benchmark.rs
++++ b/tools/src/visualizer/road_benchmark.rs
+@@ -35,6 +35,8 @@ pub struct RoadBenchmark {
+     pub continuous_centerline: bool,
+     #[serde(default)]
+     pub lateral_position_only: bool,
++    #[serde(default)]
++    pub gnss_synchronized_lateral: bool,
+ }
+ 
+ #[derive(Clone, Debug, Deserialize, Serialize)]
+@@ -102,6 +104,10 @@ impl RoadBenchmark {
+             !self.lateral_position_only || self.continuous_centerline,
+             "lateral position only requires continuous centerline"
+         );
++        ensure!(
++            !self.gnss_synchronized_lateral || self.lateral_position_only,
++            "GNSS-synchronized road updates require lateral position only"
++        );
+         if self.continuous_centerline {
+             ensure!(
+                 self.road_update_half_width_m == Some(0.) && graph.is_some(),
+diff --git a/tools/src/visualizer/road_replay.rs b/tools/src/visualizer/road_replay.rs
+index 97f4a97..865c978 100644
+--- a/tools/src/visualizer/road_replay.rs
++++ b/tools/src/visualizer/road_replay.rs
+@@ -10,7 +10,7 @@ use super::road_map::{
+ use crate::datasets::generic_replay::{fusion_gnss_sample, fusion_imu_sample};
+ use crate::eval::replay::ReplayEvent;
+ use anyhow::{Context, Result, bail, ensure};
+-use sensor_fusion::navigation::{NavigationFilter, StepReport};
++use sensor_fusion::navigation::{NavigationFilter, StepReport, estimation::MeasurementKind};
+ use sensor_fusion::research_road::{CorridorObservation, CorridorReport, MapPrior, RoadCallbacks};
+ use serde::{Deserialize, Serialize};
+ use stack_algebra::Matrix;
+@@ -33,23 +33,35 @@ pub struct NavigationRecorder {
+     pub epochs: Vec<RawEpoch>,
+     pub published_at_s: Option<f64>,
+     inspect_map: bool,
++    include_gnss_epochs: bool,
+     next_map_epoch: f64,
+     error: Option<String>,
+ }
+ impl NavigationRecorder {
+-    pub fn new(inspect_map: bool) -> Self {
++    pub fn new(inspect_map: bool, include_gnss_epochs: bool) -> Self {
+         Self {
+             inspect_map,
++            include_gnss_epochs,
+             next_map_epoch: f64::NEG_INFINITY,
+             ..Self::default()
+         }
+     }
+ }
+ impl RoadCallbacks for NavigationRecorder {
+-    fn committed(&mut self, filter: &NavigationFilter, _: &StepReport, _: Option<CorridorReport>) {
++    fn committed(
++        &mut self,
++        filter: &NavigationFilter,
++        report: &StepReport,
++        _: Option<CorridorReport>,
++    ) {
++        let periodic = filter.epoch_s() + 1e-9 >= self.next_map_epoch;
++        let gnss = report.timing_rejected
++            || report.diagnostics.blocks[MeasurementKind::GnssPosition.index()].present;
+         let position_covariance_e =
+-            if self.inspect_map && filter.epoch_s() + 1e-9 >= self.next_map_epoch {
+-                self.next_map_epoch = filter.epoch_s() + ASSOCIATION_PERIOD_S;
++            if self.inspect_map && (periodic || (self.include_gnss_epochs && gnss)) {
++                if periodic {
++                    self.next_map_epoch = filter.epoch_s() + ASSOCIATION_PERIOD_S;
++                }
+                 match filter.research_current_covariance() {
+                     Ok(covariance) => {
+                         let p = covariance.to_covariance();
+@@ -102,6 +114,8 @@ pub struct RoadAssociationSample {
+     #[serde(flatten)]
+     pub association: RoadAssociation,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub source_shadow_epoch_s: Option<f64>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub published_at_s: Option<f64>,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub requested_at_s: Option<f64>,
+@@ -114,6 +128,8 @@ pub struct RoadAssociationSample {
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub assisted_published_at_s: Option<f64>,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub assisted_gnss_position_accepted: Option<bool>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub assisted_position_enu_m: Option<[f64; 2]>,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub assisted_position_covariance_enu_m2: Option<[[f64; 2]; 2]>,
+@@ -184,6 +200,8 @@ pub struct RoadFailure {
+ #[derive(Default)]
+ struct AssistedResult {
+     epochs: Vec<(f64, [f64; 23], Option<f64>)>,
++    gnss_position_epochs: Vec<f64>,
++    additional_associations: Vec<RoadAssociationSample>,
+     failure: Option<RoadFailure>,
+ }
+ 
+@@ -243,7 +261,7 @@ pub fn evaluate_roads(
+         settings: serde_json::json!({"navigation":cfg,"gnss_outages":outages,
+             "measurement_note":"Reference agreement, not independently established absolute accuracy",
+             "map_association":"Causal map-free shadow only; relative geometric support is not a calibrated probability",
+-            "map_local_residual_variance_m2":if replay.road_benchmark.as_ref().is_some_and(|c| c.continuous_centerline) {0.01} else {1.0},
++            "map_local_residual_variance_m2":if replay.road_benchmark.as_ref().is_some_and(|c| c.continuous_centerline && !c.gnss_synchronized_lateral) {0.01} else {1.0},
+             "map_independent_spatial_cell_m":if replay.road_benchmark.as_ref().is_some_and(|c| c.continuous_centerline) {None} else {Some(10.0)}}),
+         map: replay.road_map.as_ref().map(|g| {
+             serde_json::json!({
+@@ -283,6 +301,18 @@ pub fn evaluate_roads(
+     } else {
+         AssistedResult::default()
+     };
++    if replay
++        .road_benchmark
++        .as_ref()
++        .is_some_and(|config| config.gnss_synchronized_lateral)
++    {
++        output.settings["assisted_accepted_gnss_position_epochs_s"] =
++            serde_json::json!(assisted.gnss_position_epochs);
++    }
++    output.associations.extend(assisted.additional_associations);
++    output
++        .associations
++        .sort_by(|a, b| a.association.epoch_s.total_cmp(&b.association.epoch_s));
+     output.assisted_failure = assisted.failure;
+     score_epochs(&mut output, recorder.epochs, &assisted.epochs, replay);
+     for sample in &output.associations {
+@@ -506,12 +536,14 @@ fn build_associations(
+             });
+         output.associations.push(RoadAssociationSample {
+             association,
++            source_shadow_epoch_s: None,
+             published_at_s: raw.published_at_s,
+             requested_at_s: None,
+             withheld_reason: None,
+             known_road,
+             barefoot: barefoot_selection,
+             assisted_published_at_s: None,
++            assisted_gnss_position_accepted: None,
+             assisted_position_enu_m: None,
+             assisted_position_covariance_enu_m2: None,
+             assisted_covariance_error: None,
+@@ -564,13 +596,19 @@ fn run_assisted(
+         .road_benchmark
+         .as_ref()
+         .is_some_and(|config| config.continuous_centerline);
++    let gnss_synchronized_lateral = replay
++        .road_benchmark
++        .as_ref()
++        .is_some_and(|config| config.gnss_synchronized_lateral);
+     let setup = (|| -> Result<_> {
+         let mut fusion = cfg.create_filter(seed)?;
+         let basis = graph
+             .enu_basis_ecef()
+             .map(|a| Vector3::new(a[0] as f32, a[1] as f32, a[2] as f32));
+         let variance = graph.map_horizontal_sigma_m.powi(2) as f32;
+-        let prior = if replay
++        let prior = if gnss_synchronized_lateral {
++            MapPrior::exact_lateral_at_gnss(1, basis)
++        } else if replay
+             .road_benchmark
+             .as_ref()
+             .is_some_and(|config| config.lateral_position_only)
+@@ -596,6 +634,8 @@ fn run_assisted(
+         Err(error) => {
+             return AssistedResult {
+                 epochs: Vec::new(),
++                gnss_position_epochs: Vec::new(),
++                additional_associations: Vec::new(),
+                 failure: Some(RoadFailure {
+                     epoch_s: None,
+                     stage: "setup".into(),
+@@ -608,12 +648,15 @@ fn run_assisted(
+         graph,
+         associations,
+         epochs: Vec::new(),
++        gnss_position_epochs: Vec::new(),
++        additional_associations: Vec::new(),
+         published_at_s: None,
+         assist_from_s: replay
+             .road_benchmark
+             .as_ref()
+             .and_then(|config| config.assist_from_s),
+         continuous_centerline,
++        gnss_synchronized_lateral,
+         road_update_half_width_m: replay
+             .road_benchmark
+             .as_ref()
+@@ -651,6 +694,8 @@ fn run_assisted(
+     if let Err(error) = input_result {
+         return AssistedResult {
+             epochs: callbacks.epochs,
++            gnss_position_epochs: callbacks.gnss_position_epochs,
++            additional_associations: callbacks.additional_associations,
+             failure: Some(RoadFailure {
+                 epoch_s: epoch,
+                 stage: "input".into(),
+@@ -670,6 +715,8 @@ fn run_assisted(
+     }
+     AssistedResult {
+         epochs: callbacks.epochs,
++        gnss_position_epochs: callbacks.gnss_position_epochs,
++        additional_associations: callbacks.additional_associations,
+         failure,
+     }
+ }
+@@ -678,20 +725,66 @@ struct AssistedReplay<'a> {
+     graph: Arc<RoadGraph>,
+     associations: &'a mut [RoadAssociationSample],
+     epochs: Vec<(f64, [f64; 23], Option<f64>)>,
++    gnss_position_epochs: Vec<f64>,
++    additional_associations: Vec<RoadAssociationSample>,
+     published_at_s: Option<f64>,
+     assist_from_s: Option<f64>,
+     road_update_half_width_m: Option<f32>,
+     continuous_centerline: bool,
++    gnss_synchronized_lateral: bool,
+ }
+ impl RoadCallbacks for AssistedReplay<'_> {
++    fn corridor_for_aperture(
++        &mut self,
++        epoch_s: f64,
++        prior: &NavigationFilter,
++        gnss_present: bool,
++    ) -> Option<CorridorObservation> {
++        if self.gnss_synchronized_lateral && !gnss_present {
++            None
++        } else {
++            self.corridor(epoch_s, prior)
++        }
++    }
++
+     fn corridor(&mut self, epoch_s: f64, _prior: &NavigationFilter) -> Option<CorridorObservation> {
+-        // Only the shadow sample with this exact consumed aperture end is used.
+-        // Precomputing the forward-only shadow does not expose future samples.
+-        let index = self
++        let sample = match self
+             .associations
+             .binary_search_by(|sample| sample.association.epoch_s.total_cmp(&epoch_s))
+-            .ok()?;
+-        let sample = &mut self.associations[index];
++        {
++            Ok(index) => &mut self.associations[index],
++            Err(index) if self.gnss_synchronized_lateral => {
++                // The aided GNSS delay estimate can select a different IMU
++                // aperture. Use the newest causal road geometry, at most two
++                // association periods old, and record the actual request epoch.
++                let requested_at_s = self.published_at_s?;
++                let source = self.associations[..index]
++                    .iter()
++                    .rev()
++                    .take_while(|sample| {
++                        epoch_s - sample.association.epoch_s <= 2. * ASSOCIATION_PERIOD_S
++                    })
++                    .find(|sample| {
++                        sample
++                            .published_at_s
++                            .is_some_and(|published| published <= requested_at_s)
++                    })?;
++                let mut sample = source.clone();
++                sample.source_shadow_epoch_s = Some(source.association.epoch_s);
++                sample.association.epoch_s = epoch_s;
++                sample.requested_at_s = None;
++                sample.withheld_reason = None;
++                sample.assisted_published_at_s = None;
++                sample.assisted_gnss_position_accepted = None;
++                sample.assisted_position_enu_m = None;
++                sample.assisted_position_covariance_enu_m2 = None;
++                sample.assisted_covariance_error = None;
++                sample.update = None;
++                self.additional_associations.push(sample);
++                self.additional_associations.last_mut().unwrap()
++            }
++            Err(_) => return None,
++        };
+         if let Some(requested_at_s) = self.published_at_s {
+             sample.requested_at_s = Some(requested_at_s);
+             if sample
+@@ -741,7 +834,7 @@ impl RoadCallbacks for AssistedReplay<'_> {
+             half_width_m: self
+                 .road_update_half_width_m
+                 .unwrap_or(candidate.half_width_m as f32),
+-            local_variance_m2: if self.continuous_centerline {
++            local_variance_m2: if self.continuous_centerline && !self.gnss_synchronized_lateral {
+                 0.01
+             } else {
+                 1.0
+@@ -751,7 +844,7 @@ impl RoadCallbacks for AssistedReplay<'_> {
+     fn committed(
+         &mut self,
+         filter: &NavigationFilter,
+-        _: &StepReport,
++        report: &StepReport,
+         road: Option<CorridorReport>,
+     ) {
+         self.epochs.push((
+@@ -759,13 +852,26 @@ impl RoadCallbacks for AssistedReplay<'_> {
+             filter.state().to_array(),
+             self.published_at_s,
+         ));
+-        if self.published_at_s.is_some() {
+-            if let Ok(index) = self
+-                .associations
+-                .binary_search_by(|sample| sample.association.epoch_s.total_cmp(&filter.epoch_s()))
+-            {
+-                let sample = &mut self.associations[index];
++        if self.gnss_synchronized_lateral
++            && report.diagnostics.blocks[MeasurementKind::GnssPosition.index()].accepted
++        {
++            self.gnss_position_epochs.push(filter.epoch_s());
++        }
++        let sample = match self
++            .associations
++            .binary_search_by(|sample| sample.association.epoch_s.total_cmp(&filter.epoch_s()))
++        {
++            Ok(index) => Some(&mut self.associations[index]),
++            Err(_) => self
++                .additional_associations
++                .last_mut()
++                .filter(|sample| sample.association.epoch_s == filter.epoch_s()),
++        };
++        if let Some(sample) = sample {
++            if self.published_at_s.is_some() {
+                 sample.assisted_published_at_s = self.published_at_s;
++                sample.assisted_gnss_position_accepted =
++                    Some(report.diagnostics.blocks[MeasurementKind::GnssPosition.index()].accepted);
+                 let state = filter.state().to_array();
+                 sample.assisted_position_enu_m =
+                     Some(self.graph.ecef_to_en([state[0], state[1], state[2]]));
+@@ -786,13 +892,8 @@ impl RoadCallbacks for AssistedReplay<'_> {
+                     Err(error) => sample.assisted_covariance_error = Some(format!("{error:?}")),
+                 }
+             }
+-        }
+-        if let Some(road) = road {
+-            if let Ok(index) = self
+-                .associations
+-                .binary_search_by(|sample| sample.association.epoch_s.total_cmp(&road.epoch_s))
+-            {
+-                self.associations[index].update = Some(RoadUpdate {
++            if let Some(road) = road {
++                sample.update = Some(RoadUpdate {
+                     status: format!("{:?}", road.status),
+                     prior_cross_track_m: road.prior_cross_track_m,
+                     innovation_variance_m2: road.innovation_variance_m2,
+@@ -1207,12 +1308,14 @@ mod tests {
+                         selected_edge_id: Some("test".into()),
+                         ..RoadAssociation::default()
+                     },
++                    source_shadow_epoch_s: None,
+                     published_at_s: None,
+                     requested_at_s: None,
+                     withheld_reason: None,
+                     known_road: None,
+                     barefoot: None,
+                     assisted_published_at_s: None,
++                    assisted_gnss_position_accepted: None,
+                     assisted_position_enu_m: None,
+                     assisted_position_covariance_enu_m2: None,
+                     assisted_covariance_error: None,

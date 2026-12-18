@@ -1,0 +1,113 @@
+diff --git a/tools/src/visualizer/ui/outage_comparison.rs b/tools/src/visualizer/ui/outage_comparison.rs
+index b312664..e50e6da 100644
+--- a/tools/src/visualizer/ui/outage_comparison.rs
++++ b/tools/src/visualizer/ui/outage_comparison.rs
+@@ -22,6 +22,8 @@ struct Case {
+     #[serde(default)]
+     dataset: String,
+     mask: Option<[f64; 2]>,
++    #[serde(default)]
++    focus: Option<[f64; 2]>,
+     traces: Vec<Track>,
+     roads: Vec<RoadGeometry>,
+     metrics: Vec<Metric>,
+@@ -33,6 +35,8 @@ impl Case {
+         let name = self.dataset.replace("-nominal", "");
+         if let Some(mask) = self.mask {
+             format!("{name} · {:.0}s mask", mask[1] - mask[0])
++        } else if let Some(focus) = self.focus {
++            format!("{name} · {:.0}–{:.0}s detail", focus[0], focus[1])
+         } else {
+             format!("{name} · full recording")
+         }
+@@ -53,6 +57,8 @@ struct Metric {
+     partial: bool,
+     #[serde(default)]
+     mask_metrics: Option<serde_json::Value>,
++    #[serde(default)]
++    focus_rmse_m: Option<f64>,
+ }
+ 
+ struct ComparisonApp {
+@@ -114,7 +120,10 @@ impl ComparisonApp {
+         }
+         self.cursors.sort_by(|a, b| a.t_s.total_cmp(&b.t_s));
+         self.fit = true;
+-        self.fit_mask = false;
++        self.fit_mask = case.focus.is_some();
++        if let Some(focus) = case.focus {
++            self.cursor = (focus[0] + focus[1]) / 2.;
++        }
+     }
+ }
+ 
+@@ -138,8 +147,17 @@ impl eframe::App for ComparisonApp {
+                     self.fit = true;
+                     self.fit_mask = false;
+                 }
+-                if self.cases[self.selected].mask.is_some()
+-                    && ui.button("Fit GNSS outage").clicked()
++                if self.cases[self.selected]
++                    .focus
++                    .or(self.cases[self.selected].mask)
++                    .is_some()
++                    && ui
++                        .button(if self.cases[self.selected].focus.is_some() {
++                            "Fit inspection interval"
++                        } else {
++                            "Fit GNSS outage"
++                        })
++                        .clicked()
+                 {
+                     self.fit = true;
+                     self.fit_mask = true;
+@@ -188,6 +206,12 @@ impl eframe::App for ComparisonApp {
+                     mask[0], mask[1]
+                 ));
+             }
++            if let Some(focus) = case.focus {
++                ui.label(format!(
++                    "Inspection {:.0}–{:.0} s · GNSS active · full recording",
++                    focus[0], focus[1]
++                ));
++            }
+             let fmt = |v: Option<f64>| v.map_or("—".into(), |v| format!("{v:.2}"));
+             egui::Grid::new("outage_metrics")
+                 .striped(true)
+@@ -203,6 +227,8 @@ impl eframe::App for ComparisonApp {
+                     }
+                     if case.mask.is_some() {
+                         ui.label("Outage RMSE (m)");
++                    } else if case.focus.is_some() {
++                        ui.label("Interval RMSE (m)");
+                     }
+                     ui.end_row();
+                     for (i, metric) in case.metrics.iter().enumerate() {
+@@ -237,6 +263,8 @@ impl eframe::App for ComparisonApp {
+                                 .as_ref()
+                                 .and_then(|w| w["reference_errors_m"][key]["rmse"].as_f64());
+                             ui.monospace(fmt(rmse));
++                        } else if case.focus.is_some() {
++                            ui.monospace(fmt(metric.focus_rmse_m));
+                         }
+                         ui.end_row();
+                     }
+@@ -264,7 +292,8 @@ impl eframe::App for ComparisonApp {
+             let all: Vec<_> = self.traces.iter().collect();
+             if !ctx.will_discard() && self.fit {
+                 let focus: Vec<Trace> = if self.fit_mask {
+-                    case.mask
++                    case.focus
++                        .or(case.mask)
+                         .map(|mask| {
+                             case.traces
+                                 .iter()
+@@ -313,7 +342,7 @@ impl eframe::App for ComparisonApp {
+                 map_color: None,
+                 show_heading: false,
+                 cursor_t_s: Some(self.cursor),
+-                selected_range: case.mask,
++                selected_range: case.focus.or(case.mask),
+             };
+             let response = ui.add_sized(
+                 size,

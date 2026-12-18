@@ -1,0 +1,401 @@
+{
+  "complete": true,
+  "dataset": "covered-parking-urban-drive-gnss-outage-001",
+  "focus_s": [
+    540,
+    650
+  ],
+  "assist_from_s": 540.0,
+  "gnss_masks_s": [],
+  "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+  "patch_sha256": "aae5c07172f009d6b22b05adb8ce2c1dea700abb8c904c11eed30bcb03245ed9",
+  "binary_sha256": "1060f8aef6a9f048b9e53af235909c1444483f844c100fbe93910a4ea5fc37fb",
+  "jar_sha256": "4ee6eb6d24fe08909514fd6b7b5de8e72530cdf7adf2d38a2256735481f77fe7",
+  "runner_sha256": "a0a434ad4727947f606ba6230ff10bf9677fd4f98d50fdfa9ee50d5cf967baa0",
+  "prior_zero_width_nearest_line": {
+    "Reference path": {
+      "samples": 1094,
+      "rms_m": 7.113816405408257,
+      "reference_rms_m": 0.0
+    },
+    "Navigation baseline": {
+      "samples": 1094,
+      "rms_m": 7.143646676825269,
+      "reference_rms_m": 0.313079940393476
+    },
+    "Road-aided native": {
+      "samples": 1094,
+      "rms_m": 6.590123896799416,
+      "reference_rms_m": 0.617491411963165
+    },
+    "Barefoot aided": {
+      "samples": 1094,
+      "rms_m": 6.588628564116845,
+      "reference_rms_m": 0.6185758162118802
+    }
+  },
+  "arms": {
+    "native": {
+      "command": {
+        "full_json_sha256": "fc92ebde281279345818c8f100c5348e12de8ba9a7479239604e1a652a1c00e8"
+      },
+      "failures": [
+        "assisted_failure: {'epoch_s': 1375.6151847945453, 'stage': 'input', 'reason': 'map-aided replay rejected input: ObservationTooLate'}"
+      ],
+      "complete": false,
+      "baseline_bits_sha256": "47997806c68c1d8515be5bc181f949cf8afb251588da53809b3ef5cda1a81f72",
+      "metric": {
+        "rmse_m": 103.53408904414384,
+        "endpoint_m": 2.6154187392037693,
+        "reference_pairs": 124423,
+        "epochs": 124781,
+        "partial": true,
+        "applied": 3343,
+        "last_publication_s": 1375.605135153532
+      },
+      "focus_metrics": {
+        "window_s": [
+          540,
+          650
+        ],
+        "scoring_clock": "publication time; reference evaluated at physical state epoch",
+        "navigation_epochs": 10945,
+        "shadow_association_epochs": 1094,
+        "aided_covariance_epochs": 1094,
+        "request_epochs": 1094,
+        "baseline_reference_epochs": 10945,
+        "paired_reference_epochs": 10945,
+        "missing_assisted_epochs": 0,
+        "published_state_age_s": {
+          "minimum": 0.10049641072748727,
+          "maximum": 0.10049641084674477,
+          "mean": 0.10049641074786833
+        },
+        "paired_endpoint_time": {
+          "epoch_s": 649.8904042201042,
+          "baseline_published_at_s": 649.9909006308318,
+          "assisted_published_at_s": 649.9909006308318
+        },
+        "reference_errors_m": {
+          "baseline": {
+            "count": 10945,
+            "rmse": 0.3110979558929339,
+            "p95": 0.6595595617627261,
+            "max": 0.8193685680274994
+          },
+          "paired_baseline": {
+            "count": 10945,
+            "rmse": 0.3110979558929339,
+            "p95": 0.6595595617627261,
+            "max": 0.8193685680274994
+          },
+          "assisted": {
+            "count": 10945,
+            "rmse": 205.32067975160322,
+            "p95": 340.3777218016272,
+            "max": 364.0302149205533
+          },
+          "paired_endpoint_baseline_m": 0.24667470693056567,
+          "paired_endpoint_assisted_m": 183.94127870413965
+        },
+        "actual_applied_factors": 181,
+        "update_statuses": {
+          "no_update": 11,
+          "Applied": 181,
+          "OutsideSegmentSupport": 902
+        },
+        "withholding": {
+          "aiding disabled before assist_from_s": 1,
+          "no supported connected road; correction withheld": 5,
+          "ambiguous roads; correction withheld": 5
+        },
+        "known_road_admission": {},
+        "horizontal_coverage_diagnostic": {
+          "baseline": {
+            "samples": 1094,
+            "missing": 0,
+            "missing_reference": 0,
+            "unpublished_estimator": 0,
+            "missing_estimator_covariance": 0,
+            "explicit_covariance_errors": 0,
+            "fraction_in_gaussian_95pct_ellipse": 1.0,
+            "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+          },
+          "assisted": {
+            "samples": 1094,
+            "missing": 0,
+            "missing_reference": 0,
+            "unpublished_estimator": 0,
+            "missing_estimator_covariance": 0,
+            "explicit_covariance_errors": 0,
+            "fraction_in_gaussian_95pct_ellipse": 0.0009140767824497258,
+            "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+          }
+        },
+        "kinematic_errors": {
+          "baseline": {
+            "along_track_m": {
+              "count": 10945,
+              "rmse": 0.2795017096821822,
+              "p95": 0.6536538676059467,
+              "max": 0.8193862332104569
+            },
+            "cross_track_m": {
+              "count": 10945,
+              "rmse": 0.13688898118083095,
+              "p95": 0.2945456731135024,
+              "max": 0.493053682266714
+            },
+            "velocity_heading_deg": {
+              "count": 10945,
+              "rmse": 0.9483222617751226,
+              "p95": 2.0183592598242717,
+              "max": 5.308749155729896
+            },
+            "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+          },
+          "assisted": {
+            "along_track_m": {
+              "count": 10945,
+              "rmse": 204.34812787029122,
+              "p95": 340.27924671356465,
+              "max": 363.99942476924815
+            },
+            "cross_track_m": {
+              "count": 10945,
+              "rmse": 19.96692309034466,
+              "p95": 47.77960353665952,
+              "max": 53.731306073075125
+            },
+            "velocity_heading_deg": {
+              "count": 10945,
+              "rmse": 2.1193780233199946,
+              "p95": 4.093480656956363,
+              "max": 11.876700561431235
+            },
+            "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+          }
+        }
+      },
+      "focus_lateral_diagnostics": {
+        "paired_finite_selected_segments": 183,
+        "baseline_centerline_offset_m": {
+          "count": 183,
+          "rmse": 6.680862795918403,
+          "p95": 8.63789627610928,
+          "max": 8.731826077562744
+        },
+        "aided_centerline_offset_m": {
+          "count": 183,
+          "rmse": 0.5135298965687906,
+          "p95": 0.8672770589401675,
+          "max": 3.7990837096063164
+        },
+        "applied_step_count": 181,
+        "applied_step_median_m": 0.041683123,
+        "applied_step_max_m": 3.556984
+      },
+      "focus_eligible": true,
+      "focus_rows_sha256": "42031183d1525049a796061e3d174deb66b05ffb1e1ba45c5f4a6f592de12071"
+    },
+    "barefoot": {
+      "command": {
+        "command": [
+          "/private/tmp/navigation-latch/target/release/visualizer",
+          "--generic-replay-dir",
+          "/private/tmp/navigation-latch/focus/inputs",
+          "--profile-only",
+          "--export-run",
+          "/private/tmp/navigation-latch/focus/barefoot",
+          "--road-benchmark",
+          "/private/tmp/navigation-latch/focus/barefoot.benchmark.json",
+          "--road-map",
+          "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+          "--road-mode",
+          "assist"
+        ],
+        "returncode": 0,
+        "wall_seconds": 15.97901362500852,
+        "log": "barefoot.log",
+        "full_json_sha256": "b5ae72c3d6ec2b1ac0e41550f19bc2fb028a3267c08ccade17eaa5a1a052762f"
+      },
+      "failures": [],
+      "complete": true,
+      "baseline_bits_sha256": "47997806c68c1d8515be5bc181f949cf8afb251588da53809b3ef5cda1a81f72",
+      "metric": {
+        "rmse_m": 173.25190984342208,
+        "endpoint_m": 738.8202610162814,
+        "reference_pairs": 201350,
+        "epochs": 201708,
+        "partial": false,
+        "applied": 5598,
+        "last_publication_s": 2148.6938741134404
+      },
+      "focus_metrics": {
+        "window_s": [
+          540,
+          650
+        ],
+        "scoring_clock": "publication time; reference evaluated at physical state epoch",
+        "navigation_epochs": 10945,
+        "shadow_association_epochs": 1094,
+        "aided_covariance_epochs": 1094,
+        "request_epochs": 1094,
+        "baseline_reference_epochs": 10945,
+        "paired_reference_epochs": 10945,
+        "missing_assisted_epochs": 0,
+        "published_state_age_s": {
+          "minimum": 0.10049641072748727,
+          "maximum": 0.10049641084674477,
+          "mean": 0.10049641074786833
+        },
+        "paired_endpoint_time": {
+          "epoch_s": 649.8904042201042,
+          "baseline_published_at_s": 649.9909006308318,
+          "assisted_published_at_s": 649.9909006308318
+        },
+        "reference_errors_m": {
+          "baseline": {
+            "count": 10945,
+            "rmse": 0.3110979558929339,
+            "p95": 0.6595595617627261,
+            "max": 0.8193685680274994
+          },
+          "paired_baseline": {
+            "count": 10945,
+            "rmse": 0.3110979558929339,
+            "p95": 0.6595595617627261,
+            "max": 0.8193685680274994
+          },
+          "assisted": {
+            "count": 10945,
+            "rmse": 17.600542745951497,
+            "p95": 26.2299165152974,
+            "max": 26.729857537478026
+          },
+          "paired_endpoint_baseline_m": 0.24667470693056567,
+          "paired_endpoint_assisted_m": 6.942694616080563
+        },
+        "actual_applied_factors": 784,
+        "update_statuses": {
+          "no_update": 77,
+          "Applied": 784,
+          "OutsideSegmentSupport": 233
+        },
+        "withholding": {
+          "aiding disabled before assist_from_s": 1,
+          "Barefoot selection failed finite/heading/lateral geometry checks": 76
+        },
+        "known_road_admission": {},
+        "horizontal_coverage_diagnostic": {
+          "baseline": {
+            "samples": 1094,
+            "missing": 0,
+            "missing_reference": 0,
+            "unpublished_estimator": 0,
+            "missing_estimator_covariance": 0,
+            "explicit_covariance_errors": 0,
+            "fraction_in_gaussian_95pct_ellipse": 1.0,
+            "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+          },
+          "assisted": {
+            "samples": 1094,
+            "missing": 0,
+            "missing_reference": 0,
+            "unpublished_estimator": 0,
+            "missing_estimator_covariance": 0,
+            "explicit_covariance_errors": 0,
+            "fraction_in_gaussian_95pct_ellipse": 0.0009140767824497258,
+            "interpretation": "recorded-reference diagnostic; reference uncertainty is not included"
+          }
+        },
+        "kinematic_errors": {
+          "baseline": {
+            "along_track_m": {
+              "count": 10945,
+              "rmse": 0.2795017096821822,
+              "p95": 0.6536538676059467,
+              "max": 0.8193862332104569
+            },
+            "cross_track_m": {
+              "count": 10945,
+              "rmse": 0.13688898118083095,
+              "p95": 0.2945456731135024,
+              "max": 0.493053682266714
+            },
+            "velocity_heading_deg": {
+              "count": 10945,
+              "rmse": 0.9483222617751226,
+              "p95": 2.0183592598242717,
+              "max": 5.308749155729896
+            },
+            "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+          },
+          "assisted": {
+            "along_track_m": {
+              "count": 10945,
+              "rmse": 16.07745428475283,
+              "p95": 25.04914552239033,
+              "max": 26.290042225774265
+            },
+            "cross_track_m": {
+              "count": 10945,
+              "rmse": 7.168609763570198,
+              "p95": 8.865402668271669,
+              "max": 10.531817549788538
+            },
+            "velocity_heading_deg": {
+              "count": 10945,
+              "rmse": 2.1018045682648845,
+              "p95": 3.6702825515467263,
+              "max": 13.24382962571774
+            },
+            "direction": "Interpolated reference velocity in fixed map EN; reference speed >=2 m/s"
+          }
+        }
+      },
+      "focus_lateral_diagnostics": {
+        "paired_finite_selected_segments": 786,
+        "baseline_centerline_offset_m": {
+          "count": 786,
+          "rmse": 7.189434051185353,
+          "p95": 8.497679437522924,
+          "max": 8.891773571983563
+        },
+        "aided_centerline_offset_m": {
+          "count": 786,
+          "rmse": 0.26352649425165225,
+          "p95": 0.3633394994955772,
+          "max": 3.7990837096063164
+        },
+        "applied_step_count": 784,
+        "applied_step_median_m": 0.0130810155,
+        "applied_step_max_m": 6.213255
+      },
+      "focus_eligible": true,
+      "focus_rows_sha256": "39169369330908648b45182331872a7729efad971210cd3ac1f2b3ec0b11d9fa"
+    }
+  },
+  "continuous_nearest_line": {
+    "Reference path": {
+      "samples": 1094,
+      "rms_m": 7.113816405408257,
+      "reference_rms_m": 0.0
+    },
+    "Navigation baseline": {
+      "samples": 1094,
+      "rms_m": 7.143646676825269,
+      "reference_rms_m": 0.313079940393476
+    },
+    "Road-aided native": {
+      "samples": 1094,
+      "rms_m": 13.635690332034095,
+      "reference_rms_m": 205.26272994124383
+    },
+    "Barefoot aided": {
+      "samples": 1094,
+      "rms_m": 0.4143759727288003,
+      "reference_rms_m": 17.601543923172976
+    }
+  }
+}

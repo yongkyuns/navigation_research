@@ -1,0 +1,172 @@
+diff --git a/sensor_fusion/src/research_road.rs b/sensor_fusion/src/research_road.rs
+index 6f50b18..33cbdf3 100644
+--- a/sensor_fusion/src/research_road.rs
++++ b/sensor_fusion/src/research_road.rs
+@@ -38,6 +38,7 @@ pub struct MapPrior {
+     /// Research-only deterministic-road hypothesis: allow a lateral constraint
+     /// per admitted sample without treating a static map error as fresh noise.
+     continuous_centerline: bool,
++    lateral_position_only: bool,
+ }
+ 
+ impl MapPrior {
+@@ -51,6 +52,7 @@ impl MapPrior {
+             basis_e,
+             covariance_m2,
+             continuous_centerline: false,
++            lateral_position_only: false,
+         };
+         prior.validate()?;
+         Ok(prior)
+@@ -64,6 +66,16 @@ impl MapPrior {
+         Ok(prior)
+     }
+ 
++    /// Research arm that restricts the road gain to the lateral position.
++    pub fn exact_lateral_position(
++        patch_id: u64,
++        basis_e: [Vector3<Ecef>; 2],
++    ) -> Result<Self, RoadError> {
++        let mut prior = Self::exact_centerline(patch_id, basis_e)?;
++        prior.lateral_position_only = true;
++        Ok(prior)
++    }
++
+     pub(crate) fn validate(&self) -> Result<(), RoadError> {
+         let [a, b] = self.basis_e;
+         let u = &self.covariance_m2;
+@@ -384,19 +396,33 @@ pub(crate) fn condition_corridor(
+     let mut next_p = *covariance;
+     let mut next_c = *cross;
+     let mut next_delta = *delta;
+-    for i in 0..21 {
+-        if !considered[i] {
+-            next_delta[i] += (a[i] * mean / variance.sqrt()) as f32;
+-            for k in 0..2 {
+-                next_c[(i, k)] = (f64::from(cross[(i, k)]) - scale * a[i] * am[k]) as f32;
++    // Constrain the correction to the road normal in the position subspace.
++    // Arbitrary gain rows require the full Joseph covariance expression,
++    // including the cross terms with states whose means are untouched.
++    let normal_gain = (0..3).map(|i| f64::from(h[i]) * a[i]).sum::<f64>();
++    let gain = Vector::<21, f64>::from_fn(|i, _| {
++        if considered[i] {
++            0.
++        } else if context.prior.lateral_position_only {
++            if i < 3 {
++                f64::from(h[i]) * normal_gain
++            } else {
++                0.
+             }
++        } else {
++            a[i]
++        }
++    });
++    for i in 0..21 {
++        next_delta[i] += (gain[i] * mean / variance.sqrt()) as f32;
++        for k in 0..2 {
++            next_c[(i, k)] = (f64::from(cross[(i, k)]) - scale * gain[i] * am[k]) as f32;
+         }
+         for k in 0..=i {
+-            if !considered[i] || !considered[k] {
+-                let value = (f64::from(covariance[(i, k)]) - scale * a[i] * a[k]) as f32;
+-                next_p[(i, k)] = value;
+-                next_p[(k, i)] = value;
+-            }
++            let correction = gain[i] * a[k] + a[i] * gain[k] - gain[i] * gain[k];
++            let value = (f64::from(covariance[(i, k)]) - scale * correction) as f32;
++            next_p[(i, k)] = value;
++            next_p[(k, i)] = value;
+         }
+     }
+     if !next_delta.iter().all(|x| x.is_finite()) || !joint_covariance_valid(&next_p, &next_c, map) {
+diff --git a/sensor_fusion/src/research_road/tests.rs b/sensor_fusion/src/research_road/tests.rs
+index 46da765..1302543 100644
+--- a/sensor_fusion/src/research_road/tests.rs
++++ b/sensor_fusion/src/research_road/tests.rs
+@@ -423,3 +423,43 @@ fn continuous_exact_centerline_reuses_geometry_and_corrects_large_offset() {
+     assert!((delta[1] + 7. / 1.01).abs() < 1e-5);
+     assert_eq!(cross, initial_cross);
+ }
++
++#[test]
++fn continuous_lateral_position_does_not_correct_correlated_states() {
++    let map = MapPrior::exact_lateral_position(17, prior().basis_e).unwrap();
++    let mut covariance = Matrix::<21, 21>::eye();
++    for index in [0, 2, 3, 6, 10] {
++        covariance[(1, index)] = 0.2;
++        covariance[(index, 1)] = 0.2;
++    }
++    let mut cross = MapCross::zeros();
++    let original_cross = cross;
++    let mut delta = Vector::zeros();
++    let observation = CorridorObservation {
++        half_width_m: 0.,
++        local_variance_m2: 0.01,
++        ..corridor(1., 7)
++    };
++    let report = condition_corridor(
++        RoadConditioning {
++            prior: &map,
++            cross: &original_cross,
++            position_e: Position::new(6_378_137., 10., 0.),
++            observation: Some(observation),
++        },
++        &mut covariance,
++        &mut cross,
++        &mut delta,
++        &[false; 21],
++    )
++    .unwrap();
++    assert!(report.applied());
++    assert!((delta[1] + 7. / 1.01).abs() < 1e-5);
++    for i in 0..21 {
++        if i != 1 {
++            assert_eq!(delta[i], 0.);
++            assert_eq!(covariance[(i, i)], 1.);
++        }
++    }
++    assert_eq!(cross, original_cross);
++}
+diff --git a/tools/src/visualizer/road_benchmark.rs b/tools/src/visualizer/road_benchmark.rs
+index f412c98..6820a46 100644
+--- a/tools/src/visualizer/road_benchmark.rs
++++ b/tools/src/visualizer/road_benchmark.rs
+@@ -33,6 +33,8 @@ pub struct RoadBenchmark {
+     /// Diagnostic only: continuously constrain an admitted road as exact.
+     #[serde(default)]
+     pub continuous_centerline: bool,
++    #[serde(default)]
++    pub lateral_position_only: bool,
+ }
+ 
+ #[derive(Clone, Debug, Deserialize, Serialize)]
+@@ -96,6 +98,10 @@ impl RoadBenchmark {
+             "GNSS arrival delay must be finite and nonnegative"
+         );
+         validate_intervals(&self.gnss_masks_s, "GNSS masks")?;
++        ensure!(
++            !self.lateral_position_only || self.continuous_centerline,
++            "lateral position only requires continuous centerline"
++        );
+         if self.continuous_centerline {
+             ensure!(
+                 self.road_update_half_width_m == Some(0.) && graph.is_some(),
+diff --git a/tools/src/visualizer/road_replay.rs b/tools/src/visualizer/road_replay.rs
+index 10eb618..97f4a97 100644
+--- a/tools/src/visualizer/road_replay.rs
++++ b/tools/src/visualizer/road_replay.rs
+@@ -570,7 +570,13 @@ fn run_assisted(
+             .enu_basis_ecef()
+             .map(|a| Vector3::new(a[0] as f32, a[1] as f32, a[2] as f32));
+         let variance = graph.map_horizontal_sigma_m.powi(2) as f32;
+-        let prior = if continuous_centerline {
++        let prior = if replay
++            .road_benchmark
++            .as_ref()
++            .is_some_and(|config| config.lateral_position_only)
++        {
++            MapPrior::exact_lateral_position(1, basis)
++        } else if continuous_centerline {
+             MapPrior::exact_centerline(1, basis)
+         } else {
+             MapPrior::new(
