@@ -1,0 +1,34 @@
+    Finished `release` profile [optimized] target(s) in 0.12s
+     Running unittests src/lib.rs (/tmp/navigation-relative-offset/target/release/deps/sensor_fusion-f966c0eccf83959a)
+
+running 11 tests
+test research_road::tests::continuous_exact_centerline_reuses_geometry_and_corrects_large_offset ... ok
+test research_road::tests::continuous_schmidt_centerline_reuses_cell_and_retains_shared_uncertainty ... ok
+test research_road::tests::finite_support_requires_a_valid_orthogonal_map_tangent ... ok
+test research_road::tests::zero_width_outlier_is_rejected_without_state_change ... ok
+test research_road::tests::continuous_lateral_position_does_not_correct_correlated_states ... ok
+test research_road::tests::road_relative_anchor_shares_position_uncertainty_and_expires_on_road_change ... ok
+test research_road::tests::corridor_matches_augmented_joseph_with_considered_calibration ... ok
+test research_road::tests::finite_support_uses_sensor_conditioned_mean_and_withholds_endpoint_crossing ... ok
+test research_road::tests::indefinite_joint_prior_and_reused_cells_are_rejected_without_mutation ... ok
+test research_road::tests::interval_quadrature_matches_independent_integration ... ok
+test research_road::tests::shared_map_uncertainty_is_not_reintroduced_as_independent_noise ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 53 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running tests/road_corridor.rs (/tmp/navigation-relative-offset/target/release/deps/road_corridor-a810fc2b65e0197d)
+
+running 9 tests
+test gnss_delay_retry_commits_map_cross_covariance_and_cell_once ... ok
+test gnss_synchronized_lateral_requires_accepted_position_block ... ok
+test schmidt_corridor_at_nhc_preserves_map_uncertainty_and_cell_history ... ok
+test pending_cross_block_uses_the_materialized_batch_transition ... ok
+test finite_support_rejection_and_failed_aperture_preserve_map_history_and_pending_covariance ... ok
+test nhc_synchronized_lateral_requires_accepted_rear_axle_block ... ok
+test callback_reports_every_actual_aperture_and_eof_without_changing_baseline ... ok
+test repeated_queries_do_not_change_information_or_reset_pending_cross_covariance ... ok
+test absent_or_withheld_map_keeps_exact_original_covariance_cadence ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,154 @@
+   Compiling sensor_fusion v0.1.0 (/private/tmp/navigation-anchored-drift/checkout/sensor_fusion)
+    Finished `release` profile [optimized] target(s) in 2.52s
+     Running unittests src/lib.rs (/tmp/navigation-anchored-drift/target/release/deps/sensor_fusion-f966c0eccf83959a)
+
+running 61 tests
+test fusion::turn_qualification_tests::estimator_storage_reuses_alignment_workspace ... ok
+test fusion::stationary_gyro_tests::quiet_gate_integrates_bias_drift_over_disjoint_unequal_means ... ok
+test fusion::stationary_gyro_tests::quiet_gate_retains_correlated_axes_and_exact_directions ... ok
+test fusion::stationary_gyro_tests::incompatible_quiet_gyro_preserves_pending_alignment_at_different_sample_rates ... ok
+test fusion::turn_qualification_tests::coarse_alignment_requires_independent_tilt_and_yaw_readiness ... ok
+test navigation::estimation::tests::gates_remove_whole_physical_blocks_before_joint_conditioning ... ok
+test navigation::estimation::tests::initialization_and_ungated_update_share_the_same_joint_algebra ... ok
+test navigation::dense::tests::sparse_prediction_matches_generic_joint_covariance ... ok
+test navigation::estimation::tests::direct_tilt_observation_updates_other_states_through_prior_covariance ... ok
+test navigation::estimation::tests::considered_coordinates_preserve_mean_and_variance_with_consistent_cross_covariance ... ok
+test navigation::estimation::tests::measurement_labels_do_not_change_ungated_gains ... ok
+test fusion::turn_qualification_tests::full_buffer_retry_counts_turn_aperture_once ... ok
+test navigation::estimation::tests::no_measurements_only_refactors_prediction ... ok
+test navigation::dense::tests::road_cross_covariance_matches_augmented_joint_sensors_interval_and_one_reset ... ok
+test navigation::estimation::tests::dense_blocks_match_correlated_factor_reference ... ok
+test navigation::estimation::tests::public_condition_retains_full_capacity_for_one_measurement_kind ... ok
+test navigation::estimation::tests::physical_row_permutation_does_not_change_joint_conditioning ... ok
+test navigation::estimation::tests::source_rank_bound_rejects_roundoff_innovations_across_physical_blocks ... ok
+test navigation::estimation::tests::simultaneous_ordinary_and_turn_observations_use_full_joint_conditioning ... ok
+test navigation::estimation::tests::tiny_scalar_variance_keeps_finite_gain_when_its_reciprocal_overflows ... ok
+test navigation::estimation::tests::uncorrelated_state_with_zero_direct_sensitivity_remains_unchanged ... ok
+test navigation::filter::tests::batch_keeps_nominal_cadence_and_flushes_before_partial_apertures ... ok
+test navigation::filter::tests::dedicated_forecast_matches_prediction_through_conditioner ... ok
+test navigation::filter::tests::velocity_projection_preserves_ecef_and_selects_observed_rows ... ok
+test navigation::filter::tests::batch_restarts_after_gnss_nhc_and_prediction_commits ... ok
+test navigation::geodetic::tests::geodetic_conversion_roundtrips_near_and_at_poles ... ok
+test navigation::estimation::tests::reset_before_factorization_preserves_all_posterior_cross_covariances ... ok
+test navigation::filter::tests::imu_only_workspace_matches_full_capacity ... ok
+test navigation::initialization::alignment::tests::full_angle_alignment_matches_independent_symbolic_references ... ok
+test navigation::initialization::alignment::tests::orthogonal_compression_preserves_dependent_and_tiny_sources ... ok
+test navigation::initialization::alignment::tests::propagated_sources_match_dense_covariance_with_shared_apertures ... ok
+test navigation::initialization::alignment::tests::partial_boundary_and_remainder_share_the_same_gyro_mean ... ok
+test navigation::initialization::alignment::tests::rebase_keeps_boundary_noise_and_its_baseline_correlation ... ok
+test navigation::initialization::alignment::tests::rebase_retains_original_gravity_position_uncertainty ... ok
+test navigation::initialization::alignment::tests::no_acceleration_does_not_invent_a_heading ... ok
+test navigation::initialization::alignment::tests::future_driving_noise_does_not_change_earlier_gravity_or_clock ... ok
+test navigation::initialization::alignment::tests::end_velocity_noise_is_shared_by_yaw_velocity_and_mounting ... ok
+test navigation::initialization::alignment::tests::manual_mount_is_preserved_without_a_stationary_heading ... ok
+test navigation::initialization::tests::gravity_seed_uses_upward_specific_force_and_external_yaw ... ok
+test navigation::measurement::tests::lever_signs_and_unobservable_directions ... ok
+test navigation::initialization::tests::gravity_refines_sensor_tilt_and_preserves_bias_nuisance_uncertainty ... ok
+test navigation::measurement::tests::selected_constraints_match_full_model_and_leave_inactive_rows_zero ... ok
+test navigation::prediction::tests::compact_gnss_transport_matches_full_matrix_products ... ok
+test navigation::prediction::tests::earth_fixed_sensor_does_not_acquire_relative_rate ... ok
+test navigation::prediction::tests::finite_extreme_gyro_does_not_collapse_equivariant_attitude_derivative ... ok
+test navigation::prediction::tests::gravity_is_effective_and_symmetric ... ok
+test navigation::prediction::tests::jacobian_stores_only_structurally_nonzero_blocks ... ok
+test navigation::prediction::tests::prediction_preserves_calibration_and_uses_the_accepted_endpoint ... ok
+test navigation::prediction::tests::sparse_factor_propagation_matches_full_products ... ok
+test navigation::state::tests::state_coordinates_lift_and_project_are_inverse ... ok
+test research_road::joint::tests::predictive_mixture_reduces_outlier_influence ... ok
+test research_road::joint::tests::anchor_uses_correlated_navigation_moments_and_drift_updates_velocity ... ok
+test research_road::tests::finite_support_requires_a_valid_orthogonal_map_tangent ... ok
+test research_road::tests::finite_support_uses_sensor_conditioned_mean_and_withholds_endpoint_crossing ... ok
+test research_road::tests::corridor_matches_augmented_joseph_with_considered_calibration ... ok
+test navigation::initialization::alignment::tests::remainder_with_correlated_driving_noise_matches_dense_covariance ... ok
+test research_road::tests::indefinite_joint_prior_and_reused_cells_are_rejected_without_mutation ... ok
+test research_road::tests::interval_quadrature_matches_independent_integration ... ok
+test navigation::initialization::alignment::tests::upside_down_unknown_yaw_starts_from_gravity_and_acceleration ... ok
+test research_road::tests::shared_map_uncertainty_is_not_reintroduced_as_independent_noise ... ok
+test navigation::initialization::alignment::tests::turning_start_resolves_nonzero_antenna_and_rear_axle_geometry ... ok
+
+test result: ok. 61 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Compiling sensor_fusion v0.1.0 (/private/tmp/navigation-anchored-drift/checkout/sensor_fusion)
+    Finished `release` profile [optimized] target(s) in 1.30s
+     Running tests/road_corridor.rs (/tmp/navigation-anchored-drift/target/release/deps/road_corridor-a810fc2b65e0197d)
+
+running 6 tests
+test pending_cross_block_uses_the_materialized_batch_transition ... ok
+test gnss_delay_retry_commits_map_cross_covariance_and_cell_once ... ok
+test finite_support_rejection_and_failed_aperture_preserve_map_history_and_pending_covariance ... ok
+test repeated_queries_do_not_change_information_or_reset_pending_cross_covariance ... ok
+test callback_reports_every_actual_aperture_and_eof_without_changing_baseline ... ok
+test absent_or_withheld_map_keeps_exact_original_covariance_cadence ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling sensor_fusion v0.1.0 (/private/tmp/navigation-anchored-drift/checkout/sensor_fusion)
+   Compiling fusion_tools v0.1.0 (/private/tmp/navigation-anchored-drift/checkout/tools)
+    Finished `release` profile [optimized] target(s) in 7.31s
+     Running unittests src/lib.rs (/tmp/navigation-anchored-drift/target/release/deps/fusion_tools-f18dbcdf5377594e)
+
+running 27 tests
+test visualizer::model::tests::road_event_samples_can_carry_hover_trigger_traces ... ok
+test visualizer::road_benchmark::tests::delivery_order_preserves_acquisition_time_and_stops_at_publication_horizon ... ok
+test visualizer::road_benchmark::tests::acquisition_masks_keep_delayed_pre_outage_fixes_and_half_open_endpoints ... ok
+test visualizer::road_map::tests::nonfinite_navigation_input_is_withheld_explicitly ... ok
+test visualizer::road_map::tests::crossing_a_closed_chain_seam_preserves_continuity ... ok
+test visualizer::road_map::tests::same_endpoint_curved_paths_form_a_loop_not_a_reversal ... ok
+test visualizer::road_map::tests::direction_comes_from_ordered_geometry_and_low_speed_is_ambiguous ... ok
+test visualizer::road_map::tests::known_identity_bypasses_query_gates_but_does_not_extend_finite_geometry ... ok
+test visualizer::road_map::tests::finite_road_does_not_extend_past_its_endpoints ... ok
+test visualizer::road_map::tests::resource_limits_withhold_without_selecting_a_truncated_candidate_set ... ok
+test visualizer::road_map::tests::splitting_a_curved_chain_preserves_association_geometry ... ok
+test visualizer::road_benchmark::tests::malformed_experiment_inputs_fail_before_replay ... ok
+test visualizer::road_map::tests::genuine_fork_and_overlapping_levels_remain_ambiguous ... ok
+test visualizer::road_map::tests::wrong_heading_on_nearest_leg_does_not_select_a_distant_leg ... ok
+test visualizer::road_replay::tests::anchored_drift_connection_requires_directed_reachable_progress ... ok
+test visualizer::road_replay::tests::known_road_sidecar_validates_identity_and_source_before_replay ... ok
+test visualizer::road_replay::tests::reference_scoring_never_extrapolates_or_bridges_large_gaps ... ok
+test visualizer::ui::visual_test::render_road_research_workspace ... ignored, requires a native wgpu adapter; writes screenshots for visual inspection
+test visualizer::road_replay::tests::benchmark_rejects_future_reference_mount_and_whole_file_outage_sampling ... ok
+test visualizer::road_replay::tests::csv_export_emits_corridor_status_only_at_update_epoch ... ok
+test visualizer::road_replay::tests::aided_setup_failure_retains_baseline_and_display_reduction_retains_metrics ... ok
+test visualizer::road_replay::tests::assisting_from_outage_start_keeps_the_common_prior_and_reports_all_covariances ... ok
+test visualizer::road_replay::tests::benchmark_no_mask_preserves_published_navigation_and_legacy_export_shape ... ok
+test visualizer::road_replay::tests::benchmark_masks_match_removing_the_same_acquisition_records ... ok
+test visualizer::road_replay::tests::known_road_labels_bypass_association_gates_and_keep_updates_explicit ... ok
+test visualizer::road_replay::tests::benchmark_prefix_is_invariant_across_initialization_and_arbitrary_suffix ... ok
+test visualizer::road_replay::tests::road_shadow_is_identical_and_reference_does_not_control_replay ... ok
+
+test result: ok. 26 passed; 0 failed; 1 ignored; 0 measured; 120 filtered out; finished in 0.04s
+
+   Compiling fusion_tools v0.1.0 (/private/tmp/navigation-anchored-drift/checkout/tools)
+    Finished `release` profile [optimized] target(s) in 6.73s
+     Running unittests src/lib.rs (/tmp/navigation-anchored-drift/target/release/deps/fusion_tools-f18dbcdf5377594e)
+
+running 27 tests
+test visualizer::model::tests::road_event_samples_can_carry_hover_trigger_traces ... ok
+test visualizer::road_benchmark::tests::delivery_order_preserves_acquisition_time_and_stops_at_publication_horizon ... ok
+test visualizer::road_benchmark::tests::acquisition_masks_keep_delayed_pre_outage_fixes_and_half_open_endpoints ... ok
+test visualizer::road_map::tests::nonfinite_navigation_input_is_withheld_explicitly ... ok
+test visualizer::road_map::tests::crossing_a_closed_chain_seam_preserves_continuity ... ok
+test visualizer::road_map::tests::direction_comes_from_ordered_geometry_and_low_speed_is_ambiguous ... ok
+test visualizer::road_map::tests::finite_road_does_not_extend_past_its_endpoints ... ok
+test visualizer::road_map::tests::splitting_a_curved_chain_preserves_association_geometry ... ok
+test visualizer::road_map::tests::same_endpoint_curved_paths_form_a_loop_not_a_reversal ... ok
+test visualizer::road_map::tests::wrong_heading_on_nearest_leg_does_not_select_a_distant_leg ... ok
+test visualizer::road_map::tests::known_identity_bypasses_query_gates_but_does_not_extend_finite_geometry ... ok
+test visualizer::road_map::tests::resource_limits_withhold_without_selecting_a_truncated_candidate_set ... ok
+test visualizer::road_map::tests::genuine_fork_and_overlapping_levels_remain_ambiguous ... ok
+test visualizer::road_benchmark::tests::malformed_experiment_inputs_fail_before_replay ... ok
+test visualizer::road_replay::tests::anchored_drift_connection_requires_directed_reachable_progress ... ok
+test visualizer::road_replay::tests::benchmark_rejects_future_reference_mount_and_whole_file_outage_sampling ... ok
+test visualizer::road_replay::tests::reference_scoring_never_extrapolates_or_bridges_large_gaps ... ok
+test visualizer::ui::visual_test::render_road_research_workspace ... ignored, requires a native wgpu adapter; writes screenshots for visual inspection
+test visualizer::road_replay::tests::known_road_sidecar_validates_identity_and_source_before_replay ... ok
+test visualizer::road_replay::tests::csv_export_emits_corridor_status_only_at_update_epoch ... ok
+test visualizer::road_replay::tests::aided_setup_failure_retains_baseline_and_display_reduction_retains_metrics ... ok
+test visualizer::road_replay::tests::assisting_from_outage_start_keeps_the_common_prior_and_reports_all_covariances ... ok
+test visualizer::road_replay::tests::benchmark_masks_match_removing_the_same_acquisition_records ... ok
+test visualizer::road_replay::tests::benchmark_no_mask_preserves_published_navigation_and_legacy_export_shape ... ok
+test visualizer::road_replay::tests::known_road_labels_bypass_association_gates_and_keep_updates_explicit ... ok
+test visualizer::road_replay::tests::road_shadow_is_identical_and_reference_does_not_control_replay ... ok
+test visualizer::road_replay::tests::benchmark_prefix_is_invariant_across_initialization_and_arbitrary_suffix ... ok
+
+test result: ok. 26 passed; 0 failed; 1 ignored; 0 measured; 120 filtered out; finished in 0.06s
+

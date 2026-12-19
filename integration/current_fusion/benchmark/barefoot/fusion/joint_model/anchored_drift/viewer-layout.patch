@@ -1,0 +1,167 @@
+--- a/tools/src/visualizer/ui/outage_comparison.rs
++++ b/tools/src/visualizer/ui/outage_comparison.rs
+@@ -201,76 +201,96 @@
+                 ));
+             }
+             let fmt = |v: Option<f64>| v.map_or("—".into(), |v| format!("{v:.2}"));
+-            egui::Grid::new("outage_metrics")
+-                .striped(true)
++            let has_drift = case.metrics.iter().any(|m| m.focus_impulse_p99_m.is_some());
++            egui::ScrollArea::horizontal()
++                .id_salt("comparison_metrics_scroll")
+                 .show(ui, |ui| {
+-                    for header in [
+-                        "Estimator",
+-                        if case.centerline_metric {
+-                            "Centerline RMS (m)"
+-                        } else {
+-                            "Full RMSE (m)"
+-                        },
+-                        "Endpoint (m)",
+-                        "Applied factors",
+-                        "At cursor (m)",
+-                    ] {
+-                        ui.label(header);
+-                    }
+-                    if case.mask.is_some() {
+-                        ui.label(if case.centerline_metric {
+-                            "Outage centerline RMS (m)"
+-                        } else {
+-                            "Outage RMSE (m)"
+-                        });
+-                    }
+-                    let has_drift = case.metrics.iter().any(|m| m.focus_impulse_p99_m.is_some());
+-                    if has_drift {
+-                        ui.label("Anchor drift RMS (m)");
+-                        ui.label("Impulse P99 (cm)");
+-                        ui.label("Max impulse (m)");
+-                        ui.label("Max map step (m)");
+-                    }
+-                    ui.end_row();
+-                    let first = case.traces.len() - case.metrics.len();
+-                    for (i, metric) in case.metrics.iter().enumerate() {
+-                        let track = &case.traces[i + first];
+-                        let current = track
+-                            .samples
+-                            .partition_point(|s| s.0 <= self.cursor)
+-                            .checked_sub(1)
+-                            .and_then(|k| track.samples.get(k))
+-                            .filter(|_| track.samples.last().is_some_and(|s| s.0 >= self.cursor))
+-                            .and_then(|s| s.3);
+-                        ui.colored_label(controls_palette.trace_color(&track.name), &track.name);
+-                        ui.monospace(if metric.partial {
+-                            "Incomplete".into()
+-                        } else {
+-                            fmt(metric.rmse_m)
+-                        });
+-                        ui.monospace(if metric.partial {
+-                            "—".into()
+-                        } else {
+-                            fmt(metric.endpoint_m)
++                    egui::Grid::new("outage_metrics")
++                        .striped(true)
++                        .show(ui, |ui| {
++                            for header in [
++                                "Estimator",
++                                if has_drift {
++                                    "Full RMS (m)"
++                                } else if case.centerline_metric {
++                                    "Centerline RMS (m)"
++                                } else {
++                                    "Full RMSE (m)"
++                                },
++                                if has_drift { "End (m)" } else { "Endpoint (m)" },
++                                if has_drift {
++                                    "Factors"
++                                } else {
++                                    "Applied factors"
++                                },
++                                if has_drift {
++                                    "Cursor (m)"
++                                } else {
++                                    "At cursor (m)"
++                                },
++                            ] {
++                                ui.label(header);
++                            }
++                            if case.mask.is_some() {
++                                ui.label(if has_drift {
++                                    "Outage RMS (m)"
++                                } else if case.centerline_metric {
++                                    "Outage centerline RMS (m)"
++                                } else {
++                                    "Outage RMSE (m)"
++                                });
++                            }
++                            if has_drift {
++                                ui.label("Anchor drift RMS (m)");
++                                ui.label("Impulse P99 (cm)");
++                                ui.label("Max impulse (m)");
++                                ui.label("Max map step (m)");
++                            }
++                            ui.end_row();
++                            let first = case.traces.len() - case.metrics.len();
++                            for (i, metric) in case.metrics.iter().enumerate() {
++                                let track = &case.traces[i + first];
++                                let current = track
++                                    .samples
++                                    .partition_point(|s| s.0 <= self.cursor)
++                                    .checked_sub(1)
++                                    .and_then(|k| track.samples.get(k))
++                                    .filter(|_| {
++                                        track.samples.last().is_some_and(|s| s.0 >= self.cursor)
++                                    })
++                                    .and_then(|s| s.3);
++                                ui.colored_label(
++                                    controls_palette.trace_color(&track.name),
++                                    &track.name,
++                                );
++                                ui.monospace(if metric.partial {
++                                    "Incomplete".into()
++                                } else {
++                                    fmt(metric.rmse_m)
++                                });
++                                ui.monospace(if metric.partial {
++                                    "—".into()
++                                } else {
++                                    fmt(metric.endpoint_m)
++                                });
++                                ui.monospace(format!("{}", metric.applied));
++                                ui.monospace(fmt(current));
++                                if case.mask.is_some() {
++                                    let key = if i == 0 { "baseline" } else { "assisted" };
++                                    let rmse = metric.mask_metrics.as_ref().and_then(|w| {
++                                        w["reference_errors_m"][key]["rmse"].as_f64()
++                                    });
++                                    ui.monospace(fmt(rmse));
++                                }
++                                if has_drift {
++                                    ui.monospace(fmt(metric.focus_anchored_drift_rmse_m));
++                                    ui.monospace(fmt(metric.focus_impulse_p99_m.map(|v| v * 100.)));
++                                    ui.monospace(fmt(metric.focus_impulse_max_m));
++                                    ui.monospace(fmt(metric.focus_map_step_max_m));
++                                }
++                                ui.end_row();
++                            }
+                         });
+-                        ui.monospace(format!("{}", metric.applied));
+-                        ui.monospace(fmt(current));
+-                        if case.mask.is_some() {
+-                            let key = if i == 0 { "baseline" } else { "assisted" };
+-                            let rmse = metric
+-                                .mask_metrics
+-                                .as_ref()
+-                                .and_then(|w| w["reference_errors_m"][key]["rmse"].as_f64());
+-                            ui.monospace(fmt(rmse));
+-                        }
+-                        if has_drift {
+-                            ui.monospace(fmt(metric.focus_anchored_drift_rmse_m));
+-                            ui.monospace(fmt(metric.focus_impulse_p99_m.map(|v| v * 100.)));
+-                            ui.monospace(fmt(metric.focus_impulse_max_m));
+-                            ui.monospace(fmt(metric.focus_map_step_max_m));
+-                        }
+-                        ui.end_row();
+-                    }
+                 });
+             let first = case
+                 .traces

@@ -1,0 +1,39 @@
+{
+  "files_sha256": {
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/capture.py": "aa1f640267ed25806476e3d14f90eae7436c1daa4502f0069828a8f08197609f",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/registration.py": "f42c616bf1e254bdce14d480383f47ead12d82ed28af4c9c52a32da0e55309fa",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/run.py": "b889edd0898d16aeaf421693c47a2d07b400c9b4cbcd45f3ee032ff91d216f0a",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/aggregate.py": "6964cc5418745f28d8f1675eca2e97e5c399d49045f016914ccb05697723f00d",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/test_registration.py": "44e8e4412da5082e47db18ea80d3051d20d5b703b4908786accc79b3d66c92b2",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/egui-profile.patch": "cc21adebdd8e7c474290a321fdd7a7cfef2aae6712794a41e6460516c1976918",
+    "integration/current_fusion/benchmark/barefoot/fusion/road-barefoot.patch": "834003af5a652f2609f73987c5d9865ebc4efa7e359d7d578b8e26b705e9ce81",
+    "integration/current_fusion/benchmark/barefoot/fusion/BarefootFusion.java": "17acb66b5795292613c17368e602a940980c156ed6401e38a921f1dba8f6f9a2",
+    "integration/current_fusion/benchmark/barefoot/fusion/map_view/egui-comparison.patch": "38d76a85d3616fe1d7babd07a0214e5bddfc62073a34717a3c1fa53c79fe7e65",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/full_state/evidence/manifest.json": "9408f0b075f7830b177cd96be28c77c6c0ddf62eed5e3e8536b77df7179f4e2a",
+    "integration/current_fusion/maps/road-graph.json": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/evidence/capture-manifest.json": "8cb3131a6c2f1e34e1fa5012b15e508c35e2abfa35b82546f450a32dc38fb80b",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/evidence/summary.json": "d724f8d7a7f5eb9d99d11b230b86f1b27f24246f1f9804eb397f1e6304ab7e03",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/evidence/aggregate.json": "c04ffcbbe0bed8daccb13ee414b8adecc4db7fe868d3801ad099bba4ffdc7f7c",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/evidence/comparison.json.gz": "d59be868145f833ba00a9de77df6ab049c42e09c9e2c89ab7c2dce3d4f8208bc",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/evidence/tests.log": "e1dd768038700888211bfa22a08ff1085ec38ee5d38269344d7f7fae7eb38413",
+    "integration/current_fusion/benchmark/barefoot/fusion/map_residuals/run.py": "06e12367d04460ca39dd6dee027788e48168334cced38fd74831a2738aefee0b",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/fusion/run.py": "291a59ceff194451b66a79ac9ec717cd9466469adccbc8f73049d96ee2ab3f15",
+    "integration/current_fusion/benchmark/barefoot/fusion/nearest_road/evaluate.py": "2739748133ee4fe7d9e669b044f678cf052898a95399b1cd6266f242eb59ab9c",
+    "integration/current_fusion/benchmark/barefoot/fusion/map_view/prepare.py": "3d6602d651d752a55f9dbbbf47eab4ca09a79a525431aa80d04cc359754a9659"
+  },
+  "committed_capture_binary_sha256": "2ba3b83a2f2a8cb2b5b5300f29a2ae68edd046a50e93698beccc9c91428cb950",
+  "viewer_binary_sha256": "faeac7eb61f47993d4aa934fc9e223d640aa9259d9d0c0e5206cab73de11dc05",
+  "uncompressed_comparison_sha256": "d626f78f39d24e69321a81b0869c1ccde61971461e155fb70577be20441797db",
+  "validation": {
+    "full_replays": 9,
+    "navigation_epochs": 1160158,
+    "association_epochs": 116019,
+    "original_association_rows_match_previous_capture": 35335,
+    "independent_baselines_match": true,
+    "registration_tests_passed": 5,
+    "existing_road_tests_passed": 25,
+    "hardware_test_ignored": 1,
+    "native_egui_map_and_plot_verified": true,
+    "automated_corner_picker_interaction": "timed out; selector and final map/plot display visible"
+  }
+}

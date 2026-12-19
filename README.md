@@ -6,6 +6,14 @@ The repository contains the original **planar Python research prototype**, the h
 
 ## Current-filter map POC
 
+[Continuous road-profile aiding](integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/DESIGN.md)
+is the tentative research choice for the current INS/GNSS integration. It uses
+Barefoot road association, finite connected-route registration and a continuous
+2D output displacement. The [full-recording comparison](integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/continuous/README.md)
+shows substantially reduced map-induced jumps with mixed centerline convergence
+during extended gaps. Host replay establishes causal behavior. Embedded timing
+and absolute position accuracy still need independent qualification.
+
 [Current integration](integration/current_fusion/README.md) pins the refactored
 21-error-state filter and reuses its native/browser evaluation tool. All POC
 changes live in this research repository as a checked Git patch against an

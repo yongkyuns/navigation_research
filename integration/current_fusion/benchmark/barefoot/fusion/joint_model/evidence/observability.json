@@ -1,0 +1,1283 @@
+{
+  "source_manifest_sha256": "8f5bb5e77615745182cabea5f09a384d04df76af2c4daf0c50c362ccd263c3ed",
+  "residual_analysis_sha256": "af7be135f00d0d5966d07ad52c1fb3eb8700b1db1db15513ba80110c39ad2967",
+  "analysis_sha256": "4fd4fe2a2ab992cf5929362131848d3851cf65bef4da66c583a9db03d40d313b",
+  "numpy_version": "2.5.5",
+  "rank_tolerance_normalized_singular_value": 1e-10,
+  "analytic_checks": {
+    "straight": {
+      "fixed_map_fixed_lane": {
+        "rows": 12,
+        "columns": 2,
+        "rank": 1,
+        "singular_values": [
+          1.0,
+          0.0
+        ]
+      },
+      "fixed_map_unknown_lane": {
+        "rows": 12,
+        "columns": 3,
+        "rank": 1,
+        "singular_values": [
+          1.4142135623730951,
+          9.36041525538895e-17,
+          0.0
+        ]
+      },
+      "uncertain_map_unknown_lane": {
+        "rows": 12,
+        "columns": 5,
+        "rank": 1,
+        "singular_values": [
+          1.7320508075688776,
+          8.341627358488934e-17,
+          1.2126665113799494e-32,
+          1.0059712875019581e-33,
+          0.0
+        ]
+      },
+      "with_absolute_position_anchor": {
+        "rows": 14,
+        "columns": 5,
+        "rank": 3,
+        "singular_values": [
+          1.6111123658363515,
+          0.2672612419124244,
+          0.21719596567693794,
+          2.901709915493348e-17,
+          2.731831474390644e-19
+        ]
+      },
+      "constant_acceleration_error_shared_map_constant_lane": {
+        "rows": 12,
+        "columns": 9,
+        "rank": 3,
+        "singular_values": [
+          1.814137824270939,
+          0.33579390593965874,
+          0.03888505050870488,
+          8.17009742912872e-17,
+          8.172867972225151e-18,
+          3.8264050419031323e-34,
+          8.963072769803837e-51,
+          4.070957700910879e-67,
+          0.0
+        ]
+      },
+      "constant_acceleration_error_shared_map_linear_lane": {
+        "rows": 12,
+        "columns": 10,
+        "rank": 3,
+        "singular_values": [
+          1.8881711478346261,
+          0.4324080387718497,
+          0.04103038928616497,
+          8.358536454588834e-17,
+          1.7022291991543642e-17,
+          1.4444045432812972e-18,
+          6.635351332082118e-34,
+          6.253017732500435e-46,
+          3.347857868621248e-50,
+          0.0
+        ]
+      }
+    },
+    "two_directions": {
+      "fixed_map_fixed_lane": {
+        "rows": 12,
+        "columns": 2,
+        "rank": 2,
+        "singular_values": [
+          0.7071067811865476,
+          0.7071067811865476
+        ]
+      },
+      "fixed_map_unknown_lane": {
+        "rows": 12,
+        "columns": 3,
+        "rank": 2,
+        "singular_values": [
+          1.2247448713915892,
+          0.7071067811865476,
+          4.132860209465664e-17
+        ]
+      },
+      "uncertain_map_unknown_lane": {
+        "rows": 12,
+        "columns": 5,
+        "rank": 2,
+        "singular_values": [
+          1.4142135623730951,
+          1.0000000000000002,
+          6.035135543982925e-17,
+          2.5138883591026788e-17,
+          5.4015331849661096e-33
+        ]
+      },
+      "with_absolute_position_anchor": {
+        "rows": 14,
+        "columns": 5,
+        "rank": 4,
+        "singular_values": [
+          1.3163254052829048,
+          0.9456969194875791,
+          0.23022100929559505,
+          0.18501017551240886,
+          5.090368016366858e-17
+        ]
+      },
+      "constant_acceleration_error_shared_map_constant_lane": {
+        "rows": 12,
+        "columns": 9,
+        "rank": 6,
+        "singular_values": [
+          1.4878087659166732,
+          1.0787565992654304,
+          0.124833454174626,
+          0.11139313551555853,
+          0.0071063443173911165,
+          0.005709064883863861,
+          8.402878309224146e-17,
+          1.4400939112676026e-17,
+          4.092431019834613e-18
+        ]
+      },
+      "constant_acceleration_error_shared_map_linear_lane": {
+        "rows": 12,
+        "columns": 10,
+        "rank": 6,
+        "singular_values": [
+          1.5861067382013514,
+          1.0924000217837833,
+          0.17537200705185887,
+          0.11804259131579545,
+          0.0071959302348178645,
+          0.006076196161305766,
+          1.0845159054100065e-16,
+          1.8254648348257558e-17,
+          7.740309906269385e-18,
+          1.7898694023707946e-18
+        ]
+      }
+    },
+    "three_directions": {
+      "fixed_map_fixed_lane": {
+        "rows": 12,
+        "columns": 2,
+        "rank": 2,
+        "singular_values": [
+          0.816496580927726,
+          0.5773502691896258
+        ]
+      },
+      "fixed_map_unknown_lane": {
+        "rows": 12,
+        "columns": 3,
+        "rank": 3,
+        "singular_values": [
+          1.2865258953196286,
+          0.5773502691896261,
+          0.10732095479772336
+        ]
+      },
+      "uncertain_map_unknown_lane": {
+        "rows": 12,
+        "columns": 5,
+        "rank": 3,
+        "singular_values": [
+          1.522129100191337,
+          0.816496580927726,
+          0.12828225007398517,
+          4.939505332159777e-17,
+          1.533416527673947e-17
+        ]
+      },
+      "with_absolute_position_anchor": {
+        "rows": 14,
+        "columns": 5,
+        "rank": 5,
+        "singular_values": [
+          1.4166415631036595,
+          0.7806192081633136,
+          0.23576981873210573,
+          0.18300490349611734,
+          0.09469871008003718
+        ]
+      },
+      "constant_acceleration_error_shared_map_constant_lane": {
+        "rows": 12,
+        "columns": 9,
+        "rank": 7,
+        "singular_values": [
+          1.6067995914018907,
+          0.8439295089452699,
+          0.3247492334464316,
+          0.06526825972789196,
+          0.03415864836100256,
+          0.021209168909979707,
+          0.0022459777896016607,
+          6.602405204356017e-17,
+          1.6849557221689695e-17
+        ]
+      },
+      "constant_acceleration_error_shared_map_linear_lane": {
+        "rows": 12,
+        "columns": 10,
+        "rank": 8,
+        "singular_values": [
+          1.697203281118371,
+          0.8534715609388346,
+          0.3708149263392158,
+          0.06831647663082688,
+          0.04576061064125789,
+          0.025817534838474862,
+          0.0022791643941715337,
+          0.0010871188276371563,
+          4.664126315316558e-17,
+          1.4705606044798573e-17
+        ]
+      }
+    },
+    "three_straight_roads_independent_offsets": {
+      "rows": 12,
+      "columns": 2,
+      "rank": 0,
+      "singular_values": [
+        0.0,
+        0.0
+      ]
+    },
+    "shared_offset_information_saturation": [
+      {
+        "epochs": 1,
+        "information": 0.2,
+        "limit": 0.25
+      },
+      {
+        "epochs": 10,
+        "information": 0.24390243902439024,
+        "limit": 0.25
+      },
+      {
+        "epochs": 100,
+        "information": 0.2493765586034916,
+        "limit": 0.25
+      }
+    ],
+    "chart_change_physical_covariance_max_abs_difference": 0.0,
+    "interior_map_jacobian_max_abs_difference": 2.7211621844713818e-11
+  },
+  "recordings": [
+    {
+      "dataset": "urban-short-turn-loop-nominal-001",
+      "late_gnss_exclusions": 0,
+      "full": {
+        "association_epochs": 1611,
+        "moving_admitted_epochs": 1276,
+        "continuous_way_runs": 25,
+        "same_line_runs": 49,
+        "fixed_map_fixed_lane": {
+          "rows": 1276,
+          "columns": 2,
+          "rank": 2,
+          "singular_values": [
+            0.7597948058909745,
+            0.6501629433773486
+          ]
+        },
+        "fixed_map_one_constant_unknown_lane": {
+          "rows": 1276,
+          "columns": 3,
+          "rank": 3,
+          "singular_values": [
+            1.0379378227112142,
+            0.7499831708478774,
+            0.6001752407676196
+          ]
+        },
+        "shared_unknown_translation_one_constant_lane": {
+          "rows": 1276,
+          "columns": 5,
+          "rank": 3,
+          "singular_values": [
+            1.1412728279728384,
+            1.035602219612451,
+            0.7905848309097815,
+            5.667906992107962e-16,
+            8.475140542872669e-17
+          ]
+        },
+        "relative_translation_unknown_lane_per_way_run": {
+          "rows": 1276,
+          "columns": 2,
+          "rank": 2,
+          "singular_values": [
+            0.08939203119084019,
+            0.07989633491395581
+          ]
+        },
+        "relative_translation_unknown_lane_per_line_run": {
+          "rows": 1276,
+          "columns": 2,
+          "rank": 0,
+          "singular_values": [
+            6.381705522848748e-16,
+            3.525787353579233e-16
+          ]
+        },
+        "way_runs_constant_lane_rank_counts": {
+          "1": 11,
+          "2": 9,
+          "3": 5
+        },
+        "moving_epochs_by_way_run_rank": {
+          "1": 341,
+          "2": 415,
+          "3": 520
+        },
+        "rank3_way_run_smallest_singular_value": {
+          "count": 5,
+          "median": 0.0010271316799358961,
+          "min": 1.3215254066226099e-06,
+          "max": 0.016724476575232884
+        }
+      }
+    },
+    {
+      "dataset": "urban-short-turn-loop-nominal-002",
+      "late_gnss_exclusions": 0,
+      "full": {
+        "association_epochs": 1825,
+        "moving_admitted_epochs": 1299,
+        "continuous_way_runs": 27,
+        "same_line_runs": 55,
+        "fixed_map_fixed_lane": {
+          "rows": 1299,
+          "columns": 2,
+          "rank": 2,
+          "singular_values": [
+            0.841453371182274,
+            0.5403297364813318
+          ]
+        },
+        "fixed_map_one_constant_unknown_lane": {
+          "rows": 1299,
+          "columns": 3,
+          "rank": 3,
+          "singular_values": [
+            1.1042471687447937,
+            0.7082833668028311,
+            0.5281788169072583
+          ]
+        },
+        "shared_unknown_translation_one_constant_lane": {
+          "rows": 1299,
+          "columns": 5,
+          "rank": 3,
+          "singular_values": [
+            1.3122608716903275,
+            0.864932266929018,
+            0.7279172880592779,
+            4.578353556139423e-16,
+            9.060620835070618e-17
+          ]
+        },
+        "relative_translation_unknown_lane_per_way_run": {
+          "rows": 1299,
+          "columns": 2,
+          "rank": 2,
+          "singular_values": [
+            0.31546916713512885,
+            0.22012843103073734
+          ]
+        },
+        "relative_translation_unknown_lane_per_line_run": {
+          "rows": 1299,
+          "columns": 2,
+          "rank": 0,
+          "singular_values": [
+            6.696190377103811e-16,
+            4.742203774785929e-16
+          ]
+        },
+        "way_runs_constant_lane_rank_counts": {
+          "1": 19,
+          "3": 3,
+          "2": 5
+        },
+        "moving_epochs_by_way_run_rank": {
+          "1": 620,
+          "3": 380,
+          "2": 299
+        },
+        "rank3_way_run_smallest_singular_value": {
+          "count": 3,
+          "median": 0.11431399400352966,
+          "min": 0.005077211487392597,
+          "max": 0.5758370544352762
+        }
+      }
+    },
+    {
+      "dataset": "urban-stop-go-tight-turns-nominal-001",
+      "late_gnss_exclusions": 0,
+      "full": {
+        "association_epochs": 5264,
+        "moving_admitted_epochs": 2420,
+        "continuous_way_runs": 47,
+        "same_line_runs": 85,
+        "fixed_map_fixed_lane": {
+          "rows": 2420,
+          "columns": 2,
+          "rank": 2,
+          "singular_values": [
+            0.7844205272217522,
+            0.62022934183506
+          ]
+        },
+        "fixed_map_one_constant_unknown_lane": {
+          "rows": 2420,
+          "columns": 3,
+          "rank": 3,
+          "singular_values": [
+            1.1698366483759215,
+            0.6373908751898474,
+            0.4745683178861728
+          ]
+        },
+        "shared_unknown_translation_one_constant_lane": {
+          "rows": 2420,
+          "columns": 5,
+          "rank": 3,
+          "singular_values": [
+            1.3658784786633351,
+            0.8932577742023433,
+            0.5800573509157559,
+            2.106478985293786e-15,
+            1.8713468612697222e-15
+          ]
+        },
+        "relative_translation_unknown_lane_per_way_run": {
+          "rows": 2420,
+          "columns": 2,
+          "rank": 2,
+          "singular_values": [
+            0.06833030692775684,
+            0.025634460663674384
+          ]
+        },
+        "relative_translation_unknown_lane_per_line_run": {
+          "rows": 2420,
+          "columns": 2,
+          "rank": 0,
+          "singular_values": [
+            1.4050861650869315e-15,
+            8.442031210885065e-16
+          ]
+        },
+        "way_runs_constant_lane_rank_counts": {
+          "1": 27,
+          "2": 11,
+          "3": 9
+        },
+        "moving_epochs_by_way_run_rank": {
+          "1": 873,
+          "2": 557,
+          "3": 990
+        },
+        "rank3_way_run_smallest_singular_value": {
+          "count": 9,
+          "median": 4.02419821788778e-05,
+          "min": 9.200907782925165e-07,
+          "max": 0.017374348315095274
+        }
+      }
+    },
+    {
+      "dataset": "ios-mixed-road-drive-001",
+      "late_gnss_exclusions": 79,
+      "full": {
+        "association_epochs": 6464,
+        "moving_admitted_epochs": 4763,
+        "continuous_way_runs": 80,
+        "same_line_runs": 164,
+        "fixed_map_fixed_lane": {
+          "rows": 4763,
+          "columns": 2,
+          "rank": 2,
+          "singular_values": [
+            0.7268163542943856,
+            0.6868318477838776
+          ]
+        },
+        "fixed_map_one_constant_unknown_lane": {
+          "rows": 4763,
+          "columns": 3,
+          "rank": 3,
+          "singular_values": [
+            1.1669156259367626,
+            0.6976933591126984,
+            0.3892709834994796
+          ]
+        },
+        "shared_unknown_translation_one_constant_lane": {
+          "rows": 4763,
+          "columns": 5,
+          "rank": 3,
+          "singular_values": [
+            1.3410828522310614,
+            0.9856834663863397,
+            0.47950483578834996,
+            1.973200749254124e-15,
+            8.237186041063607e-16
+          ]
+        },
+        "relative_translation_unknown_lane_per_way_run": {
+          "rows": 4763,
+          "columns": 2,
+          "rank": 2,
+          "singular_values": [
+            0.04706983842240957,
+            0.02558301035867417
+          ]
+        },
+        "relative_translation_unknown_lane_per_line_run": {
+          "rows": 4763,
+          "columns": 2,
+          "rank": 0,
+          "singular_values": [
+            8.848472140736587e-16,
+            7.234238789933552e-16
+          ]
+        },
+        "way_runs_constant_lane_rank_counts": {
+          "2": 25,
+          "3": 21,
+          "1": 34
+        },
+        "moving_epochs_by_way_run_rank": {
+          "2": 1435,
+          "3": 2307,
+          "1": 1021
+        },
+        "rank3_way_run_smallest_singular_value": {
+          "count": 21,
+          "median": 1.1770025563699577e-05,
+          "min": 1.1147839039770508e-08,
+          "max": 0.008004519238621012
+        }
+      },
+      "unmodified_prefix": {
+        "association_epochs": 5174,
+        "moving_admitted_epochs": 3819,
+        "continuous_way_runs": 60,
+        "same_line_runs": 120,
+        "fixed_map_fixed_lane": {
+          "rows": 3819,
+          "columns": 2,
+          "rank": 2,
+          "singular_values": [
+            0.7377496020898057,
+            0.6750744585720414
+          ]
+        },
+        "fixed_map_one_constant_unknown_lane": {
+          "rows": 3819,
+          "columns": 3,
+          "rank": 3,
+          "singular_values": [
+            1.195336607603024,
+            0.679896399254752,
+            0.33001709168543975
+          ]
+        },
+        "shared_unknown_translation_one_constant_lane": {
+          "rows": 3819,
+          "columns": 5,
+          "rank": 3,
+          "singular_values": [
+            1.3834569553304124,
+            0.9608347934405435,
+            0.40353853900460945,
+            8.657192665802828e-16,
+            6.290807290620317e-16
+          ]
+        },
+        "relative_translation_unknown_lane_per_way_run": {
+          "rows": 3819,
+          "columns": 2,
+          "rank": 2,
+          "singular_values": [
+            0.04898879606608888,
+            0.02780323432229257
+          ]
+        },
+        "relative_translation_unknown_lane_per_line_run": {
+          "rows": 3819,
+          "columns": 2,
+          "rank": 0,
+          "singular_values": [
+            9.36851727042738e-16,
+            7.746895049775505e-16
+          ]
+        },
+        "way_runs_constant_lane_rank_counts": {
+          "2": 20,
+          "3": 16,
+          "1": 24
+        },
+        "moving_epochs_by_way_run_rank": {
+          "2": 1217,
+          "3": 1819,
+          "1": 783
+        },
+        "rank3_way_run_smallest_singular_value": {
+          "count": 16,
+          "median": 1.0949877376455474e-05,
+          "min": 1.1147839039770508e-08,
+          "max": 0.008004519238621012
+        }
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "late_gnss_exclusions": 0,
+      "full": {
+        "association_epochs": 20171,
+        "moving_admitted_epochs": 12038,
+        "continuous_way_runs": 265,
+        "same_line_runs": 467,
+        "fixed_map_fixed_lane": {
+          "rows": 12038,
+          "columns": 2,
+          "rank": 2,
+          "singular_values": [
+            0.8033425219851442,
+            0.5955172477523613
+          ]
+        },
+        "fixed_map_one_constant_unknown_lane": {
+          "rows": 12038,
+          "columns": 3,
+          "rank": 3,
+          "singular_values": [
+            1.0000368833547741,
+            0.8033101933478232,
+            0.5954989212362649
+          ]
+        },
+        "shared_unknown_translation_one_constant_lane": {
+          "rows": 12038,
+          "columns": 5,
+          "rank": 3,
+          "singular_values": [
+            1.1361536604005174,
+            0.9999850824466427,
+            0.8421310437471645,
+            2.223244331876727e-15,
+            1.3500216693763523e-15
+          ]
+        },
+        "relative_translation_unknown_lane_per_way_run": {
+          "rows": 12038,
+          "columns": 2,
+          "rank": 2,
+          "singular_values": [
+            0.08825026405246106,
+            0.03357456022915332
+          ]
+        },
+        "relative_translation_unknown_lane_per_line_run": {
+          "rows": 12038,
+          "columns": 2,
+          "rank": 0,
+          "singular_values": [
+            1.1895502071515895e-15,
+            5.865188798873152e-16
+          ]
+        },
+        "way_runs_constant_lane_rank_counts": {
+          "1": 151,
+          "2": 74,
+          "3": 40
+        },
+        "moving_epochs_by_way_run_rank": {
+          "1": 4547,
+          "2": 3902,
+          "3": 3589
+        },
+        "rank3_way_run_smallest_singular_value": {
+          "count": 40,
+          "median": 9.57483080709215e-05,
+          "min": 1.8449301176537992e-10,
+          "max": 0.07698222158184705
+        }
+      },
+      "natural_receiver_stale": {
+        "association_epochs": 1826,
+        "moving_admitted_epochs": 28,
+        "continuous_way_runs": 2,
+        "same_line_runs": 6,
+        "fixed_map_fixed_lane": {
+          "rows": 28,
+          "columns": 2,
+          "rank": 2,
+          "singular_values": [
+            0.9971773148779317,
+            0.07508263909079485
+          ]
+        },
+        "fixed_map_one_constant_unknown_lane": {
+          "rows": 28,
+          "columns": 3,
+          "rank": 3,
+          "singular_values": [
+            1.412185701308402,
+            0.07566173268747799,
+            0.002616720624337343
+          ]
+        },
+        "shared_unknown_translation_one_constant_lane": {
+          "rows": 28,
+          "columns": 5,
+          "rank": 3,
+          "singular_values": [
+            1.728756617717489,
+            0.10673037033600438,
+            0.00303063457503628,
+            1.614642786826513e-16,
+            3.142604864754147e-17
+          ]
+        },
+        "relative_translation_unknown_lane_per_way_run": {
+          "rows": 28,
+          "columns": 2,
+          "rank": 2,
+          "singular_values": [
+            0.07578087711601071,
+            0.003592859280300329
+          ]
+        },
+        "relative_translation_unknown_lane_per_line_run": {
+          "rows": 28,
+          "columns": 2,
+          "rank": 0,
+          "singular_values": [
+            9.614813431917819e-17,
+            0.0
+          ]
+        },
+        "way_runs_constant_lane_rank_counts": {
+          "3": 1,
+          "2": 1
+        },
+        "moving_epochs_by_way_run_rank": {
+          "3": 17,
+          "2": 11
+        },
+        "rank3_way_run_smallest_singular_value": {
+          "count": 1,
+          "median": 0.002537314699648994,
+          "min": 0.002537314699648994,
+          "max": 0.002537314699648994
+        }
+      },
+      "outdoor_mask_time_windows_unmasked_baseline": {
+        "160-175": {
+          "association_epochs": 150,
+          "moving_admitted_epochs": 142,
+          "continuous_way_runs": 2,
+          "same_line_runs": 4,
+          "fixed_map_fixed_lane": {
+            "rows": 142,
+            "columns": 2,
+            "rank": 2,
+            "singular_values": [
+              0.9999988187773725,
+              0.001537024352178516
+            ]
+          },
+          "fixed_map_one_constant_unknown_lane": {
+            "rows": 142,
+            "columns": 3,
+            "rank": 3,
+            "singular_values": [
+              1.4142127271228067,
+              0.0015370243547461683,
+              7.840789961753615e-08
+            ]
+          },
+          "shared_unknown_translation_one_constant_lane": {
+            "rows": 142,
+            "columns": 5,
+            "rank": 3,
+            "singular_values": [
+              1.7320494436107359,
+              0.0021736806869693823,
+              9.053766179221762e-08,
+              4.263770245145353e-16,
+              9.150012367433749e-20
+            ]
+          },
+          "relative_translation_unknown_lane_per_way_run": {
+            "rows": 142,
+            "columns": 2,
+            "rank": 2,
+            "singular_values": [
+              7.106827630535496e-05,
+              1.4313574293339445e-10
+            ]
+          },
+          "relative_translation_unknown_lane_per_line_run": {
+            "rows": 142,
+            "columns": 2,
+            "rank": 0,
+            "singular_values": [
+              5.471513508458857e-16,
+              1.5480511533428478e-16
+            ]
+          },
+          "way_runs_constant_lane_rank_counts": {
+            "3": 1,
+            "1": 1
+          },
+          "moving_epochs_by_way_run_rank": {
+            "3": 75,
+            "1": 67
+          },
+          "rank3_way_run_smallest_singular_value": {
+            "count": 1,
+            "median": 1.392664437576848e-10,
+            "min": 1.392664437576848e-10,
+            "max": 1.392664437576848e-10
+          }
+        },
+        "180-210": {
+          "association_epochs": 298,
+          "moving_admitted_epochs": 259,
+          "continuous_way_runs": 6,
+          "same_line_runs": 7,
+          "fixed_map_fixed_lane": {
+            "rows": 259,
+            "columns": 2,
+            "rank": 2,
+            "singular_values": [
+              0.9999820657810071,
+              0.00598899961173244
+            ]
+          },
+          "fixed_map_one_constant_unknown_lane": {
+            "rows": 259,
+            "columns": 3,
+            "rank": 3,
+            "singular_values": [
+              1.4142008809010032,
+              0.005989007188426449,
+              1.5865869058154858e-05
+            ]
+          },
+          "shared_unknown_translation_one_constant_lane": {
+            "rows": 259,
+            "columns": 5,
+            "rank": 3,
+            "singular_values": [
+              1.7320300988466295,
+              0.008469731619405091,
+              1.8320390029601343e-05,
+              2.2745258116087275e-15,
+              1.6197021203581647e-17
+            ]
+          },
+          "relative_translation_unknown_lane_per_way_run": {
+            "rows": 259,
+            "columns": 2,
+            "rank": 1,
+            "singular_values": [
+              9.534983030649245e-05,
+              8.821527546450384e-16
+            ]
+          },
+          "relative_translation_unknown_lane_per_line_run": {
+            "rows": 259,
+            "columns": 2,
+            "rank": 0,
+            "singular_values": [
+              9.596142216831182e-16,
+              3.846154541378838e-16
+            ]
+          },
+          "way_runs_constant_lane_rank_counts": {
+            "1": 5,
+            "2": 1
+          },
+          "moving_epochs_by_way_run_rank": {
+            "1": 224,
+            "2": 35
+          },
+          "rank3_way_run_smallest_singular_value": {
+            "count": 0,
+            "median": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "180-240": {
+          "association_epochs": 597,
+          "moving_admitted_epochs": 552,
+          "continuous_way_runs": 10,
+          "same_line_runs": 18,
+          "fixed_map_fixed_lane": {
+            "rows": 552,
+            "columns": 2,
+            "rank": 2,
+            "singular_values": [
+              0.9321419249356763,
+              0.36209312583534603
+            ]
+          },
+          "fixed_map_one_constant_unknown_lane": {
+            "rows": 552,
+            "columns": 3,
+            "rank": 3,
+            "singular_values": [
+              1.3544056802990854,
+              0.40299591009824887,
+              0.05638749522415464
+            ]
+          },
+          "shared_unknown_translation_one_constant_lane": {
+            "rows": 552,
+            "columns": 5,
+            "rank": 3,
+            "singular_values": [
+              1.639984796987867,
+              0.5530313182016766,
+              0.06786918841991574,
+              6.831204333040489e-16,
+              8.350928873289515e-17
+            ]
+          },
+          "relative_translation_unknown_lane_per_way_run": {
+            "rows": 552,
+            "columns": 2,
+            "rank": 2,
+            "singular_values": [
+              0.05345381251101466,
+              0.0034327221872491012
+            ]
+          },
+          "relative_translation_unknown_lane_per_line_run": {
+            "rows": 552,
+            "columns": 2,
+            "rank": 0,
+            "singular_values": [
+              7.026311564042577e-16,
+              6.612476979247639e-16
+            ]
+          },
+          "way_runs_constant_lane_rank_counts": {
+            "1": 6,
+            "2": 1,
+            "3": 3
+          },
+          "moving_epochs_by_way_run_rank": {
+            "1": 179,
+            "2": 35,
+            "3": 338
+          },
+          "rank3_way_run_smallest_singular_value": {
+            "count": 3,
+            "median": 2.4504376610872537e-06,
+            "min": 7.978645020282997e-08,
+            "max": 0.006165945877043657
+          }
+        },
+        "700-820": {
+          "association_epochs": 1194,
+          "moving_admitted_epochs": 646,
+          "continuous_way_runs": 16,
+          "same_line_runs": 23,
+          "fixed_map_fixed_lane": {
+            "rows": 646,
+            "columns": 2,
+            "rank": 2,
+            "singular_values": [
+              0.7182414470186632,
+              0.6957939521040237
+            ]
+          },
+          "fixed_map_one_constant_unknown_lane": {
+            "rows": 646,
+            "columns": 3,
+            "rank": 3,
+            "singular_values": [
+              1.1701794545309638,
+              0.7137076172006462,
+              0.34828362198557866
+            ]
+          },
+          "shared_unknown_translation_one_constant_lane": {
+            "rows": 646,
+            "columns": 5,
+            "rank": 3,
+            "singular_values": [
+              1.340439130804503,
+              1.0090799022645338,
+              0.43009381238733313,
+              3.2888710016355585e-16,
+              1.8232639887424986e-16
+            ]
+          },
+          "relative_translation_unknown_lane_per_way_run": {
+            "rows": 646,
+            "columns": 2,
+            "rank": 2,
+            "singular_values": [
+              0.01804396058644367,
+              0.0005239519965471832
+            ]
+          },
+          "relative_translation_unknown_lane_per_line_run": {
+            "rows": 646,
+            "columns": 2,
+            "rank": 0,
+            "singular_values": [
+              7.206631884680119e-16,
+              5.225826184082713e-16
+            ]
+          },
+          "way_runs_constant_lane_rank_counts": {
+            "1": 10,
+            "2": 5,
+            "3": 1
+          },
+          "moving_epochs_by_way_run_rank": {
+            "1": 402,
+            "2": 206,
+            "3": 38
+          },
+          "rank3_way_run_smallest_singular_value": {
+            "count": 1,
+            "median": 5.072481663230383e-05,
+            "min": 5.072481663230383e-05,
+            "max": 5.072481663230383e-05
+          }
+        },
+        "540-650": {
+          "association_epochs": 1094,
+          "moving_admitted_epochs": 1018,
+          "continuous_way_runs": 20,
+          "same_line_runs": 28,
+          "fixed_map_fixed_lane": {
+            "rows": 1018,
+            "columns": 2,
+            "rank": 2,
+            "singular_values": [
+              0.988908352694267,
+              0.1485270008163848
+            ]
+          },
+          "fixed_map_one_constant_unknown_lane": {
+            "rows": 1018,
+            "columns": 3,
+            "rank": 3,
+            "singular_values": [
+              1.4062103807041044,
+              0.14958738827408935,
+              0.013999231027194798
+            ]
+          },
+          "shared_unknown_translation_one_constant_lane": {
+            "rows": 1018,
+            "columns": 5,
+            "rank": 3,
+            "singular_values": [
+              1.719067343177702,
+              0.21105441816372772,
+              0.016232750645725526,
+              7.612060079108524e-16,
+              1.4334218490716062e-16
+            ]
+          },
+          "relative_translation_unknown_lane_per_way_run": {
+            "rows": 1018,
+            "columns": 2,
+            "rank": 2,
+            "singular_values": [
+              0.01029654671593202,
+              0.0016384027624945807
+            ]
+          },
+          "relative_translation_unknown_lane_per_line_run": {
+            "rows": 1018,
+            "columns": 2,
+            "rank": 0,
+            "singular_values": [
+              9.987700454126976e-16,
+              6.332980749606951e-16
+            ]
+          },
+          "way_runs_constant_lane_rank_counts": {
+            "1": 15,
+            "3": 2,
+            "2": 3
+          },
+          "moving_epochs_by_way_run_rank": {
+            "1": 612,
+            "3": 105,
+            "2": 301
+          },
+          "rank3_way_run_smallest_singular_value": {
+            "count": 2,
+            "median": 6.023972020870869e-05,
+            "min": 4.9968669590896306e-05,
+            "max": 7.051077082652108e-05
+          }
+        },
+        "1030-1070": {
+          "association_epochs": 398,
+          "moving_admitted_epochs": 372,
+          "continuous_way_runs": 7,
+          "same_line_runs": 10,
+          "fixed_map_fixed_lane": {
+            "rows": 372,
+            "columns": 2,
+            "rank": 2,
+            "singular_values": [
+              0.9991735538003924,
+              0.040647378585758065
+            ]
+          },
+          "fixed_map_one_constant_unknown_lane": {
+            "rows": 372,
+            "columns": 3,
+            "rank": 3,
+            "singular_values": [
+              1.413629185761528,
+              0.040651130751408554,
+              0.00010359455628226217
+            ]
+          },
+          "shared_unknown_translation_one_constant_lane": {
+            "rows": 372,
+            "columns": 5,
+            "rank": 3,
+            "singular_values": [
+              1.7310965195399628,
+              0.057487613645839195,
+              0.00011964085261736203,
+              5.244664276402894e-17,
+              2.3320539937731952e-17
+            ]
+          },
+          "relative_translation_unknown_lane_per_way_run": {
+            "rows": 372,
+            "columns": 2,
+            "rank": 2,
+            "singular_values": [
+              0.01407404101451693,
+              4.736200125276155e-05
+            ]
+          },
+          "relative_translation_unknown_lane_per_line_run": {
+            "rows": 372,
+            "columns": 2,
+            "rank": 0,
+            "singular_values": [
+              7.530470256902789e-16,
+              2.5533657231997617e-16
+            ]
+          },
+          "way_runs_constant_lane_rank_counts": {
+            "1": 5,
+            "3": 1,
+            "2": 1
+          },
+          "moving_epochs_by_way_run_rank": {
+            "1": 224,
+            "3": 62,
+            "2": 86
+          },
+          "rank3_way_run_smallest_singular_value": {
+            "count": 1,
+            "median": 6.455338764543644e-05,
+            "min": 6.455338764543644e-05,
+            "max": 6.455338764543644e-05
+          }
+        }
+      }
+    }
+  ],
+  "pooled_four_unmodified": {
+    "association_epochs": 28871,
+    "moving_admitted_epochs": 17033,
+    "continuous_way_runs": 364,
+    "same_line_runs": 656,
+    "fixed_map_fixed_lane": {
+      "rows": 17033,
+      "columns": 2,
+      "rank": 2,
+      "singular_values": [
+        0.7772903215541914,
+        0.6291420793574183
+      ]
+    },
+    "fixed_map_one_constant_unknown_lane": {
+      "rows": 17033,
+      "columns": 3,
+      "rank": 3,
+      "singular_values": [
+        1.0070387806649312,
+        0.7689571172023736,
+        0.6281543171392637
+      ]
+    },
+    "shared_unknown_translation_one_constant_lane": {
+      "rows": 17033,
+      "columns": 5,
+      "rank": 3,
+      "singular_values": [
+        1.1185712571275765,
+        0.9821953721890812,
+        0.8854889008781484,
+        8.237614734895243e-15,
+        1.879393631508148e-15
+      ]
+    },
+    "relative_translation_unknown_lane_per_way_run": {
+      "rows": 17033,
+      "columns": 2,
+      "rank": 2,
+      "singular_values": [
+        0.10509300466804401,
+        0.0915161839201267
+      ]
+    },
+    "relative_translation_unknown_lane_per_line_run": {
+      "rows": 17033,
+      "columns": 2,
+      "rank": 0,
+      "singular_values": [
+        1.158577095029815e-15,
+        6.114008261569189e-16
+      ]
+    },
+    "way_runs_constant_lane_rank_counts": {
+      "1": 208,
+      "2": 99,
+      "3": 57
+    },
+    "moving_epochs_by_way_run_rank": {
+      "1": 6381,
+      "2": 5173,
+      "3": 5479
+    },
+    "rank3_way_run_smallest_singular_value": {
+      "count": 57,
+      "median": 0.00014739413259033825,
+      "min": 1.8449301176537992e-10,
+      "max": 0.5758370544352762
+    }
+  }
+}

@@ -1,5 +1,12 @@
 # Current-filter road-map POC
 
+The tentative research choice is [continuous road-profile aiding](benchmark/barefoot/fusion/trajectory_profile/DESIGN.md).
+The [full-drive and outage comparison](benchmark/barefoot/fusion/trajectory_profile/fusion/continuous/README.md)
+measures the position and velocity output from the independent native filter plus
+a continuously tracked 2D map displacement. Its geometry and output correction
+have separate timing and evidence contracts. Earlier filter-feedback experiments
+remain available through the [Barefoot research history](benchmark/barefoot/fusion/README.md).
+
 This experiment updates the research integration to the refactored
 `imu_gnss_fusion` filter and uses its existing evaluation tool. The experiment is
 owned entirely by `navigation_research`. It does not change upstream branches,

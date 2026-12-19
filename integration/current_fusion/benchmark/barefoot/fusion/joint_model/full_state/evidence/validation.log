@@ -1,0 +1,4 @@
+Nine full replays; 24 time-window information spectra satisfy conditional information ordering.
+Strict GNSS-free windows have no admitted receiver factors and zero delay/height sensitivity.
+Rear-axle map Jacobian finite-difference max absolute error: 4.49e-11
+Shared-noise likelihood vs dense batch max difference: 3.41e-13

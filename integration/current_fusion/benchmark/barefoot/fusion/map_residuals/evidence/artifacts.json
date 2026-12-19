@@ -1,0 +1,46 @@
+{
+  "files": {
+    "manifest.json": {
+      "sha256": "8f5bb5e77615745182cabea5f09a384d04df76af2c4daf0c50c362ccd263c3ed",
+      "bytes": 94861
+    },
+    "summary.json": {
+      "sha256": "6e31c83a803bb763585675e19b20262a33ff5748b47d1f508c2dc2d72004c153",
+      "bytes": 326341
+    },
+    "residual-structure.png": {
+      "sha256": "428ca1cc09e1329a72b9d0e50269e8e837d82267ab1efe0428478484080c4bd7",
+      "bytes": 296703
+    },
+    "residual-timelines.png": {
+      "sha256": "468479aa50e85845fd2022096c940b4ec9240b60f3360573959d63bd8cd0f39d",
+      "bytes": 305264
+    },
+    "urban-short-turn-loop-nominal-001.jsonl.gz": {
+      "sha256": "36d03886634b2ca2ad2bbc0378cc2971b4801ad8c95e36e04ee30c621ca2499b",
+      "bytes": 197210
+    },
+    "urban-short-turn-loop-nominal-002.jsonl.gz": {
+      "sha256": "28bafc2c306dab62386e13ad5c27f594f3d0894c84702b2e847fa0d26543d82c",
+      "bytes": 221095
+    },
+    "urban-stop-go-tight-turns-nominal-001.jsonl.gz": {
+      "sha256": "ef944b93ed34fbdb07bc160a20cbefc1745cbedec5e1da370edee2c0115793b2",
+      "bytes": 609049
+    },
+    "ios-mixed-road-drive-001.jsonl.gz": {
+      "sha256": "743c504f1fdca6542839c835b457bc732a80bd5c777e7dcd1a30693dfa35c037",
+      "bytes": 798900
+    },
+    "covered-parking-urban-drive-gnss-outage-001.jsonl.gz": {
+      "sha256": "11933c7bbcaf9b206c795cca0d050a6127ef9d870a1e3f84516da5aa4436eacb",
+      "bytes": 2305403
+    }
+  },
+  "plot_sha256": "ab1baf9ddc6a805a534c24e7d96c38d932ba163d9f59d7d286fd882fc28049f1",
+  "plot_environment": {
+    "matplotlib": "3.10.6",
+    "numpy": "2.5.5",
+    "python": "3.12.16"
+  }
+}

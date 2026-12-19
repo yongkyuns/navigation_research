@@ -1,0 +1,40 @@
+{
+  "files_sha256": {
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/anchored-drift.patch": "0ae6af583fc47af692fae8caff5c60bbdbd060dc57ad1725969945aa3d4a17ca",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/viewer-layout.patch": "ac2c7aea0d2218f1355cafc45fc916e81ad0b1b6d91939bde1674e542649fbe3",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/run.py": "2b042a473f555ec61b056ced28e5d4e3d6613ef6f8c5b4b78953a207cdb009bb",
+    "integration/current_fusion/benchmark/barefoot/fusion/road-barefoot.patch": "834003af5a652f2609f73987c5d9865ebc4efa7e359d7d578b8e26b705e9ce81",
+    "integration/current_fusion/benchmark/barefoot/fusion/map_view/egui-comparison.patch": "38d76a85d3616fe1d7babd07a0214e5bddfc62073a34717a3c1fa53c79fe7e65",
+    "integration/current_fusion/benchmark/barefoot/fusion/BarefootFusion.java": "17acb66b5795292613c17368e602a940980c156ed6401e38a921f1dba8f6f9a2",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/full_state/evidence/manifest.json": "9408f0b075f7830b177cd96be28c77c6c0ddf62eed5e3e8536b77df7179f4e2a",
+    "integration/current_fusion/benchmark/barefoot/fusion/map_residuals/evidence/manifest.json": "8f5bb5e77615745182cabea5f09a384d04df76af2c4daf0c50c362ccd263c3ed",
+    "integration/current_fusion/maps/road-graph.json": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/evidence/summary.json": "bfcdb9ad299c0d79f9c1afa8a15b1df7b011ffad15a0ebaef91bffb16b24b3b6",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/evidence/comparison.json.gz": "8a21764ba5719c216d106e5d61603e139aa18da6c517b2b8754dfafd5076eb3c",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/evidence/tests.log": "18fa32fabd0c571b61f7938f59c7d337d84fc805eb65778263c5f4e20254fc5f",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/evidence/anchors/covered-parking-urban-drive-gnss-outage-001--full.json.gz": "28de580880c20d6a0ae00ac6bd123f7b273f1bf420304b82270192cbeb48eed9",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/evidence/anchors/covered-parking-urban-drive-gnss-outage-001--outdoor_120s.json.gz": "aee80fea6e189115449a768d58e486a103868a9c2b76aa19722c87319f341731",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/evidence/anchors/covered-parking-urban-drive-gnss-outage-001--outdoor_15s.json.gz": "e847f1c42e9576f08f948e9d93db192e6f8eba32e3892027a20ede8d67426267",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/evidence/anchors/covered-parking-urban-drive-gnss-outage-001--outdoor_30s.json.gz": "638d3702b9713801ccf6d91c48a8eb95cc2cf6978aa97ebbb3198517101482a2",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/evidence/anchors/covered-parking-urban-drive-gnss-outage-001--outdoor_60s.json.gz": "5fbb1a1a97fc901aa0451418f952c3d2d04d6e9b87abcd8a6b5d1a2c9eacd680",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/evidence/anchors/ios-mixed-road-drive-001--full.json.gz": "ad23607e022a4ef54385be33e8b14af50524f194c1ce99f5118db9ac1aa51697",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/evidence/anchors/urban-short-turn-loop-nominal-001--full.json.gz": "776c4c944e2df8838cc09f67327780829574432de47af4df493414a55965f2bd",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/evidence/anchors/urban-short-turn-loop-nominal-002--full.json.gz": "b860d53d5803b7bb969a6b0fe7567cd55c746a8c8f2a8861646c081c8549df60",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/anchored_drift/evidence/anchors/urban-stop-go-tight-turns-nominal-001--full.json.gz": "966339550275079598395174a6099270be81761719cd539f0c0c10da149ecdb8"
+  },
+  "evaluated_visualizer_sha256": "18d51b989fa853951d3144c1bedeb1cbd5bf1f64534b314a869f43992f0308b5",
+  "viewer_with_layout_sha256": "bfd1f922789a20fea8d0f6c151e7a1c08f222be473567b5b430cd0e183a8bd63",
+  "uncompressed_comparison_sha256": "b76aebc9f5448a1aed34d5a065f4ab7998c99a9ae281817c503a3b47db48cba6",
+  "barefoot_jar_sha256": "793d9cf580b7f22d607f6a7da2c3137d0a374784e0088a32652b24c2791fd842",
+  "validation": {
+    "full_runs": 9,
+    "paired_epochs": 1160158,
+    "applied_factors": 64335,
+    "gnss_anchors": 12719,
+    "road_transitions": 1879,
+    "independent_baselines_match": true,
+    "tests_passed": 93,
+    "tests_ignored": 1,
+    "native_egui_basemap_and_diagnostic_plot_verified": true
+  }
+}

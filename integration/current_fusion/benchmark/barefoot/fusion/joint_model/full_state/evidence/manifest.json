@@ -1,0 +1,2252 @@
+{
+  "source": {
+    "upstream_repository": "https://github.com/yongkyuns/imu_gnss_fusion.git",
+    "upstream_revision": "54c46be42e56a877b046d8de00d6f52f7c27682b",
+    "upstream_tree": "36bb9447278fc88b1fee9942b40c6cfa35f38632",
+    "rust_toolchain": "1.90.0",
+    "research_patch_sha256": "79327f1c971446bee5b924152dbe1bd50944baf758d5f4ae1e1167b67850e680",
+    "cargo_lock_sha256": "dcea6105e979de9eedcd631d814b492e39f8eea3b07b8e2f07123f079deb77ff",
+    "prepared_tree": "7060d835ebc77876be0c3700580e2dc4823dd981",
+    "baseline": false,
+    "benchmark_patch_sha256": "b4f6ddbe5fc803b4bd2bdbe14259fba2686b9fa0dcedb5b159867641871841e8",
+    "probe_sha256": {
+      "tools/examples/road_matcher_probe.rs": "26f181c9fafd18de2380209adb76924d585e55be36bb1f4b31b6a47ac3c8f47a",
+      "tools/examples/road_consistency_probe.rs": "c097f921140598eeb2a50e7b9f4bb3b9c2e1262b832a5135e526c8700ddd0f91",
+      "tools/examples/baseline_probe.rs": "ec44228f661cdafe231ef47f17b9df2b75f78abf2c5093ee679a35d967b0b97e"
+    },
+    "benchmark_tree": "c7a4479398eeeefcb7fe5486569544216164a45c"
+  },
+  "capture_patch_sha256": "1a4061ef45c2e37d6be5cb932a3c3024792475d13ec75c9299a8a41a0b5854cc",
+  "binary_sha256": "1d40f0ae2ca58ac50217b326cab5135e99305d64dd40d7aab4651c232259f63b",
+  "jar_sha256": "793d9cf580b7f22d607f6a7da2c3137d0a374784e0088a32652b24c2791fd842",
+  "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+  "prior_manifest_sha256": "8f5bb5e77615745182cabea5f09a384d04df76af2c4daf0c50c362ccd263c3ed",
+  "runner_sha256": "ed57554e0088bdf9e6603a73fbe8283269258a9424965d3ba3b778df48ed1f11",
+  "cases": [
+    {
+      "dataset": "urban-short-turn-loop-nominal-001",
+      "variant": "full",
+      "mask": null,
+      "excluded_late_gnss_s": [],
+      "baseline_bits_sha256": "b38dc39b107531e2461f947d953bfc94655577e733328519dc5b9d0fb0def9b7",
+      "epochs": 16105,
+      "association_epochs": 1611,
+      "first_epoch_s": 14.933640799760818,
+      "last_epoch_s": 176.78729427444935,
+      "graph_origin": [
+        43.474,
+        -79.71,
+        0.0
+      ],
+      "settings": {
+        "antennaFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bufferLatencyS": 0.1,
+        "constraints": {
+          "gyroTurn": true,
+          "minTurnRateRadps": 0.029999999329447746,
+          "rearAxle": true,
+          "turnConfidenceSigma": 3.0,
+          "turnQualificationS": 1.0
+        },
+        "harshBehaviorPreset": "balanced",
+        "initialization": {
+          "antennaHeightM": 0.0,
+          "coarseTiltSigmaRad": 0.0872664600610733,
+          "coarseYawSigmaRad": 0.13962633907794952,
+          "delayS": 0.0,
+          "gravityDurationS": 1.0,
+          "gravityResidualStdMps2": 0.10000000149011612,
+          "headingPriorRad": null,
+          "initialMotionForward": true,
+          "minimumTurnAngleRad": 0.3499999940395355,
+          "motionWindowMaxS": 10.0,
+          "motionYawSigmaRad": 0.3499999940395355,
+          "priorStd": [
+            10.0,
+            10.0,
+            15.0,
+            1.0,
+            1.0,
+            1.0,
+            0.09000000357627869,
+            0.09000000357627869,
+            0.18000000715255737,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.18000000715255737,
+            0.009999999776482582,
+            0.25,
+            0.5
+          ],
+          "rearAxleDistanceM": 0.0,
+          "stationaryGyroChangeGate": 16.266237258911133
+        },
+        "maxIntervalS": 0.10000000149011612,
+        "noise": {
+          "biasClock": [
+            [
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999439624929e-11
+            ]
+          ],
+          "gyroTurn": [
+            [
+              9.999999747378752e-06,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-06
+            ]
+          ],
+          "imu": [
+            [
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08
+            ]
+          ],
+          "rearAxle": [
+            [
+              0.04999999701976776,
+              0.0
+            ],
+            [
+              0.0,
+              0.04999999701976776
+            ]
+          ]
+        },
+        "pseudoMeasurementStride": 10,
+        "rearFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "roadMode": "observe"
+      },
+      "trace_sha256": "4f60cc13db84f439292a84d891ba3ed56d3a72807a60d1253ba0963fb64467ac",
+      "trace_bytes": 23682891,
+      "rows_sha256": "96e6e23ff949dafeced9d9b7110c1d7c02bdb9a5c4654ffd00b1dea4f6921e5c",
+      "execution": {
+        "command": [
+          "/private/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/private/tmp/navigation-full-observability/results/urban-short-turn-loop-nominal-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/private/tmp/navigation-full-observability/results/urban-short-turn-loop-nominal-001/full/observe",
+          "--road-benchmark",
+          "/private/tmp/navigation-full-observability/results/urban-short-turn-loop-nominal-001/full/observe.benchmark.json",
+          "--road-map",
+          "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+          "--road-mode",
+          "observe"
+        ],
+        "returncode": 0,
+        "wall_seconds": 2.871816332975868,
+        "full_json_sha256": "1a329671388bed6fc7495da0dfb80388d7bf90b19ca0142d1515403fd3623a80"
+      }
+    },
+    {
+      "dataset": "urban-short-turn-loop-nominal-002",
+      "variant": "full",
+      "mask": null,
+      "excluded_late_gnss_s": [],
+      "baseline_bits_sha256": "c365f2aa3e578639e0823b8ea612e26706cb9fa5d45d4070e95f1f1efd3060e9",
+      "epochs": 18247,
+      "association_epochs": 1825,
+      "first_epoch_s": 6.491169289767742,
+      "last_epoch_s": 189.8755166672468,
+      "graph_origin": [
+        43.474,
+        -79.71,
+        0.0
+      ],
+      "settings": {
+        "antennaFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bufferLatencyS": 0.1,
+        "constraints": {
+          "gyroTurn": true,
+          "minTurnRateRadps": 0.029999999329447746,
+          "rearAxle": true,
+          "turnConfidenceSigma": 3.0,
+          "turnQualificationS": 1.0
+        },
+        "harshBehaviorPreset": "balanced",
+        "initialization": {
+          "antennaHeightM": 0.0,
+          "coarseTiltSigmaRad": 0.0872664600610733,
+          "coarseYawSigmaRad": 0.13962633907794952,
+          "delayS": 0.0,
+          "gravityDurationS": 1.0,
+          "gravityResidualStdMps2": 0.10000000149011612,
+          "headingPriorRad": null,
+          "initialMotionForward": true,
+          "minimumTurnAngleRad": 0.3499999940395355,
+          "motionWindowMaxS": 10.0,
+          "motionYawSigmaRad": 0.3499999940395355,
+          "priorStd": [
+            10.0,
+            10.0,
+            15.0,
+            1.0,
+            1.0,
+            1.0,
+            0.09000000357627869,
+            0.09000000357627869,
+            0.18000000715255737,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.18000000715255737,
+            0.009999999776482582,
+            0.25,
+            0.5
+          ],
+          "rearAxleDistanceM": 0.0,
+          "stationaryGyroChangeGate": 16.266237258911133
+        },
+        "maxIntervalS": 0.10000000149011612,
+        "noise": {
+          "biasClock": [
+            [
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999439624929e-11
+            ]
+          ],
+          "gyroTurn": [
+            [
+              9.999999747378752e-06,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-06
+            ]
+          ],
+          "imu": [
+            [
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08
+            ]
+          ],
+          "rearAxle": [
+            [
+              0.04999999701976776,
+              0.0
+            ],
+            [
+              0.0,
+              0.04999999701976776
+            ]
+          ]
+        },
+        "pseudoMeasurementStride": 10,
+        "rearFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "roadMode": "observe"
+      },
+      "trace_sha256": "50368f7bd1b6aa15b1567d8ebe461bd8eb65ec12c76d27a34d17e5f4fd17ba17",
+      "trace_bytes": 26790404,
+      "rows_sha256": "8e04df918340a2659bc1370921332034c32d0ad621946ed815737380bdd27728",
+      "execution": {
+        "command": [
+          "/private/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/private/tmp/navigation-full-observability/results/urban-short-turn-loop-nominal-002/inputs",
+          "--profile-only",
+          "--export-run",
+          "/private/tmp/navigation-full-observability/results/urban-short-turn-loop-nominal-002/full/observe",
+          "--road-benchmark",
+          "/private/tmp/navigation-full-observability/results/urban-short-turn-loop-nominal-002/full/observe.benchmark.json",
+          "--road-map",
+          "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+          "--road-mode",
+          "observe"
+        ],
+        "returncode": 0,
+        "wall_seconds": 2.6061436249874532,
+        "full_json_sha256": "225001b4d497c8de905f49f5bfe7bfb221855cf6b8445dfbca80d6fc07a5ed3e"
+      }
+    },
+    {
+      "dataset": "urban-stop-go-tight-turns-nominal-001",
+      "variant": "full",
+      "mask": null,
+      "excluded_late_gnss_s": [],
+      "baseline_bits_sha256": "789c540b6814e0e120c9f3353c8849423570bb02128b3a127746e3d0d1c9d3bc",
+      "epochs": 52631,
+      "association_epochs": 5264,
+      "first_epoch_s": 3.536187210738659,
+      "last_epoch_s": 532.515837791562,
+      "graph_origin": [
+        43.474,
+        -79.71,
+        0.0
+      ],
+      "settings": {
+        "antennaFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bufferLatencyS": 0.1,
+        "constraints": {
+          "gyroTurn": true,
+          "minTurnRateRadps": 0.029999999329447746,
+          "rearAxle": true,
+          "turnConfidenceSigma": 3.0,
+          "turnQualificationS": 1.0
+        },
+        "harshBehaviorPreset": "balanced",
+        "initialization": {
+          "antennaHeightM": 0.0,
+          "coarseTiltSigmaRad": 0.0872664600610733,
+          "coarseYawSigmaRad": 0.13962633907794952,
+          "delayS": 0.0,
+          "gravityDurationS": 1.0,
+          "gravityResidualStdMps2": 0.10000000149011612,
+          "headingPriorRad": null,
+          "initialMotionForward": true,
+          "minimumTurnAngleRad": 0.3499999940395355,
+          "motionWindowMaxS": 10.0,
+          "motionYawSigmaRad": 0.3499999940395355,
+          "priorStd": [
+            10.0,
+            10.0,
+            15.0,
+            1.0,
+            1.0,
+            1.0,
+            0.09000000357627869,
+            0.09000000357627869,
+            0.18000000715255737,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.18000000715255737,
+            0.009999999776482582,
+            0.25,
+            0.5
+          ],
+          "rearAxleDistanceM": 0.0,
+          "stationaryGyroChangeGate": 16.266237258911133
+        },
+        "maxIntervalS": 0.10000000149011612,
+        "noise": {
+          "biasClock": [
+            [
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999439624929e-11
+            ]
+          ],
+          "gyroTurn": [
+            [
+              9.999999747378752e-06,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-06
+            ]
+          ],
+          "imu": [
+            [
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08
+            ]
+          ],
+          "rearAxle": [
+            [
+              0.04999999701976776,
+              0.0
+            ],
+            [
+              0.0,
+              0.04999999701976776
+            ]
+          ]
+        },
+        "pseudoMeasurementStride": 10,
+        "rearFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "roadMode": "observe"
+      },
+      "trace_sha256": "65c8fb8a3b38790eb667f80ab748482218b3669735ea5e6812773b38bc17a375",
+      "trace_bytes": 76906430,
+      "rows_sha256": "7a4324a78737b1f8dc04ba3ee690b96d8f5cf4267c56f57b1917c3d8ef2db7d0",
+      "execution": {
+        "command": [
+          "/private/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/private/tmp/navigation-full-observability/results/urban-stop-go-tight-turns-nominal-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/private/tmp/navigation-full-observability/results/urban-stop-go-tight-turns-nominal-001/full/observe",
+          "--road-benchmark",
+          "/private/tmp/navigation-full-observability/results/urban-stop-go-tight-turns-nominal-001/full/observe.benchmark.json",
+          "--road-map",
+          "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+          "--road-mode",
+          "observe"
+        ],
+        "returncode": 0,
+        "wall_seconds": 4.7994917089818045,
+        "full_json_sha256": "37462f8df9d56c460924a339bfaa55e5629926e77d5e0aae0c91fad425d4b3ba"
+      }
+    },
+    {
+      "dataset": "ios-mixed-road-drive-001",
+      "variant": "full",
+      "mask": null,
+      "excluded_late_gnss_s": [
+        543.6128425598145,
+        559.612796664238,
+        562.6127775907516,
+        565.6127569675446,
+        568.6127353906631,
+        571.6127116680145,
+        574.612686753273,
+        577.6126617193222,
+        580.6126357316971,
+        583.6126084327698,
+        586.6125808954239,
+        587.6125720739365,
+        589.612553358078,
+        590.612543463707,
+        592.6125249862671,
+        593.6125156879425,
+        595.6124963760376,
+        596.6124866008759,
+        598.6124671697617,
+        599.6124582290649,
+        601.6124386787415,
+        602.6124294996262,
+        604.612410068512,
+        605.6123999357224,
+        607.6123809814453,
+        608.6123706102371,
+        610.6123517751694,
+        611.612341761589,
+        613.6123218536377,
+        614.6123118400574,
+        616.6122926473618,
+        617.6122822761536,
+        619.6122636795044,
+        620.6122539043427,
+        622.6122341156006,
+        623.6122242212296,
+        625.6122040748596,
+        626.6121948957443,
+        628.6121745109558,
+        629.6121655702591,
+        630.6121551990509,
+        631.6121456623077,
+        632.6121346950531,
+        633.6121250391006,
+        634.611102938652,
+        635.611075758934,
+        637.6110894680023,
+        638.6110965013504,
+        640.6111501455307,
+        641.6111789941788,
+        643.6112685203552,
+        644.6113058328629,
+        646.6114057302475,
+        647.611445069313,
+        648.6115084886551,
+        649.6115713119507,
+        650.6116306781769,
+        651.6116871833801,
+        652.6117377281189,
+        653.6117860078812,
+        654.6118301153183,
+        655.6118725538254,
+        656.6119109392166,
+        657.6119465827942,
+        658.6119805574417,
+        659.6120113134384,
+        660.6120405197144,
+        661.6120674610138,
+        662.6120917797089,
+        663.6121147871017,
+        664.6121361255646,
+        665.6121565103531,
+        666.6121739149094,
+        667.6121908426285,
+        668.6122070550919,
+        669.6122204065323,
+        670.6122334003448,
+        671.6122454404831,
+        672.6122560501099
+      ],
+      "baseline_bits_sha256": "7628b26db27fc265e37c44a1be5c7e65dcd9fa3bf29b6d8bea5c8af3ed1e891e",
+      "epochs": 64635,
+      "association_epochs": 6464,
+      "first_epoch_s": 24.631024718284607,
+      "last_epoch_s": 672.942376613617,
+      "graph_origin": [
+        43.474,
+        -79.71,
+        0.0
+      ],
+      "settings": {
+        "antennaFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bufferLatencyS": 0.1,
+        "constraints": {
+          "gyroTurn": true,
+          "minTurnRateRadps": 0.029999999329447746,
+          "rearAxle": true,
+          "turnConfidenceSigma": 3.0,
+          "turnQualificationS": 1.0
+        },
+        "harshBehaviorPreset": "balanced",
+        "initialization": {
+          "antennaHeightM": 0.0,
+          "coarseTiltSigmaRad": 0.0872664600610733,
+          "coarseYawSigmaRad": 0.13962633907794952,
+          "delayS": 0.0,
+          "gravityDurationS": 1.0,
+          "gravityResidualStdMps2": 0.10000000149011612,
+          "headingPriorRad": null,
+          "initialMotionForward": true,
+          "minimumTurnAngleRad": 0.3499999940395355,
+          "motionWindowMaxS": 10.0,
+          "motionYawSigmaRad": 0.3499999940395355,
+          "priorStd": [
+            10.0,
+            10.0,
+            15.0,
+            1.0,
+            1.0,
+            1.0,
+            0.09000000357627869,
+            0.09000000357627869,
+            0.18000000715255737,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.18000000715255737,
+            0.009999999776482582,
+            0.25,
+            0.5
+          ],
+          "rearAxleDistanceM": 0.0,
+          "stationaryGyroChangeGate": 16.266237258911133
+        },
+        "maxIntervalS": 0.10000000149011612,
+        "noise": {
+          "biasClock": [
+            [
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999439624929e-11
+            ]
+          ],
+          "gyroTurn": [
+            [
+              9.999999747378752e-06,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-06
+            ]
+          ],
+          "imu": [
+            [
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08
+            ]
+          ],
+          "rearAxle": [
+            [
+              0.04999999701976776,
+              0.0
+            ],
+            [
+              0.0,
+              0.04999999701976776
+            ]
+          ]
+        },
+        "pseudoMeasurementStride": 10,
+        "rearFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "roadMode": "observe"
+      },
+      "trace_sha256": "5de250d4904cf93481897d320769239fe7cd9d36328149a945a3630cb66db6a9",
+      "trace_bytes": 88762458,
+      "rows_sha256": "0cc392fd29e3d37692d61a057de640ee7ce6f791f2354992a73ba84acb308d08",
+      "execution": {
+        "command": [
+          "/private/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/private/tmp/navigation-full-observability/results/ios-mixed-road-drive-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/private/tmp/navigation-full-observability/results/ios-mixed-road-drive-001/full/observe",
+          "--road-benchmark",
+          "/private/tmp/navigation-full-observability/results/ios-mixed-road-drive-001/full/observe.benchmark.json",
+          "--road-map",
+          "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+          "--road-mode",
+          "observe"
+        ],
+        "returncode": 0,
+        "wall_seconds": 5.353843083023094,
+        "full_json_sha256": "dc37d66c185bd9699feb304be846fee3fa200a53ec5f87823ebaa7240db253e3"
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "full",
+      "mask": null,
+      "excluded_late_gnss_s": [],
+      "baseline_bits_sha256": "47997806c68c1d8515be5bc181f949cf8afb251588da53809b3ef5cda1a81f72",
+      "epochs": 201708,
+      "association_epochs": 20171,
+      "first_epoch_s": 121.51042543113232,
+      "last_epoch_s": 2148.593377702713,
+      "graph_origin": [
+        43.474,
+        -79.71,
+        0.0
+      ],
+      "settings": {
+        "antennaFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bufferLatencyS": 0.1,
+        "constraints": {
+          "gyroTurn": true,
+          "minTurnRateRadps": 0.029999999329447746,
+          "rearAxle": true,
+          "turnConfidenceSigma": 3.0,
+          "turnQualificationS": 1.0
+        },
+        "harshBehaviorPreset": "balanced",
+        "initialization": {
+          "antennaHeightM": 0.0,
+          "coarseTiltSigmaRad": 0.0872664600610733,
+          "coarseYawSigmaRad": 0.13962633907794952,
+          "delayS": 0.0,
+          "gravityDurationS": 1.0,
+          "gravityResidualStdMps2": 0.10000000149011612,
+          "headingPriorRad": null,
+          "initialMotionForward": true,
+          "minimumTurnAngleRad": 0.3499999940395355,
+          "motionWindowMaxS": 10.0,
+          "motionYawSigmaRad": 0.3499999940395355,
+          "priorStd": [
+            10.0,
+            10.0,
+            15.0,
+            1.0,
+            1.0,
+            1.0,
+            0.09000000357627869,
+            0.09000000357627869,
+            0.18000000715255737,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.18000000715255737,
+            0.009999999776482582,
+            0.25,
+            0.5
+          ],
+          "rearAxleDistanceM": 0.0,
+          "stationaryGyroChangeGate": 16.266237258911133
+        },
+        "maxIntervalS": 0.10000000149011612,
+        "noise": {
+          "biasClock": [
+            [
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999439624929e-11
+            ]
+          ],
+          "gyroTurn": [
+            [
+              9.999999747378752e-06,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-06
+            ]
+          ],
+          "imu": [
+            [
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08
+            ]
+          ],
+          "rearAxle": [
+            [
+              0.04999999701976776,
+              0.0
+            ],
+            [
+              0.0,
+              0.04999999701976776
+            ]
+          ]
+        },
+        "pseudoMeasurementStride": 10,
+        "rearFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "roadMode": "observe"
+      },
+      "trace_sha256": "43a677eb782c4f2c957a39031c2ae4e006c0b5c41bd615a03d8835f7de3a635c",
+      "trace_bytes": 292148377,
+      "rows_sha256": "c95b82665f0716777b58ac16e4aff0bb6bead00d46a6a7367355e114c5bc30bb",
+      "execution": {
+        "command": [
+          "/private/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/full/observe",
+          "--road-benchmark",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/full/observe.benchmark.json",
+          "--road-map",
+          "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+          "--road-mode",
+          "observe"
+        ],
+        "returncode": 0,
+        "wall_seconds": 13.181854958005715,
+        "full_json_sha256": "9233684f9cd46add8be5c49fc9128465bba83f2f40196045c77b6274cb8c9ef2"
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_15s",
+      "mask": [
+        160,
+        175
+      ],
+      "excluded_late_gnss_s": [],
+      "baseline_bits_sha256": "913100d4fcb4a7f8219d4354e5c457ee5cc8a2442b3981ee161bf56e670ea565",
+      "epochs": 201708,
+      "association_epochs": 20171,
+      "first_epoch_s": 121.51042543113232,
+      "last_epoch_s": 2148.593377702713,
+      "graph_origin": [
+        43.474,
+        -79.71,
+        0.0
+      ],
+      "settings": {
+        "antennaFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bufferLatencyS": 0.1,
+        "constraints": {
+          "gyroTurn": true,
+          "minTurnRateRadps": 0.029999999329447746,
+          "rearAxle": true,
+          "turnConfidenceSigma": 3.0,
+          "turnQualificationS": 1.0
+        },
+        "harshBehaviorPreset": "balanced",
+        "initialization": {
+          "antennaHeightM": 0.0,
+          "coarseTiltSigmaRad": 0.0872664600610733,
+          "coarseYawSigmaRad": 0.13962633907794952,
+          "delayS": 0.0,
+          "gravityDurationS": 1.0,
+          "gravityResidualStdMps2": 0.10000000149011612,
+          "headingPriorRad": null,
+          "initialMotionForward": true,
+          "minimumTurnAngleRad": 0.3499999940395355,
+          "motionWindowMaxS": 10.0,
+          "motionYawSigmaRad": 0.3499999940395355,
+          "priorStd": [
+            10.0,
+            10.0,
+            15.0,
+            1.0,
+            1.0,
+            1.0,
+            0.09000000357627869,
+            0.09000000357627869,
+            0.18000000715255737,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.18000000715255737,
+            0.009999999776482582,
+            0.25,
+            0.5
+          ],
+          "rearAxleDistanceM": 0.0,
+          "stationaryGyroChangeGate": 16.266237258911133
+        },
+        "maxIntervalS": 0.10000000149011612,
+        "noise": {
+          "biasClock": [
+            [
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999439624929e-11
+            ]
+          ],
+          "gyroTurn": [
+            [
+              9.999999747378752e-06,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-06
+            ]
+          ],
+          "imu": [
+            [
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08
+            ]
+          ],
+          "rearAxle": [
+            [
+              0.04999999701976776,
+              0.0
+            ],
+            [
+              0.0,
+              0.04999999701976776
+            ]
+          ]
+        },
+        "pseudoMeasurementStride": 10,
+        "rearFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "roadMode": "observe"
+      },
+      "trace_sha256": "97a6d47d46d93c43f24e88342b62f61e6b8d64b69a19cbe219e67c171daac0d1",
+      "trace_bytes": 291917573,
+      "rows_sha256": "0435c9d09b7a2d6e8a1c52a0a4a8d391d97b2e5767cd5c901d952432e7548a83",
+      "execution": {
+        "command": [
+          "/private/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_15s/observe",
+          "--road-benchmark",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_15s/observe.benchmark.json",
+          "--road-map",
+          "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+          "--road-mode",
+          "observe"
+        ],
+        "returncode": 0,
+        "wall_seconds": 13.400270458019804,
+        "full_json_sha256": "6e5e445ec62ae3d9b50e8fb8163677b78b817edfd3ed24e997f1fa9a886b07fd"
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_30s",
+      "mask": [
+        180,
+        210
+      ],
+      "excluded_late_gnss_s": [],
+      "baseline_bits_sha256": "1f21f592cd5b82a31b3c5acf70b7b08961b2f9593c299ec8a7ef78030980363c",
+      "epochs": 201708,
+      "association_epochs": 20171,
+      "first_epoch_s": 121.51042543113232,
+      "last_epoch_s": 2148.593377702713,
+      "graph_origin": [
+        43.474,
+        -79.71,
+        0.0
+      ],
+      "settings": {
+        "antennaFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bufferLatencyS": 0.1,
+        "constraints": {
+          "gyroTurn": true,
+          "minTurnRateRadps": 0.029999999329447746,
+          "rearAxle": true,
+          "turnConfidenceSigma": 3.0,
+          "turnQualificationS": 1.0
+        },
+        "harshBehaviorPreset": "balanced",
+        "initialization": {
+          "antennaHeightM": 0.0,
+          "coarseTiltSigmaRad": 0.0872664600610733,
+          "coarseYawSigmaRad": 0.13962633907794952,
+          "delayS": 0.0,
+          "gravityDurationS": 1.0,
+          "gravityResidualStdMps2": 0.10000000149011612,
+          "headingPriorRad": null,
+          "initialMotionForward": true,
+          "minimumTurnAngleRad": 0.3499999940395355,
+          "motionWindowMaxS": 10.0,
+          "motionYawSigmaRad": 0.3499999940395355,
+          "priorStd": [
+            10.0,
+            10.0,
+            15.0,
+            1.0,
+            1.0,
+            1.0,
+            0.09000000357627869,
+            0.09000000357627869,
+            0.18000000715255737,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.18000000715255737,
+            0.009999999776482582,
+            0.25,
+            0.5
+          ],
+          "rearAxleDistanceM": 0.0,
+          "stationaryGyroChangeGate": 16.266237258911133
+        },
+        "maxIntervalS": 0.10000000149011612,
+        "noise": {
+          "biasClock": [
+            [
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999439624929e-11
+            ]
+          ],
+          "gyroTurn": [
+            [
+              9.999999747378752e-06,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-06
+            ]
+          ],
+          "imu": [
+            [
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08
+            ]
+          ],
+          "rearAxle": [
+            [
+              0.04999999701976776,
+              0.0
+            ],
+            [
+              0.0,
+              0.04999999701976776
+            ]
+          ]
+        },
+        "pseudoMeasurementStride": 10,
+        "rearFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "roadMode": "observe"
+      },
+      "trace_sha256": "a8befb99de455da671f744488f256611b87058d0411a4d7ebcad903b003f7b2c",
+      "trace_bytes": 291677509,
+      "rows_sha256": "5e487f249f7c911b469fe5b36b4c93e67a3a56252cba616dec2e76fa33af9736",
+      "execution": {
+        "command": [
+          "/private/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_30s/observe",
+          "--road-benchmark",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_30s/observe.benchmark.json",
+          "--road-map",
+          "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+          "--road-mode",
+          "observe"
+        ],
+        "returncode": 0,
+        "wall_seconds": 13.11395058297785,
+        "full_json_sha256": "e8e5ce5ce6b17a19a8ce15b6472c4071a720c735d27fbc9b1af02f824ade9550"
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_60s",
+      "mask": [
+        180,
+        240
+      ],
+      "excluded_late_gnss_s": [],
+      "baseline_bits_sha256": "937f75fc9eb2c327a09995d83060450ef26a4b5f49ae6e66cfed40e3b81d9be2",
+      "epochs": 201708,
+      "association_epochs": 20171,
+      "first_epoch_s": 121.51042543113232,
+      "last_epoch_s": 2148.593377702713,
+      "graph_origin": [
+        43.474,
+        -79.71,
+        0.0
+      ],
+      "settings": {
+        "antennaFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bufferLatencyS": 0.1,
+        "constraints": {
+          "gyroTurn": true,
+          "minTurnRateRadps": 0.029999999329447746,
+          "rearAxle": true,
+          "turnConfidenceSigma": 3.0,
+          "turnQualificationS": 1.0
+        },
+        "harshBehaviorPreset": "balanced",
+        "initialization": {
+          "antennaHeightM": 0.0,
+          "coarseTiltSigmaRad": 0.0872664600610733,
+          "coarseYawSigmaRad": 0.13962633907794952,
+          "delayS": 0.0,
+          "gravityDurationS": 1.0,
+          "gravityResidualStdMps2": 0.10000000149011612,
+          "headingPriorRad": null,
+          "initialMotionForward": true,
+          "minimumTurnAngleRad": 0.3499999940395355,
+          "motionWindowMaxS": 10.0,
+          "motionYawSigmaRad": 0.3499999940395355,
+          "priorStd": [
+            10.0,
+            10.0,
+            15.0,
+            1.0,
+            1.0,
+            1.0,
+            0.09000000357627869,
+            0.09000000357627869,
+            0.18000000715255737,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.18000000715255737,
+            0.009999999776482582,
+            0.25,
+            0.5
+          ],
+          "rearAxleDistanceM": 0.0,
+          "stationaryGyroChangeGate": 16.266237258911133
+        },
+        "maxIntervalS": 0.10000000149011612,
+        "noise": {
+          "biasClock": [
+            [
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999439624929e-11
+            ]
+          ],
+          "gyroTurn": [
+            [
+              9.999999747378752e-06,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-06
+            ]
+          ],
+          "imu": [
+            [
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08
+            ]
+          ],
+          "rearAxle": [
+            [
+              0.04999999701976776,
+              0.0
+            ],
+            [
+              0.0,
+              0.04999999701976776
+            ]
+          ]
+        },
+        "pseudoMeasurementStride": 10,
+        "rearFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "roadMode": "observe"
+      },
+      "trace_sha256": "b5645681035a6ba023648dcc396ee2942828cb66e8b8895b008b0f673777457a",
+      "trace_bytes": 291223251,
+      "rows_sha256": "c95e60207bc16e83f72ccdb94294b4750422fc427ed19076d7112092f94db57a",
+      "execution": {
+        "command": [
+          "/private/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_60s/observe",
+          "--road-benchmark",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_60s/observe.benchmark.json",
+          "--road-map",
+          "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+          "--road-mode",
+          "observe"
+        ],
+        "returncode": 0,
+        "wall_seconds": 14.834773999988101,
+        "full_json_sha256": "b23cff53a61881b474156b4dfbdd02b14d74334d0fc25574f8d28cb6e9b4518b"
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_120s",
+      "mask": [
+        700,
+        820
+      ],
+      "excluded_late_gnss_s": [],
+      "baseline_bits_sha256": "e739225dde762312d3717b4fd5762576fdaf975b4809e35e4d0ab8726b98294b",
+      "epochs": 201708,
+      "association_epochs": 20171,
+      "first_epoch_s": 121.51042543113232,
+      "last_epoch_s": 2148.593377702713,
+      "graph_origin": [
+        43.474,
+        -79.71,
+        0.0
+      ],
+      "settings": {
+        "antennaFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bufferLatencyS": 0.1,
+        "constraints": {
+          "gyroTurn": true,
+          "minTurnRateRadps": 0.029999999329447746,
+          "rearAxle": true,
+          "turnConfidenceSigma": 3.0,
+          "turnQualificationS": 1.0
+        },
+        "harshBehaviorPreset": "balanced",
+        "initialization": {
+          "antennaHeightM": 0.0,
+          "coarseTiltSigmaRad": 0.0872664600610733,
+          "coarseYawSigmaRad": 0.13962633907794952,
+          "delayS": 0.0,
+          "gravityDurationS": 1.0,
+          "gravityResidualStdMps2": 0.10000000149011612,
+          "headingPriorRad": null,
+          "initialMotionForward": true,
+          "minimumTurnAngleRad": 0.3499999940395355,
+          "motionWindowMaxS": 10.0,
+          "motionYawSigmaRad": 0.3499999940395355,
+          "priorStd": [
+            10.0,
+            10.0,
+            15.0,
+            1.0,
+            1.0,
+            1.0,
+            0.09000000357627869,
+            0.09000000357627869,
+            0.18000000715255737,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.0020000000949949026,
+            0.15000000596046448,
+            0.15000000596046448,
+            0.18000000715255737,
+            0.009999999776482582,
+            0.25,
+            0.5
+          ],
+          "rearAxleDistanceM": 0.0,
+          "stationaryGyroChangeGate": 16.266237258911133
+        },
+        "maxIntervalS": 0.10000000149011612,
+        "noise": {
+          "biasClock": [
+            [
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999439624929e-11,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.000000082740371e-09,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999439624929e-11
+            ]
+          ],
+          "gyroTurn": [
+            [
+              9.999999747378752e-06,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-06
+            ]
+          ],
+          "imu": [
+            [
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              9.999999747378752e-05,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.999999406318238e-08
+            ]
+          ],
+          "rearAxle": [
+            [
+              0.04999999701976776,
+              0.0
+            ],
+            [
+              0.0,
+              0.04999999701976776
+            ]
+          ]
+        },
+        "pseudoMeasurementStride": 10,
+        "rearFixedCar": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "roadMode": "observe"
+      },
+      "trace_sha256": "ed8c36b6bbc17e870e0be43c16d34ce3771f180b7ea3b5128f1375555f2ecbf0",
+      "trace_bytes": 290308133,
+      "rows_sha256": "1f4965ba2b498c88f235d1eba0877d00bc12a74a1b5f60c2105618d28b28d474",
+      "execution": {
+        "command": [
+          "/private/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_120s/observe",
+          "--road-benchmark",
+          "/private/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_120s/observe.benchmark.json",
+          "--road-map",
+          "/Users/yongkyunshin/Dev/navigation_research/integration/current_fusion/maps/road-graph.json",
+          "--road-mode",
+          "observe"
+        ],
+        "returncode": 0,
+        "wall_seconds": 18.916956792003475,
+        "full_json_sha256": "eac29513339b7e21931beb95b32263b0cc43e731e3d2177f8057858dc425804a"
+      }
+    }
+  ]
+}

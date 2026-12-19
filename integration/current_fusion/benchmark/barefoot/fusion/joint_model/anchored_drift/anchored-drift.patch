@@ -1,0 +1,1976 @@
+diff --git a/sensor_fusion/src/fusion.rs b/sensor_fusion/src/fusion.rs
+index ee0783f..1b5c007 100644
+--- a/sensor_fusion/src/fusion.rs
++++ b/sensor_fusion/src/fusion.rs
+@@ -1240,7 +1240,7 @@ impl SensorFusion {
+                     observation = Some(g);
+                 }
+             }
+-            let corridor = callbacks.corridor(entry.interval.end_s, filter);
++            let corridor = callbacks.corridor_at_measurements(entry.interval.end_s, filter, observation.is_some());
+             let report = match filter.step_with_aperture_and_road(
+                 entry.interval,
+                 Observations {
+diff --git a/sensor_fusion/src/navigation/dense.rs b/sensor_fusion/src/navigation/dense.rs
+index 7a55201..35a6acd 100644
+--- a/sensor_fusion/src/navigation/dense.rs
++++ b/sensor_fusion/src/navigation/dense.rs
+@@ -9,7 +9,9 @@ use super::estimation::{
+     BlockDiagnostic, ConditionError, MeasurementKind, ObservationBlock, UpdateDiagnostics,
+ };
+ use super::state::ErrorState;
+-use crate::research_road::{self, CorridorReport, MapCross, RoadConditioning};
++use crate::research_road::{
++    self, CorridorReport, CorridorStatus, MapCross, RoadConditioning, joint,
++};
+ #[cfg(not(feature = "std"))]
+ #[allow(unused_imports)]
+ use stack_algebra::Float as _;
+@@ -72,6 +74,7 @@ pub(crate) struct DenseCorrection {
+     pub diagnostics: UpdateDiagnostics,
+     pub road_cross: Option<MapCross>,
+     pub road_report: Option<CorridorReport>,
++    pub joint_road: Option<joint::JointOffsetState>,
+ }
+ 
+ pub(crate) struct DenseConditioner<'a, const C: usize> {
+@@ -189,7 +192,11 @@ impl<'a, const C: usize> DenseConditioner<'a, C> {
+         &self,
+         road: Option<RoadConditioning<'_>>,
+     ) -> Result<DenseCorrection, NumericalError> {
+-        let mut road_cross = road.map(|r| research_road::forecast_cross(&self.error, r.cross));
++        let joint_context = road.and_then(|r| r.joint);
++        let mut joint_state = joint_context.map(|r| r.state.forecast(&self.error, r.dt, r.epoch_s));
++        let mut road_cross = road
++            .filter(|r| r.joint.is_none())
++            .map(|r| research_road::forecast_cross(&self.error, r.cross));
+         // Prediction-only epochs have no joint observation covariance to build.
+         if self.rows == 0 {
+             let mut covariance = Matrix::zeros();
+@@ -212,7 +219,15 @@ impl<'a, const C: usize> DenseConditioner<'a, C> {
+                 reset_covariance(&mut covariance, &delta);
+                 reset_cross(road_cross.as_mut().expect("enabled map"), &delta);
+             }
+-            return self.corrected(covariance, delta, road_cross, road_report);
++            let road_report = road_report.or_else(|| {
++                if joint_context.is_some() {
++                    road.and_then(|r| r.observation)
++                        .map(|o| CorridorReport::new(o, CorridorStatus::MeasurementNotAccepted))
++                } else {
++                    None
++                }
++            });
++            return self.corrected(covariance, delta, road_cross, road_report, joint_state);
+         }
+         // Lower triangle contains both state covariance and the joint likelihood.
+         let mut joint = [[0.0; JOINT]; JOINT];
+@@ -243,6 +258,18 @@ impl<'a, const C: usize> DenseConditioner<'a, C> {
+                 }
+             }
+         }
++        let mut joint_residual = [0.0f64; OBS];
++        if let Some(context) = joint_context
++            && joint_state
++                .as_ref()
++                .is_some_and(|state| state.support().is_some())
++        {
++            for (i, value) in joint_residual.iter_mut().enumerate().take(self.rows) {
++                *value = (0..N)
++                    .map(|j| f64::from(self.factors[i][j]) * context.state.cross[j])
++                    .sum();
++            }
++        }
+         let mut delta = ErrorState::zeros();
+         for i in 0..self.rows {
+             let axis = N + i;
+@@ -260,6 +287,9 @@ impl<'a, const C: usize> DenseConditioner<'a, C> {
+             for (later, row) in joint[..N + self.rows].iter().enumerate().skip(axis + 1) {
+                 innovation[later] = row[axis];
+             }
++            if let Some(state) = joint_state.as_mut() {
++                state.sensor_update(&innovation[..N], joint_residual[i], variance, residual[i]);
++            }
+             for j in 0..N {
+                 let gain = innovation[j] * inverse;
+                 if !self.considered[j] {
+@@ -283,7 +313,10 @@ impl<'a, const C: usize> DenseConditioner<'a, C> {
+                 let axis_j = N + j;
+                 let gain = joint[axis_j][axis] * inverse;
+                 residual[j] -= gain * residual[i];
+-                if road.is_some() {
++                if joint_context.is_some() {
++                    joint_residual[j] -= f64::from(gain) * joint_residual[i];
++                }
++                if road_cross.is_some() {
+                     for map_axis in 0..2 {
+                         map_residual[j][map_axis] -= gain * map_residual[i][map_axis];
+                     }
+@@ -301,21 +334,48 @@ impl<'a, const C: usize> DenseConditioner<'a, C> {
+         }
+ 
+         let mut covariance = Matrix::<N, N>::from_fn(|i, j| joint[i.max(j)][i.min(j)]);
+-        let road_report = match (road, road_cross.as_mut()) {
+-            (Some(context), Some(cross)) => research_road::condition_corridor(
+-                context,
+-                &mut covariance,
+-                cross,
+-                &mut delta,
+-                &self.considered,
+-            ),
+-            _ => None,
++        let road_report = if let (Some(r), Some(context), Some(state)) =
++            (road, joint_context, joint_state.as_mut())
++        {
++            r.observation.map(|observation| {
++                let gnss_accepted =
++                    self.diagnostics.blocks[MeasurementKind::GnssPosition.index()].accepted;
++                if gnss_accepted
++                    || self.diagnostics.blocks[MeasurementKind::RearAxleVelocity.index()].accepted
++                {
++                    joint::condition(
++                        context,
++                        observation,
++                        &mut covariance,
++                        state,
++                        &mut delta,
++                        &self.considered,
++                        gnss_accepted,
++                    )
++                } else {
++                    CorridorReport::new(observation, CorridorStatus::MeasurementNotAccepted)
++                }
++            })
++        } else {
++            match (road, road_cross.as_mut()) {
++                (Some(context), Some(cross)) => research_road::condition_corridor(
++                    context,
++                    &mut covariance,
++                    cross,
++                    &mut delta,
++                    &self.considered,
++                ),
++                _ => None,
++            }
+         };
+         reset_covariance(&mut covariance, &delta);
+         if let Some(cross) = road_cross.as_mut() {
+             reset_cross(cross, &delta);
+         }
+-        self.corrected(covariance, delta, road_cross, road_report)
++        if let Some(state) = joint_state.as_mut() {
++            state.reset_cross(&delta);
++        }
++        self.corrected(covariance, delta, road_cross, road_report, joint_state)
+     }
+ 
+     fn corrected(
+@@ -324,6 +384,7 @@ impl<'a, const C: usize> DenseConditioner<'a, C> {
+         delta: ErrorState,
+         road_cross: Option<MapCross>,
+         road_report: Option<CorridorReport>,
++        joint_road: Option<joint::JointOffsetState>,
+     ) -> Result<DenseCorrection, NumericalError> {
+         validate_covariance(&covariance)?;
+         if !delta.iter().all(|v| v.is_finite()) {
+@@ -343,6 +404,7 @@ impl<'a, const C: usize> DenseConditioner<'a, C> {
+             diagnostics: self.diagnostics,
+             road_cross,
+             road_report,
++            joint_road,
+         })
+     }
+ }
+@@ -658,6 +720,7 @@ mod tests {
+                 cross: &cross,
+                 position_e: position,
+                 observation: Some(corridor),
++                joint: None,
+             }))
+             .unwrap();
+         assert!(actual.road_report.unwrap().applied());
+diff --git a/sensor_fusion/src/navigation/filter.rs b/sensor_fusion/src/navigation/filter.rs
+index d6e7b1e..1b3f619 100644
+--- a/sensor_fusion/src/navigation/filter.rs
++++ b/sensor_fusion/src/navigation/filter.rs
+@@ -9,8 +9,8 @@ use super::measurement::{self, Model};
+ use super::prediction::{ImuInput, Prediction, nominal_end};
+ use super::state::{ErrorState, ModelError, NominalState};
+ use crate::research_road::{
+-    self, CorridorObservation, CorridorReport, CorridorStatus, MapCross, MapPrior,
+-    RoadConditioning, RoadError, RoadSnapshot, RoadState,
++    CorridorObservation, CorridorReport, CorridorStatus, MapPrior, RoadConditioning, RoadError,
++    RoadForecast, RoadSnapshot, RoadState, joint,
+ };
+ #[cfg(not(feature = "std"))]
+ #[allow(unused_imports)] // Tests or unified dependencies can also link std.
+@@ -295,6 +295,14 @@ impl NavigationFilter {
+         self.road.as_ref().map(RoadState::snapshot)
+     }
+ 
++    pub fn research_nhc_due(&self) -> bool {
++        self.intervals_since_pseudo + 1 == self.config.pseudo_measurement_stride.get()
++    }
++
++    pub fn research_drift_support(&self) -> Option<(u64, f64, Position<Ecef>)> {
++        self.road.as_ref()?.joint.as_ref()?.support()
++    }
++
+     pub fn research_road_report(&self) -> Option<CorridorReport> {
+         self.road_report
+     }
+@@ -305,7 +313,7 @@ impl NavigationFilter {
+     pub fn research_current_covariance(&self) -> Result<DenseCovariance, FilterError> {
+         if let Some(batch) = &self.pending_covariance {
+             let mut covariance = DenseCovariance(Matrix::zeros());
+-            self.flush_covariance(batch, &mut covariance)?;
++            self.flush_covariance(batch, &mut covariance, self.epoch_s)?;
+             Ok(covariance)
+         } else {
+             Ok(self.covariance)
+@@ -389,7 +397,15 @@ impl NavigationFilter {
+         }
+         let original_observations = observations;
+         let mut withheld_report = None;
++        let joint_enabled = self.road.as_ref().is_some_and(|r| r.joint.is_some());
+         let corridor = corridor.filter(|observation| {
++            if joint_enabled
++                && observations.gnss.is_none()
++                && (!self.research_nhc_due() || !observations.constraints.rear_axle)
++            {
++                return false;
++            }
++
+             let check = self
+                 .road
+                 .as_ref()
+@@ -469,10 +485,12 @@ impl NavigationFilter {
+             }
+             if batch.apertures == stride {
+                 let mut candidate_covariance = DenseCovariance(Matrix::zeros());
+-                let cross = self.flush_covariance(&batch, &mut candidate_covariance)?;
++                let cross =
++                    self.flush_covariance(&batch, &mut candidate_covariance, interval.end_s)?;
+                 self.covariance = candidate_covariance;
+                 if let (Some(road), Some(cross)) = (self.road.as_mut(), cross) {
+-                    road.cross = cross;
++                    road.cross = cross.cross;
++                    road.joint = cross.joint;
+                     road.covariance_epoch_s = interval.end_s;
+                 }
+                 self.pending_covariance = None;
+@@ -498,7 +516,7 @@ impl NavigationFilter {
+         let mut forecast_cross = None;
+         let prior = if let Some(batch) = &self.pending_covariance {
+             forecast = DenseCovariance(Matrix::zeros());
+-            forecast_cross = self.flush_covariance(batch, &mut forecast)?;
++            forecast_cross = self.flush_covariance(batch, &mut forecast, interval.start_s)?;
+             &forecast
+         } else {
+             &self.covariance
+@@ -509,9 +527,23 @@ impl NavigationFilter {
+         let prediction = prediction_storage.as_ref().map_err(|error| *error)?;
+         let road = self.road.as_ref().map(|map| RoadConditioning {
+             prior: &map.prior,
+-            cross: forecast_cross.as_ref().unwrap_or(&map.cross),
++            cross: forecast_cross
++                .as_ref()
++                .map(|f| &f.cross)
++                .unwrap_or(&map.cross),
+             position_e: prediction.end.x_e,
+             observation: corridor,
++            joint: forecast_cross
++                .as_ref()
++                .and_then(|f| f.joint.as_ref())
++                .or(map.joint.as_ref())
++                .map(|state| joint::JointConditioning {
++                    state,
++                    nominal: &prediction.end,
++                    rear_fixed_car: self.config.geometry.rear_fixed_car,
++                    dt,
++                    epoch_s: interval.end_s,
++                }),
+         });
+         let mut correction_storage = self.condition(
+             prior,
+@@ -549,6 +581,7 @@ impl NavigationFilter {
+         }
+         if let Some(report) = correction.road_report
+             && !report.applied()
++            && !joint_enabled
+         {
+             // A tentative map factor can force an earlier covariance flush.
+             // When it contributes nothing, replay the untouched prior through
+@@ -575,6 +608,10 @@ impl NavigationFilter {
+                 map.consume(report.cell_id);
+             }
+         }
++        if let (Some(map), Some(joint)) = (self.road.as_mut(), correction.joint_road) {
++            map.joint = Some(joint);
++            map.covariance_epoch_s = interval.end_s;
++        }
+         self.road_report = correction.road_report.or(withheld_report);
+         self.pending_covariance = None;
+         self.epoch_s = interval.end_s;
+@@ -596,7 +633,8 @@ impl NavigationFilter {
+         &self,
+         batch: &PendingCovariance,
+         candidate: &mut DenseCovariance,
+-    ) -> Result<Option<MapCross>, FilterError> {
++        end_s: f64,
++    ) -> Result<Option<RoadForecast>, FilterError> {
+         let prediction = batch.prediction()?;
+         let white = self.config.noise.imu.factor();
+         let mut factor = Factor::<21, FORECAST_FACTOR_COLUMNS>::zero();
+@@ -609,7 +647,7 @@ impl NavigationFilter {
+         Ok(self
+             .road
+             .as_ref()
+-            .map(|road| research_road::forecast_cross(&factor, &road.cross)))
++            .map(|road| road.forecast(&factor, batch.duration, end_s)))
+     }
+ 
+     #[allow(clippy::too_many_arguments)]
+@@ -1227,7 +1265,13 @@ mod tests {
+                 )
+                 .unwrap();
+             let mut candidate = DenseCovariance(Matrix::zeros());
+-            filter.flush_covariance(&batch, &mut candidate).unwrap();
++            filter
++                .flush_covariance(
++                    &batch,
++                    &mut candidate,
++                    batch.start_s + f64::from(batch.duration),
++                )
++                .unwrap();
+             assert_eq!(candidate.0, reference.estimate.covariance.0);
+             assert_eq!(filter.covariance().to_covariance(), prior);
+         }
+diff --git a/sensor_fusion/src/research_road.rs b/sensor_fusion/src/research_road.rs
+index 5d265ab..f1da927 100644
+--- a/sensor_fusion/src/research_road.rs
++++ b/sensor_fusion/src/research_road.rs
+@@ -21,6 +21,8 @@ use stack_algebra::{Factor, Matrix, Vector};
+ // research budget (16 KiB of IDs) so its later GNSS outages remain evaluable.
+ pub const MAX_ROAD_CELLS: usize = 2048;
+ pub(crate) type MapCross = Matrix<21, 2>;
++pub(crate) mod joint;
++pub use joint::JointRoadIdentity;
+ 
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub enum RoadError {
+@@ -35,6 +37,7 @@ pub struct MapPrior {
+     /// Orthonormal fixed east/north directions expressed in ECEF.
+     pub basis_e: [Vector3<Ecef>; 2],
+     pub covariance_m2: Matrix<2, 2>,
++    joint: bool,
+ }
+ 
+ impl MapPrior {
+@@ -47,11 +50,17 @@ impl MapPrior {
+             patch_id,
+             basis_e,
+             covariance_m2,
++            joint: false,
+         };
+         prior.validate()?;
+         Ok(prior)
+     }
+ 
++    pub fn gnss_anchored_drift(mut self) -> Self {
++        self.joint = true;
++        self
++    }
++
+     pub(crate) fn validate(&self) -> Result<(), RoadError> {
+         let [a, b] = self.basis_e;
+         let u = &self.covariance_m2;
+@@ -91,6 +100,7 @@ pub struct CorridorObservation {
+     pub normal_e: Vector3<Ecef>,
+     pub half_width_m: f32,
+     pub local_variance_m2: f32,
++    pub joint_identity: Option<JointRoadIdentity>,
+ }
+ 
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+@@ -105,6 +115,12 @@ pub enum CorridorStatus {
+     InconsistentCorridor,
+     NoInformation,
+     InvalidCovariance,
++    GnssAnchored,
++    NoAnchor,
++    AnchorLost,
++    LaneTransition,
++    MeasurementNotAccepted,
++    HeadingMismatch,
+ }
+ 
+ #[derive(Clone, Copy, Debug)]
+@@ -118,6 +134,12 @@ pub struct CorridorReport {
+     pub interval_probability: Option<f64>,
+     pub information_fraction: Option<f32>,
+     pub position_step_m: Option<f32>,
++    pub relative_offset_m: Option<f64>,
++    pub relative_offset_variance_m2: Option<f64>,
++    pub anchor_before_m: Option<f64>,
++    pub transition_probability: Option<f64>,
++    pub support_gap_s: Option<f64>,
++    pub navigation_step: Option<[f32; 21]>,
+ }
+ 
+ impl CorridorReport {
+@@ -132,6 +154,12 @@ impl CorridorReport {
+             interval_probability: None,
+             information_fraction: None,
+             position_step_m: None,
++            relative_offset_m: None,
++            relative_offset_variance_m2: None,
++            anchor_before_m: None,
++            transition_probability: None,
++            support_gap_s: None,
++            navigation_step: None,
+         }
+     }
+ 
+@@ -151,6 +179,14 @@ pub trait RoadCallbacks {
+     ) -> Option<CorridorObservation> {
+         None
+     }
++    fn corridor_at_measurements(
++        &mut self,
++        epoch_s: f64,
++        prior: &NavigationFilter,
++        _gnss_present: bool,
++    ) -> Option<CorridorObservation> {
++        self.corridor(epoch_s, prior)
++    }
+     fn committed(
+         &mut self,
+         _filter: &NavigationFilter,
+@@ -178,6 +214,7 @@ pub(crate) struct RoadState {
+     pub prior: MapPrior,
+     pub cross: MapCross,
+     pub covariance_epoch_s: f64,
++    pub joint: Option<joint::JointOffsetState>,
+     cells: [u64; MAX_ROAD_CELLS],
+     cells_len: usize,
+ }
+@@ -189,6 +226,7 @@ impl RoadState {
+             prior,
+             cross: Matrix::zeros(),
+             covariance_epoch_s: epoch_s,
++            joint: prior.joint.then(joint::JointOffsetState::new),
+             cells: [0; MAX_ROAD_CELLS],
+             cells_len: 0,
+         })
+@@ -236,6 +274,13 @@ impl RoadState {
+         if observation.patch_id != self.prior.patch_id {
+             return Err(CorridorStatus::WrongPatch);
+         }
++        if let Some(_) = self.joint {
++            return if observation.joint_identity.is_some() {
++                Ok(())
++            } else {
++                Err(CorridorStatus::InvalidInput)
++            };
++        }
+         if self.cells[..self.cells_len].contains(&observation.cell_id) {
+             return Err(CorridorStatus::DuplicateCell);
+         }
+@@ -267,6 +312,27 @@ pub(crate) struct RoadConditioning<'a> {
+     pub cross: &'a MapCross,
+     pub position_e: Position<Ecef>,
+     pub observation: Option<CorridorObservation>,
++    pub joint: Option<joint::JointConditioning<'a>>,
++}
++
++#[derive(Clone, Copy)]
++pub(crate) struct RoadForecast {
++    pub cross: MapCross,
++    pub joint: Option<joint::JointOffsetState>,
++}
++
++impl RoadState {
++    pub fn forecast<const C: usize>(
++        &self,
++        factor: &Factor<21, C>,
++        dt: f32,
++        epoch: f64,
++    ) -> RoadForecast {
++        RoadForecast {
++            cross: forecast_cross(factor, &self.cross),
++            joint: self.joint.map(|state| state.forecast(factor, dt, epoch)),
++        }
++    }
+ }
+ 
+ /// Only the prior-error columns correlate with the static map error. Current
+diff --git a/sensor_fusion/src/research_road/joint.rs b/sensor_fusion/src/research_road/joint.rs
+new file mode 100644
+index 0000000..24ab82f
+--- /dev/null
++++ b/sensor_fusion/src/research_road/joint.rs
+@@ -0,0 +1,546 @@
++//! GNSS-anchored lateral drift with a retained scalar road-relative offset.
++//! Road transitions mix offset continuation and a new, correlated local chart.
++use super::*;
++use crate::navigation::geodetic::Car;
++use crate::navigation::state::{NominalState, reset_jacobian};
++use stack_algebra::robotics::skew;
++
++const OFFSET_VARIANCE_RATE: f64 = 0.01; // m²/s
++const ANCHOR_VARIANCE: f64 = 1.;
++const TURN_VARIANCE: f64 = 4.;
++const WAY_CONTINUITY: f64 = 0.5;
++// Missed associations retire continuity probabilistically. The 0.2 s
++// tolerance covers one absent nominal 10 Hz observation.
++const GAP_TOLERANCE_S: f64 = 0.2;
++const GAP_TIME_CONSTANT_S: f64 = 2.;
++const MIN_CONTINUITY: f64 = 0.05;
++const INLIER_PRIOR: f64 = 0.9;
++const NULL_SCALE_M: f64 = 10.;
++
++#[derive(Clone, Copy, Debug)]
++pub struct JointRoadIdentity {
++    pub directed_way: u64,
++    /// Previous supported edge, if bounded directed graph progression was verified.
++    pub connected_from: Option<u64>,
++    pub via_intermediate: bool,
++}
++
++#[derive(Clone, Copy, Debug)]
++struct Support {
++    edge: u64,
++    way: u64,
++    epoch_s: f64,
++    tangent: Vector3<Ecef, f64>,
++    point_e: Position<Ecef>,
++}
++
++impl Support {
++    fn from_observation(o: CorridorObservation, position: Position<Ecef>) -> Self {
++        let along = (0..3)
++            .map(|i| o.tangent_e[i] * (position[i] - o.point_e[i]))
++            .sum::<f64>();
++        Self {
++            edge: o.cell_id,
++            way: o
++                .joint_identity
++                .expect("qualified observation")
++                .directed_way,
++            epoch_s: o.epoch_s,
++            tangent: o.tangent_e,
++            point_e: o.point_e + o.tangent_e * along,
++        }
++    }
++}
++
++#[derive(Clone, Copy, Debug)]
++pub(crate) struct JointOffsetState {
++    pub mean: f64,
++    pub variance: f64,
++    pub cross: Vector<21, f64>,
++    support: Option<Support>,
++}
++
++impl JointOffsetState {
++    pub fn new() -> Self {
++        Self {
++            mean: 0.,
++            variance: 0.,
++            cross: Vector::zeros(),
++            support: None,
++        }
++    }
++
++    pub fn support(&self) -> Option<(u64, f64, Position<Ecef>)> {
++        self.support.map(|s| (s.edge, s.epoch_s, s.point_e))
++    }
++
++    pub fn forecast<const C: usize>(&self, factor: &Factor<21, C>, dt: f32, epoch_s: f64) -> Self {
++        let Some(support) = self.support else {
++            return *self;
++        };
++        if gap_survival(epoch_s - support.epoch_s) < MIN_CONTINUITY {
++            return Self::new();
++        }
++        let mut next = *self;
++        next.cross = Vector::from_fn(|i, _| {
++            (0..21)
++                .map(|k| f64::from(factor[(i, k)]) * self.cross[k])
++                .sum()
++        });
++        next.variance += OFFSET_VARIANCE_RATE * f64::from(dt);
++        next
++    }
++
++    // Correlation with accepted ordinary measurements is essential, including
++    // the GNSS update used to initialize a new offset.
++    pub fn sensor_update(&mut self, a: &[f32], b: f64, variance: f32, residual: f32) {
++        let inverse = 1. / f64::from(variance);
++        self.mean += b * inverse * f64::from(residual);
++        self.variance -= inverse * b * b;
++        for i in 0..21 {
++            self.cross[i] -= f64::from(a[i]) * inverse * b;
++        }
++    }
++
++    pub fn reset_cross(&mut self, delta: &Vector<21>) {
++        let reset = reset_jacobian(delta);
++        self.cross = Vector::from_fn(|i, _| {
++            (0..21)
++                .map(|j| f64::from(reset[(i, j)]) * self.cross[j])
++                .sum()
++        });
++    }
++
++    fn anchor(p: &Matrix<21, 21>, h: &Vector<21, f64>, offset: f64, support: Support) -> Self {
++        let cross = Vector::from_fn(|i, _| (0..21).map(|j| f64::from(p[(i, j)]) * h[j]).sum());
++        Self {
++            mean: offset,
++            variance: h.dot(&cross) + ANCHOR_VARIANCE,
++            cross,
++            support: Some(support),
++        }
++    }
++
++    fn transfer(&mut self, fresh: Self, probability: f64, turn_variance: f64) {
++        let p = probability;
++        let d = self.mean - fresh.mean;
++        self.mean = p * self.mean + (1. - p) * fresh.mean;
++        self.variance =
++            p * (self.variance + turn_variance) + (1. - p) * fresh.variance + p * (1. - p) * d * d;
++        self.cross = self.cross * p + fresh.cross * (1. - p);
++        self.support = fresh.support;
++    }
++
++    fn populate(&self, report: &mut CorridorReport) {
++        if self.support.is_some() {
++            report.relative_offset_m = Some(self.mean);
++            report.relative_offset_variance_m2 = Some(self.variance);
++        }
++    }
++}
++
++#[derive(Clone, Copy)]
++pub(crate) struct JointConditioning<'a> {
++    pub state: &'a JointOffsetState,
++    pub nominal: &'a NominalState,
++    pub rear_fixed_car: Vector3<Car>,
++    pub dt: f32,
++    pub epoch_s: f64,
++}
++
++fn rear_position_and_h(
++    state: &NominalState,
++    rear_fixed_car: Vector3<Car>,
++    normal: Vector3<Ecef>,
++) -> (Position<Ecef>, Vector<21, f64>) {
++    let lever = rear_fixed_car - Vector3::new(state.rear_distance_m, 0., 0.);
++    let rotation = state.car_attitude();
++    let lever_e = rotation * lever;
++    let attitude = -skew(lever_e.as_vector());
++    let mounting = rotation.matrix() * skew(lever.as_vector());
++    let distance = rotation * Vector3::new(-1., 0., 0.);
++    let h = Vector::from_fn(|i, _| {
++        f64::from(match i {
++            0..=2 => normal[i],
++            6..=8 => (0..3).map(|j| normal[j] * attitude[(j, i - 6)]).sum(),
++            15..=17 => (0..3).map(|j| normal[j] * mounting[(j, i - 15)]).sum(),
++            20 => normal.as_vector().dot(distance.as_vector()),
++            _ => 0.,
++        })
++    });
++    (state.x_e + lever_e.cast::<f64>(), h)
++}
++
++fn support_and_offset(o: CorridorObservation, position: Position<Ecef>) -> (bool, f64) {
++    let d: [f64; 3] = core::array::from_fn(|i| position[i] - o.point_e[i]);
++    let along = (0..3).map(|i| o.tangent_e[i] * d[i]).sum::<f64>();
++    let offset = (0..3).map(|i| f64::from(o.normal_e[i]) * d[i]).sum::<f64>();
++    ((0. ..=o.length_m).contains(&along), offset)
++}
++
++fn gap_survival(elapsed_s: f64) -> f64 {
++    (-(elapsed_s - GAP_TOLERANCE_S).max(0.) / GAP_TIME_CONSTANT_S).exp()
++}
++
++// Moment matched posterior of the supported Gaussian drift factor and a
++// locally uninformative, heavy-tailed wrong-association predictive density.
++// The HMM proposal is not reused as an independent position likelihood.
++fn inlier_probability(residual: f64, variance: f64) -> f64 {
++    let good = INLIER_PRIOR * (-0.5 * residual * residual / variance).exp()
++        / (2. * core::f64::consts::PI * variance).sqrt();
++    let bad = (1. - INLIER_PRIOR)
++        / (core::f64::consts::PI * NULL_SCALE_M * (1. + (residual / NULL_SCALE_M).powi(2)));
++    good / (good + bad)
++}
++
++pub(crate) fn condition(
++    context: JointConditioning<'_>,
++    observation: CorridorObservation,
++    covariance: &mut Matrix<21, 21>,
++    joint: &mut JointOffsetState,
++    delta: &mut Vector<21>,
++    considered: &[bool; 21],
++    gnss_accepted: bool,
++) -> CorridorReport {
++    let mut report = CorridorReport::new(observation, CorridorStatus::InvalidCovariance);
++    let Ok(sensor_state) = context.nominal.inject(delta) else {
++        return report;
++    };
++    let (position, h_reset) =
++        rear_position_and_h(&sensor_state, context.rear_fixed_car, observation.normal_e);
++    let along_speed = (0..3)
++        .map(|i| observation.tangent_e[i] * f64::from(sensor_state.v_e[i]))
++        .sum::<f64>();
++    let lateral_speed = f64::from(
++        observation
++            .normal_e
++            .as_vector()
++            .dot(sensor_state.v_e.as_vector()),
++    );
++    let speed = along_speed.hypot(lateral_speed);
++    if speed < 2. || along_speed < 0.5 * speed {
++        report.status = CorridorStatus::HeadingMismatch;
++        return report;
++    }
++    let (supported, offset) = support_and_offset(observation, position);
++    if !supported {
++        report.status = CorridorStatus::OutsideSegmentSupport;
++        return report;
++    }
++    let reset = reset_jacobian(delta);
++    let h = Vector::<21, f64>::from_fn(|i, _| {
++        (0..21).map(|j| h_reset[j] * f64::from(reset[(j, i)])).sum()
++    });
++    let support = Support::from_observation(observation, position);
++    if gnss_accepted {
++        let fresh = JointOffsetState::anchor(covariance, &h, offset, support);
++        if !valid(covariance, &fresh) {
++            return report;
++        }
++        *joint = fresh;
++        report.status = CorridorStatus::GnssAnchored;
++        joint.populate(&mut report);
++        return report;
++    }
++    let Some(old) = joint.support else {
++        report.status = CorridorStatus::NoAnchor;
++        return report;
++    };
++    let identity = observation.joint_identity.unwrap();
++    let connected = identity.connected_from == Some(old.edge);
++    if !connected {
++        *joint = JointOffsetState::new();
++        report.status = CorridorStatus::AnchorLost;
++        return report;
++    }
++    // The same directed way normally retains lateral placement. Geometry
++    // rotation and a way change make that continuation progressively uncertain.
++    // The alternative chart shares the *current* navigation error and therefore
++    // conveys no absolute position information at the transition itself.
++    let alignment = old
++        .tangent
++        .as_vector()
++        .dot(support.tangent.as_vector())
++        .clamp(0., 1.);
++    let survival = gap_survival(support.epoch_s - old.epoch_s);
++    if old.way != support.way || identity.via_intermediate || alignment < 0.9999 || survival < 1. {
++        let probability = survival
++            * alignment
++            * alignment
++            * if old.way == support.way && !identity.via_intermediate {
++                1.
++            } else {
++                WAY_CONTINUITY
++            };
++        let mut next = *joint;
++        let fresh = JointOffsetState::anchor(covariance, &h, offset, support);
++        next.transfer(fresh, probability, TURN_VARIANCE * (1. - probability));
++        if !valid(covariance, &next) {
++            return report;
++        }
++        *joint = next;
++        report.status = CorridorStatus::LaneTransition;
++        report.transition_probability = Some(probability);
++        report.support_gap_s = Some(support.epoch_s - old.epoch_s);
++        joint.populate(&mut report);
++        return report;
++    }
++
++    let mut next = *joint;
++    next.support = Some(support);
++    let residual = offset - next.mean;
++    report.anchor_before_m = Some(next.mean);
++    let a = Vector::<21, f64>::from_fn(|i, _| {
++        (0..21)
++            .map(|j| f64::from(covariance[(i, j)]) * h[j])
++            .sum::<f64>()
++            - next.cross[i]
++    });
++    let b = next.cross.dot(&h) - next.variance;
++    let variance = h.dot(&a) - b + f64::from(observation.local_variance_m2);
++    if !variance.is_finite() || variance <= 0. || !residual.is_finite() || !valid(covariance, &next)
++    {
++        return report;
++    }
++    report.prior_cross_track_m = Some(residual as f32);
++    report.innovation_variance_m2 = Some(variance as f32);
++    let w = inlier_probability(residual, variance);
++    report.interval_probability = Some(w);
++    if w < 1e-8 {
++        *joint = next;
++        report.status = CorridorStatus::NoInformation;
++        joint.populate(&mut report);
++        return report;
++    }
++    let gain = Vector::<21, f64>::from_fn(|i, _| if considered[i] { 0. } else { a[i] / variance });
++    let k_l = b / variance;
++    let step = gain * -residual;
++    let l_step = -k_l * residual;
++    let spread = w * (1. - w);
++    let mut next_p = *covariance;
++    let mut next_delta = *delta;
++    for i in 0..21 {
++        next_delta[i] += (w * step[i]) as f32;
++        for j in 0..=i {
++            let v = f64::from(covariance[(i, j)])
++                + w * (-gain[i] * a[j] - a[i] * gain[j] + gain[i] * gain[j] * variance)
++                + spread * step[i] * step[j];
++            next_p[(i, j)] = v as f32;
++            next_p[(j, i)] = v as f32;
++        }
++        next.cross[i] += -w * a[i] * k_l + spread * step[i] * l_step;
++    }
++    next.mean += w * l_step;
++    next.variance += -w * b * k_l + spread * l_step * l_step;
++    if !valid(&next_p, &next) || !next_delta.iter().all(|x| x.is_finite()) {
++        return report;
++    }
++    let Ok(proposed) = context.nominal.inject(&next_delta) else {
++        return report;
++    };
++    let (position, _) =
++        rear_position_and_h(&proposed, context.rear_fixed_car, observation.normal_e);
++    if !support_and_offset(observation, position).0 {
++        report.status = CorridorStatus::OutsideSegmentSupport;
++        return report;
++    }
++    let step: [f32; 21] = core::array::from_fn(|i| next_delta[i] - delta[i]);
++    report.position_step_m = Some(step[..3].iter().map(|v| v * v).sum::<f32>().sqrt());
++    report.navigation_step = Some(step);
++    report.information_fraction = Some(w as f32);
++    report.status = CorridorStatus::Applied;
++    *covariance = next_p;
++    *joint = next;
++    *delta = next_delta;
++    joint.populate(&mut report);
++    report
++}
++
++// Diagonally scaled pivot check, with tolerance for the existing f32
++// navigation covariance. It diagnoses but never modifies a joint covariance.
++pub(crate) fn valid(p: &Matrix<21, 21>, u: &JointOffsetState) -> bool {
++    let value = |i, j| match (i < 21, j < 21) {
++        (true, true) => f64::from(p[(i, j)]),
++        (true, false) => u.cross[i],
++        (false, true) => u.cross[j],
++        (false, false) => u.variance,
++    };
++    let mut scale = [0.; 22];
++    for i in 0..22 {
++        let d = value(i, i);
++        if d < 0. || !d.is_finite() {
++            return false;
++        }
++        scale[i] = if d == 0. { 1. } else { d.sqrt() };
++    }
++    let mut a = [[0.; 22]; 22];
++    for i in 0..22 {
++        for j in 0..22 {
++            let v = value(i, j);
++            if !v.is_finite()
++                || v != value(j, i)
++                || ((value(i, i) == 0. || value(j, j) == 0.) && v != 0.)
++            {
++                return false;
++            }
++            a[i][j] = v / (scale[i] * scale[j]);
++        }
++    }
++    const TOL: f64 = 2e-5;
++    for k in 0..22 {
++        let d = a[k][k];
++        if d < -TOL {
++            return false;
++        }
++        if d <= 0. {
++            if (k + 1..22).any(|i| a[i][k].abs() > TOL) {
++                return false;
++            }
++            continue;
++        }
++        for i in k + 1..22 {
++            for j in i..22 {
++                a[j][i] -= a[j][k] * a[i][k] / d;
++                a[i][j] = a[j][i];
++            }
++        }
++    }
++    u.mean.is_finite()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn observation(epoch_s: f64, edge: u64, connected_from: Option<u64>) -> CorridorObservation {
++        CorridorObservation {
++            epoch_s,
++            patch_id: 1,
++            cell_id: edge,
++            point_e: Position::new(6378037., 3., 0.),
++            tangent_e: Vector3::new(1., 0., 0.),
++            length_m: 200.,
++            normal_e: Vector3::new(0., 1., 0.),
++            half_width_m: 6.,
++            local_variance_m2: 1.,
++            joint_identity: Some(JointRoadIdentity {
++                directed_way: edge,
++                connected_from,
++                via_intermediate: false,
++            }),
++        }
++    }
++
++    #[test]
++    fn anchor_uses_correlated_navigation_moments_and_drift_updates_velocity() {
++        let mut state = [0.; 23];
++        state[0] = 6378137.;
++        state[1] = 10.;
++        state[3] = 10.;
++        state[6] = 1.;
++        state[16] = 1.;
++        let nominal = NominalState::from_array(state).unwrap();
++        let zero = JointOffsetState::new();
++        let mut anchor = zero;
++        let mut covariance = Matrix::<21, 21>::eye();
++        covariance[(1, 4)] = 0.5;
++        covariance[(4, 1)] = 0.5;
++        let mut delta = Vector::zeros();
++        let context = JointConditioning {
++            state: &zero,
++            nominal: &nominal,
++            rear_fixed_car: Vector3::new(0., 0., 0.),
++            dt: 0.1,
++            epoch_s: 1.,
++        };
++        let o = observation(1., 2, None);
++        let unanchored = condition(
++            context,
++            o,
++            &mut covariance,
++            &mut anchor,
++            &mut delta,
++            &[false; 21],
++            false,
++        );
++        assert_eq!(unanchored.status, CorridorStatus::NoAnchor);
++        let before = covariance;
++        let report = condition(
++            context,
++            o,
++            &mut covariance,
++            &mut anchor,
++            &mut delta,
++            &[false; 21],
++            true,
++        );
++        assert_eq!(report.status, CorridorStatus::GnssAnchored);
++        assert_eq!(delta, Vector::zeros());
++        assert_eq!(covariance, before);
++        assert!((anchor.mean - 7.).abs() < 1e-8);
++        assert!((anchor.cross[1] - 1.).abs() < 1e-8);
++        assert!((anchor.cross[4] - 0.5).abs() < 1e-8);
++        assert!((anchor.variance - 2.).abs() < 1e-8);
++        // Independent position uncertainty accumulates since the GNSS anchor.
++        covariance[(1, 1)] += 1.;
++        covariance[(1, 4)] += 0.25;
++        covariance[(4, 1)] += 0.25;
++        let mut moved = state;
++        moved[1] += 2.;
++        let later = NominalState::from_array(moved).unwrap();
++        let context = JointConditioning {
++            nominal: &later,
++            ..context
++        };
++        let report = condition(
++            context,
++            observation(1.1, 2, Some(2)),
++            &mut covariance,
++            &mut anchor,
++            &mut delta,
++            &[false; 21],
++            false,
++        );
++        assert!(report.applied(), "{:?}", report.status);
++        assert!(delta[1] < 0. && delta[4] < 0.);
++        assert!(valid(&covariance, &anchor));
++
++        let before = covariance;
++        let before_delta = delta;
++        let report = condition(
++            context,
++            observation(1.2, 3, Some(2)),
++            &mut covariance,
++            &mut anchor,
++            &mut delta,
++            &[false; 21],
++            false,
++        );
++        assert_eq!(report.status, CorridorStatus::LaneTransition);
++        assert_eq!(report.transition_probability, Some(0.5));
++        assert_eq!(delta, before_delta);
++        assert_eq!(covariance, before);
++        assert!(valid(&covariance, &anchor));
++        let report = condition(
++            context,
++            observation(1.3, 5, None),
++            &mut covariance,
++            &mut anchor,
++            &mut delta,
++            &[false; 21],
++            false,
++        );
++        assert_eq!(report.status, CorridorStatus::AnchorLost);
++        assert!(anchor.support.is_none());
++    }
++
++    #[test]
++    fn predictive_mixture_reduces_outlier_influence() {
++        assert_eq!(gap_survival(0.1), 1.);
++        assert!(gap_survival(1.) > 0.6 && gap_survival(1.) < 0.7);
++        assert!(gap_survival(7.) < MIN_CONTINUITY);
++        assert!(inlier_probability(0., 2.) > 0.95);
++        assert!(inlier_probability(12., 2.) < 1e-8);
++        assert!(inlier_probability(2., 2.) < inlier_probability(0., 2.));
++    }
++}
+diff --git a/sensor_fusion/src/research_road/tests.rs b/sensor_fusion/src/research_road/tests.rs
+index d1bf1bf..1d9d042 100644
+--- a/sensor_fusion/src/research_road/tests.rs
++++ b/sensor_fusion/src/research_road/tests.rs
+@@ -20,6 +20,7 @@ pub(crate) fn corridor(epoch: f64, cell: u64) -> CorridorObservation {
+         normal_e: Vector3::new(0., 1., 0.),
+         half_width_m: 1.,
+         local_variance_m2: 0.4,
++        joint_identity: None,
+     }
+ }
+ 
+@@ -158,6 +159,7 @@ fn corridor_matches_augmented_joseph_with_considered_calibration() {
+         cross: &c,
+         position_e: Position::new(6_378_137., 0., 0.),
+         observation: Some(corridor(1., 7)),
++        joint: None,
+     };
+     let mut actual_p = p;
+     let mut actual_c = c;
+@@ -220,6 +222,7 @@ fn shared_map_uncertainty_is_not_reintroduced_as_independent_noise() {
+             cross: &previous,
+             position_e: observation.point_e,
+             observation: Some(observation),
++            joint: None,
+         };
+         let mut delta = Vector::zeros();
+         assert!(
+@@ -292,6 +295,7 @@ fn finite_support_uses_sensor_conditioned_mean_and_withholds_endpoint_crossing()
+             cross: &original_c,
+             position_e: Position::new(6_378_137. + nominal_along, 3., 0.),
+             observation: Some(observation),
++            joint: None,
+         };
+         let report = condition_corridor(context, &mut p, &mut c, &mut delta, &[false; 21]).unwrap();
+         assert_eq!(
+diff --git a/sensor_fusion/tests/road_corridor.rs b/sensor_fusion/tests/road_corridor.rs
+index 384fc05..33c84a2 100644
+--- a/sensor_fusion/tests/road_corridor.rs
++++ b/sensor_fusion/tests/road_corridor.rs
+@@ -65,6 +65,7 @@ fn observation(epoch_s: f64, cell_id: u64) -> CorridorObservation {
+         normal_e: Vector3::new(0., 1., 0.),
+         half_width_m: 1.,
+         local_variance_m2: 0.4,
++        joint_identity: None,
+     }
+ }
+ 
+diff --git a/tools/examples/road_consistency_probe.rs b/tools/examples/road_consistency_probe.rs
+index 88b8da9..afdda2a 100644
+--- a/tools/examples/road_consistency_probe.rs
++++ b/tools/examples/road_consistency_probe.rs
+@@ -145,6 +145,7 @@ fn run(
+                     normal_e: Vector3::new(0.0, normal[0] as f32, normal[1] as f32),
+                     half_width_m: width,
+                     local_variance_m2: local_variance,
++                    joint_identity: None,
+                 }),
+             )
+             .unwrap();
+diff --git a/tools/src/visualizer/road_benchmark.rs b/tools/src/visualizer/road_benchmark.rs
+index b976725..d14e071 100644
+--- a/tools/src/visualizer/road_benchmark.rs
++++ b/tools/src/visualizer/road_benchmark.rs
+@@ -27,6 +27,8 @@ pub struct RoadBenchmark {
+     /// Host-only Barefoot Java adapter; mutually exclusive with privileged labels.
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub barefoot_classpath: Option<String>,
++    #[serde(default)]
++    pub anchored_drift: bool,
+ }
+ 
+ #[derive(Clone, Debug, Deserialize, Serialize)]
+@@ -90,6 +92,10 @@ impl RoadBenchmark {
+             "GNSS arrival delay must be finite and nonnegative"
+         );
+         validate_intervals(&self.gnss_masks_s, "GNSS masks")?;
++        ensure!(
++            !self.anchored_drift || (graph.is_some() && self.barefoot_classpath.is_some()),
++            "joint map and lane model requires Barefoot and a map"
++        );
+         if let Some(classpath) = &self.barefoot_classpath {
+             ensure!(
+                 graph.is_some() && self.known_roads.is_none() && !classpath.trim().is_empty(),
+diff --git a/tools/src/visualizer/road_replay.rs b/tools/src/visualizer/road_replay.rs
+index 8799a7c..91c9011 100644
+--- a/tools/src/visualizer/road_replay.rs
++++ b/tools/src/visualizer/road_replay.rs
+@@ -5,17 +5,21 @@ use super::pipeline::generic::GenericReplayInput;
+ use super::pipeline::{FusionTuningConfig, GnssOutageConfig};
+ use super::road_benchmark::{KnownRoadAdmission, RoadBenchmark};
+ use super::road_map::{
+-    ASSOCIATION_PERIOD_S, RoadAssociation, RoadGraph, RoadMatcher, RoadMode, dot3,
++    ASSOCIATION_PERIOD_S, RoadAssociation, RoadEdge, RoadGraph, RoadMatcher, RoadMode, dot3,
+ };
+ use crate::datasets::generic_replay::{fusion_gnss_sample, fusion_imu_sample};
+ use crate::eval::replay::ReplayEvent;
+ use anyhow::{Context, Result, bail, ensure};
++use sensor_fusion::RuntimeError;
++use sensor_fusion::navigation::estimation::MeasurementKind;
+ use sensor_fusion::navigation::{NavigationFilter, StepReport};
+-use sensor_fusion::research_road::{CorridorObservation, CorridorReport, MapPrior, RoadCallbacks};
++use sensor_fusion::research_road::{
++    CorridorObservation, CorridorReport, JointRoadIdentity, MapPrior, RoadCallbacks,
++};
+ use serde::{Deserialize, Serialize};
+ use stack_algebra::Matrix;
+ use stack_algebra::robotics::Vector3;
+-use std::collections::BTreeMap;
++use std::collections::{BTreeMap, VecDeque};
+ use std::io::{BufRead, BufReader, Write};
+ use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
+ use std::sync::Arc;
+@@ -95,6 +99,18 @@ pub struct RoadUpdate {
+     pub interval_probability: Option<f64>,
+     pub information_fraction: Option<f32>,
+     pub position_step_m: Option<f32>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub relative_offset_m: Option<f64>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub relative_offset_variance_m2: Option<f64>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub anchor_before_m: Option<f64>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub transition_probability: Option<f64>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub support_gap_s: Option<f64>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub navigation_step: Option<[f32; 21]>,
+ }
+ 
+ #[derive(Clone, Debug, Deserialize, Serialize)]
+@@ -102,6 +118,12 @@ pub struct RoadAssociationSample {
+     #[serde(flatten)]
+     pub association: RoadAssociation,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub source_shadow_epoch_s: Option<f64>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub assisted_nhc_accepted: Option<bool>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub assisted_gnss_position_accepted: Option<bool>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub published_at_s: Option<f64>,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub requested_at_s: Option<f64>,
+@@ -184,6 +206,10 @@ pub struct RoadFailure {
+ #[derive(Default)]
+ struct AssistedResult {
+     epochs: Vec<(f64, [f64; 23], Option<f64>)>,
++    additional_associations: Vec<RoadAssociationSample>,
++    late_receiver_rejections: Vec<(f64, String)>,
++    accepted_nhc_epochs: Vec<f64>,
++    accepted_gnss_epochs: Vec<f64>,
+     failure: Option<RoadFailure>,
+ }
+ 
+@@ -282,6 +308,28 @@ pub fn evaluate_roads(
+         AssistedResult::default()
+     };
+     output.assisted_failure = assisted.failure;
++    if replay
++        .road_benchmark
++        .as_ref()
++        .is_some_and(|c| c.anchored_drift)
++    {
++        output.settings["anchored_drift"] = serde_json::json!({
++            "local_std_m":1., "offset_process_variance_m2_s":0.01,
++            "anchor_std_m":1., "way_continuity_weight":0.5,
++            "turn_variance_m2":4., "gap_tolerance_s":0.2, "gap_time_constant_s":2.,
++            "minimum_gap_continuity":0.05, "station_tolerance_m":5.,
++            "speed_margin_mps":3., "acceleration_bound_mps2":4.,
++            "inlier_prior":0.9, "null_scale_m":10.,
++            "accepted_nhc_epochs_s":assisted.accepted_nhc_epochs,
++            "accepted_gnss_position_epochs_s":assisted.accepted_gnss_epochs,
++            "rear_fixed_car":cfg.rear_fixed_car,
++            "late_receiver_rejections":assisted.late_receiver_rejections,
++        });
++        output.associations.extend(assisted.additional_associations);
++        output
++            .associations
++            .sort_by(|a, b| a.association.epoch_s.total_cmp(&b.association.epoch_s));
++    }
+     score_epochs(&mut output, recorder.epochs, &assisted.epochs, replay);
+     for sample in &output.associations {
+         *output
+@@ -504,6 +552,9 @@ fn build_associations(
+             });
+         output.associations.push(RoadAssociationSample {
+             association,
++            source_shadow_epoch_s: None,
++            assisted_nhc_accepted: None,
++            assisted_gnss_position_accepted: None,
+             published_at_s: raw.published_at_s,
+             requested_at_s: None,
+             withheld_reason: None,
+@@ -558,6 +609,10 @@ fn run_assisted(
+     seed: Option<[f32; 4]>,
+     outage_windows: &[(f64, f64)],
+ ) -> AssistedResult {
++    let anchored_drift = replay
++        .road_benchmark
++        .as_ref()
++        .is_some_and(|c| c.anchored_drift);
+     let setup = (|| -> Result<_> {
+         let mut fusion = cfg.create_filter(seed)?;
+         let basis = graph
+@@ -570,6 +625,11 @@ fn run_assisted(
+             Matrix::from_rows([[variance, 0.0], [0.0, variance]]),
+         )
+         .map_err(|error| anyhow::anyhow!("invalid road prior: {error:?}"))?;
++        let prior = if anchored_drift {
++            prior.gnss_anchored_drift()
++        } else {
++            prior
++        };
+         fusion
+             .enable_research_road(prior)
+             .map_err(|error| anyhow::anyhow!("road setup failed: {error:?}"))?;
+@@ -585,11 +645,25 @@ fn run_assisted(
+                     stage: "setup".into(),
+                     reason: error.to_string(),
+                 }),
++                ..AssistedResult::default()
+             };
+         }
+     };
++    let edge_keys = anchored_drift.then(|| {
++        graph
++            .edges
++            .iter()
++            .enumerate()
++            .map(|(i, e)| (e.id.clone(), i as u64))
++            .collect()
++    });
+     let mut callbacks = AssistedReplay {
+         graph,
++        edge_keys,
++        rear_fixed_car: cfg.rear_fixed_car,
++        additional_associations: Vec::new(),
++        accepted_nhc_epochs: Vec::new(),
++        accepted_gnss_epochs: Vec::new(),
+         associations,
+         epochs: Vec::new(),
+         published_at_s: None,
+@@ -599,6 +673,7 @@ fn run_assisted(
+             .and_then(|config| config.assist_from_s),
+     };
+     let mut epoch = None;
++    let mut late_receiver_rejections = Vec::new();
+     let input_result = replay.for_each_input_event(|event, available_at_s| {
+         if replay.road_benchmark.is_some() {
+             callbacks.published_at_s = Some(available_at_s);
+@@ -623,13 +698,30 @@ fn run_assisted(
+             }
+         };
+         if let Some(error) = update.error {
+-            bail!("map-aided replay rejected input: {error:?}");
++            if anchored_drift && error == RuntimeError::ObservationTooLate {
++                // The native runtime rejects this packet (or pops an expired buffered fix).
++                // Continue consuming the remaining physical inputs and record the event.
++                late_receiver_rejections.push((
++                    epoch.unwrap(),
++                    if matches!(event, ReplayEvent::Gnss(..)) {
++                        "GNSS input".into()
++                    } else {
++                        "buffered fix on IMU input".into()
++                    },
++                ));
++            } else {
++                bail!("map-aided replay rejected input: {error:?}");
++            }
+         }
+         Ok(())
+     });
+     if let Err(error) = input_result {
+         return AssistedResult {
+             epochs: callbacks.epochs,
++            additional_associations: callbacks.additional_associations,
++            accepted_nhc_epochs: callbacks.accepted_nhc_epochs,
++            accepted_gnss_epochs: callbacks.accepted_gnss_epochs,
++            late_receiver_rejections,
+             failure: Some(RoadFailure {
+                 epoch_s: epoch,
+                 stage: "input".into(),
+@@ -649,26 +741,138 @@ fn run_assisted(
+     }
+     AssistedResult {
+         epochs: callbacks.epochs,
++        additional_associations: callbacks.additional_associations,
++        accepted_nhc_epochs: callbacks.accepted_nhc_epochs,
++        accepted_gnss_epochs: callbacks.accepted_gnss_epochs,
++        late_receiver_rejections,
+         failure,
+     }
+ }
+ 
++// Distance along a directed edge, evaluated by finite polyline projection.
++// The two station values qualify graph progression, without aiding navigation
++// longitudinally.
++fn edge_station(edge: &RoadEdge, point: [f64; 2]) -> (f64, f64) {
++    let mut length = 0.;
++    let mut station = 0.;
++    let mut best = f64::INFINITY;
++    for pair in edge.points_enu_m.windows(2) {
++        let d = [pair[1][0] - pair[0][0], pair[1][1] - pair[0][1]];
++        let segment_length = d[0].hypot(d[1]);
++        let off = [point[0] - pair[0][0], point[1] - pair[0][1]];
++        let fraction = ((d[0] * off[0] + d[1] * off[1]) / segment_length.powi(2)).clamp(0., 1.);
++        let distance = (off[0] - fraction * d[0]).hypot(off[1] - fraction * d[1]);
++        if distance < best {
++            station = length + fraction * segment_length;
++            best = distance;
++        }
++        length += segment_length;
++    }
++    (station, length)
++}
++
++// A direct edge connection or a bounded path through skipped intermediate
++// edges is eligible. Unknown or forbidden graph connections convey no anchor.
++fn connection_path(
++    graph: &RoadGraph,
++    keys: &BTreeMap<String, u64>,
++    old: u64,
++    target: u64,
++    previous: [f64; 2],
++    current: [f64; 2],
++    limit: f64,
++) -> Option<bool> {
++    let (start, old_length) = edge_station(&graph.edges[old as usize], previous);
++    let (end, _) = edge_station(&graph.edges[target as usize], current);
++    if old == target {
++        return ((-5. ..=limit).contains(&(end - start))).then_some(false);
++    }
++    let remaining = old_length - start;
++    let mut queue = VecDeque::from([(old, remaining)]);
++    let mut distances = BTreeMap::from([(old, remaining)]);
++    while let Some((edge, traveled)) = queue.pop_front() {
++        for successor in &graph.edges[edge as usize].successors {
++            let next = keys[successor];
++            if next == target {
++                if traveled + end <= limit {
++                    return Some(edge != old);
++                }
++                continue;
++            }
++            let (_, length) = edge_station(
++                &graph.edges[next as usize],
++                graph.edges[next as usize].points_enu_m[0],
++            );
++            let distance = traveled + length;
++            if distance <= limit && distances.get(&next).is_none_or(|&d| distance < d) {
++                distances.insert(next, distance);
++                queue.push_back((next, distance));
++            }
++        }
++    }
++    None
++}
++
+ struct AssistedReplay<'a> {
+     graph: Arc<RoadGraph>,
++    edge_keys: Option<BTreeMap<String, u64>>,
++    rear_fixed_car: [f32; 3],
++    additional_associations: Vec<RoadAssociationSample>,
++    accepted_nhc_epochs: Vec<f64>,
++    accepted_gnss_epochs: Vec<f64>,
+     associations: &'a mut [RoadAssociationSample],
+     epochs: Vec<(f64, [f64; 23], Option<f64>)>,
+     published_at_s: Option<f64>,
+     assist_from_s: Option<f64>,
+ }
+ impl RoadCallbacks for AssistedReplay<'_> {
+-    fn corridor(&mut self, epoch_s: f64, _prior: &NavigationFilter) -> Option<CorridorObservation> {
+-        // Only the shadow sample with this exact consumed aperture end is used.
+-        // Precomputing the forward-only shadow does not expose future samples.
+-        let index = self
+-            .associations
+-            .binary_search_by(|sample| sample.association.epoch_s.total_cmp(&epoch_s))
+-            .ok()?;
+-        let sample = &mut self.associations[index];
++    fn corridor_at_measurements(
++        &mut self,
++        epoch_s: f64,
++        prior: &NavigationFilter,
++        gnss_present: bool,
++    ) -> Option<CorridorObservation> {
++        let joint = self.edge_keys.is_some();
++        let index = if joint {
++            if !gnss_present && !prior.research_nhc_due() {
++                return None;
++            }
++            let request = self.published_at_s?;
++            let end = self
++                .associations
++                .partition_point(|sample| sample.association.epoch_s <= epoch_s);
++            (0..end)
++                .rev()
++                .take_while(|&i| epoch_s - self.associations[i].association.epoch_s <= 0.2)
++                .find(|&i| {
++                    self.associations[i]
++                        .published_at_s
++                        .is_some_and(|published| published <= request)
++                })?
++        } else {
++            self.associations
++                .binary_search_by(|sample| sample.association.epoch_s.total_cmp(&epoch_s))
++                .ok()?
++        };
++        let source = &mut self.associations[index];
++        let sample = if source.association.epoch_s == epoch_s {
++            source
++        } else {
++            let mut sample = source.clone();
++            sample.source_shadow_epoch_s = Some(source.association.epoch_s);
++            sample.association.epoch_s = epoch_s;
++            sample.requested_at_s = None;
++            sample.withheld_reason = None;
++            sample.assisted_published_at_s = None;
++            sample.assisted_position_enu_m = None;
++            sample.assisted_position_covariance_enu_m2 = None;
++            sample.assisted_covariance_error = None;
++            sample.assisted_nhc_accepted = None;
++            sample.assisted_gnss_position_accepted = None;
++            sample.update = None;
++            self.additional_associations.push(sample);
++            self.additional_associations.last_mut().unwrap()
++        };
+         if let Some(requested_at_s) = self.published_at_s {
+             sample.requested_at_s = Some(requested_at_s);
+             if sample
+@@ -693,6 +897,10 @@ impl RoadCallbacks for AssistedReplay<'_> {
+             .candidates
+             .iter()
+             .find(|c| &c.edge_id == selected)?;
++        if joint && candidate.heading_difference_rad.is_none() {
++            sample.withheld_reason = Some("stationary shadow association".into());
++            return None;
++        }
+         let [start, end] = candidate.segment_enu_m;
+         let point = self.graph.en_to_ecef(start);
+         let axes = self.graph.enu_basis_ecef();
+@@ -705,10 +913,51 @@ impl RoadCallbacks for AssistedReplay<'_> {
+         let cell = candidate
+             .point_enu_m
+             .map(|value| (value / 10.0).floor() as i32 as u32);
++        let (cell_id, joint_identity) = if let Some(keys) = &self.edge_keys {
++            let edge_key = *keys.get(selected)?;
++            let edge = &self.graph.edges[edge_key as usize];
++            let connection = prior
++                .research_drift_support()
++                .and_then(|(old, last_epoch, pos)| {
++                    let elapsed = epoch_s - last_epoch;
++                    // Conservative kinematic support only; no along-track measurement.
++                    let speed = f64::from(prior.state().v_e.as_vector().norm());
++                    let max_distance = (speed + 3.) * elapsed + 2. * elapsed * elapsed + 5.;
++                    let previous_point = self.graph.ecef_to_en([pos[0], pos[1], pos[2]]);
++                    let state = prior.state();
++                    let lever = Vector3::from_array(self.rear_fixed_car)
++                        - Vector3::new(state.rear_distance_m, 0., 0.);
++                    let rear = state.x_e + (state.car_attitude() * lever).cast::<f64>();
++                    let dt = epoch_s - prior.epoch_s();
++                    let current = self.graph.ecef_to_en(core::array::from_fn(|i| {
++                        rear[i] + dt * f64::from(state.v_e[i])
++                    }));
++                    connection_path(
++                        &self.graph,
++                        keys,
++                        old,
++                        edge_key,
++                        previous_point,
++                        current,
++                        max_distance,
++                    )
++                    .map(|via_intermediate| (old, via_intermediate))
++                });
++            (
++                edge_key,
++                Some(JointRoadIdentity {
++                    directed_way: edge.source_way_id * 2 + u64::from(edge.direction > 0),
++                    connected_from: connection.map(|(old, _)| old),
++                    via_intermediate: connection.is_some_and(|(_, via)| via),
++                }),
++            )
++        } else {
++            ((u64::from(cell[0]) << 32) | u64::from(cell[1]), None)
++        };
+         Some(CorridorObservation {
+             epoch_s,
+             patch_id: 1,
+-            cell_id: (u64::from(cell[0]) << 32) | u64::from(cell[1]),
++            cell_id,
+             point_e: sensor_fusion::navigation::geodetic::Position::new(
+                 point[0], point[1], point[2],
+             ),
+@@ -717,12 +966,13 @@ impl RoadCallbacks for AssistedReplay<'_> {
+             length_m: (end[0] - start[0]).hypot(end[1] - start[1]),
+             half_width_m: candidate.half_width_m as f32,
+             local_variance_m2: 1.0,
++            joint_identity,
+         })
+     }
+     fn committed(
+         &mut self,
+         filter: &NavigationFilter,
+-        _: &StepReport,
++        report: &StepReport,
+         road: Option<CorridorReport>,
+     ) {
+         self.epochs.push((
+@@ -730,12 +980,30 @@ impl RoadCallbacks for AssistedReplay<'_> {
+             filter.state().to_array(),
+             self.published_at_s,
+         ));
+-        if self.published_at_s.is_some() {
+-            if let Ok(index) = self
+-                .associations
+-                .binary_search_by(|sample| sample.association.epoch_s.total_cmp(&filter.epoch_s()))
+-            {
+-                let sample = &mut self.associations[index];
++        let nhc_accepted =
++            report.diagnostics.blocks[MeasurementKind::RearAxleVelocity.index()].accepted;
++        let gnss_accepted =
++            report.diagnostics.blocks[MeasurementKind::GnssPosition.index()].accepted;
++        if self.edge_keys.is_some() && nhc_accepted {
++            self.accepted_nhc_epochs.push(filter.epoch_s());
++        }
++        if self.edge_keys.is_some() && gnss_accepted {
++            self.accepted_gnss_epochs.push(filter.epoch_s());
++        }
++        let sample = match self
++            .associations
++            .binary_search_by(|sample| sample.association.epoch_s.total_cmp(&filter.epoch_s()))
++        {
++            Ok(index) => Some(&mut self.associations[index]),
++            Err(_) => self
++                .additional_associations
++                .last_mut()
++                .filter(|s| s.association.epoch_s == filter.epoch_s()),
++        };
++        if let Some(sample) = sample {
++            if self.published_at_s.is_some() {
++                sample.assisted_nhc_accepted = Some(nhc_accepted);
++                sample.assisted_gnss_position_accepted = Some(gnss_accepted);
+                 sample.assisted_published_at_s = self.published_at_s;
+                 let state = filter.state().to_array();
+                 sample.assisted_position_enu_m =
+@@ -757,19 +1025,20 @@ impl RoadCallbacks for AssistedReplay<'_> {
+                     Err(error) => sample.assisted_covariance_error = Some(format!("{error:?}")),
+                 }
+             }
+-        }
+-        if let Some(road) = road {
+-            if let Ok(index) = self
+-                .associations
+-                .binary_search_by(|sample| sample.association.epoch_s.total_cmp(&road.epoch_s))
+-            {
+-                self.associations[index].update = Some(RoadUpdate {
++            if let Some(road) = road {
++                sample.update = Some(RoadUpdate {
+                     status: format!("{:?}", road.status),
+                     prior_cross_track_m: road.prior_cross_track_m,
+                     innovation_variance_m2: road.innovation_variance_m2,
+                     interval_probability: road.interval_probability,
+                     information_fraction: road.information_fraction,
+                     position_step_m: road.position_step_m,
++                    relative_offset_m: road.relative_offset_m,
++                    relative_offset_variance_m2: road.relative_offset_variance_m2,
++                    anchor_before_m: road.anchor_before_m,
++                    transition_probability: road.transition_probability,
++                    support_gap_s: road.support_gap_s,
++                    navigation_step: road.navigation_step,
+                 });
+             }
+         }
+@@ -1059,6 +1328,45 @@ mod tests {
+                 "layer":0,"direction":1,"start_node_id":1,"end_node_id":2
+             }]}).to_string()).unwrap())
+     }
++    #[test]
++    fn anchored_drift_connection_requires_directed_reachable_progress() {
++        let mut map = graph();
++        let mut first = map.edges[0].clone();
++        first.id = "first".into();
++        first.points_enu_m = vec![[0., 0.], [10., 0.]];
++        first.successors = vec!["middle".into()];
++        let mut middle = first.clone();
++        middle.id = "middle".into();
++        middle.points_enu_m = vec![[10., 0.], [20., 0.]];
++        middle.successors = vec!["last".into()];
++        let mut last = middle.clone();
++        last.id = "last".into();
++        last.points_enu_m = vec![[20., 0.], [30., 0.]];
++        last.successors.clear();
++        Arc::get_mut(&mut map).unwrap().edges = vec![first, middle, last];
++        let keys = BTreeMap::from([
++            ("first".into(), 0),
++            ("middle".into(), 1),
++            ("last".into(), 2),
++        ]);
++        assert_eq!(
++            connection_path(&map, &keys, 0, 1, [9., 0.], [12., 0.], 3.),
++            Some(false)
++        );
++        assert_eq!(
++            connection_path(&map, &keys, 0, 2, [9., 0.], [22., 0.], 13.),
++            Some(true)
++        );
++        assert_eq!(
++            connection_path(&map, &keys, 0, 2, [9., 0.], [22., 0.], 12.),
++            None
++        );
++        assert_eq!(
++            connection_path(&map, &keys, 2, 0, [22., 0.], [9., 0.], 100.),
++            None
++        );
++    }
++
+     fn run(replay: &GenericReplayInput, cfg: FusionTuningConfig) -> RoadReplayOutput {
+         build_generic_replay_plot_data(
+             replay,
+@@ -1178,6 +1486,9 @@ mod tests {
+                         selected_edge_id: Some("test".into()),
+                         ..RoadAssociation::default()
+                     },
++                    source_shadow_epoch_s: None,
++                    assisted_nhc_accepted: None,
++                    assisted_gnss_position_accepted: None,
+                     published_at_s: None,
+                     requested_at_s: None,
+                     withheld_reason: None,
+diff --git a/tools/src/visualizer/ui/outage_comparison.rs b/tools/src/visualizer/ui/outage_comparison.rs
+index b312664..50074e0 100644
+--- a/tools/src/visualizer/ui/outage_comparison.rs
++++ b/tools/src/visualizer/ui/outage_comparison.rs
+@@ -1,11 +1,12 @@
+ //! Retained full-recording results in the existing egui geographic map renderer.
+ use anyhow::{Result, ensure};
+ use eframe::egui;
++use egui_plot::{Line, Plot, Points, VLine};
+ use serde::Deserialize;
+ use std::path::Path;
+ use walkers::{HttpTiles, Map, MapMemory, Position, Tiles, lon_lat};
+ 
+-use super::colors::{MapPalette, SeriesColor};
++use super::colors::MapPalette;
+ use super::maps::{
+     BasemapTheme, TrackOverlay, draw_map_attribution, fitted_route_view, map_tiles_from_token,
+ };
+@@ -27,6 +28,17 @@ struct Case {
+     metrics: Vec<Metric>,
+     #[serde(default)]
+     status: Option<String>,
++    #[serde(default)]
++    centerline_metric: bool,
++    #[serde(default)]
++    diagnostics: Option<Diagnostics>,
++}
++
++#[derive(Deserialize)]
++struct Diagnostics {
++    // Publication time, baseline, aided. Impulse is the maximum over a 10-epoch bin.
++    impulse: Vec<[f64; 3]>,
++    drift: Vec<[f64; 3]>,
+ }
+ impl Case {
+     fn label(&self) -> String {
+@@ -53,6 +65,14 @@ struct Metric {
+     partial: bool,
+     #[serde(default)]
+     mask_metrics: Option<serde_json::Value>,
++    #[serde(default)]
++    focus_impulse_p99_m: Option<f64>,
++    #[serde(default)]
++    focus_impulse_max_m: Option<f64>,
++    #[serde(default)]
++    focus_anchored_drift_rmse_m: Option<f64>,
++    #[serde(default)]
++    focus_map_step_max_m: Option<f64>,
+ }
+ 
+ struct ComparisonApp {
+@@ -65,6 +85,9 @@ struct ComparisonApp {
+     tiles: HttpTiles,
+     fit: bool,
+     fit_mask: bool,
++    diagnostics_open: bool,
++    diagnostics_mode: usize,
++    diagnostics_focus_mask: bool,
+     traces: Vec<Trace>,
+     cursors: Vec<MapCursorSample>,
+ }
+@@ -82,6 +105,9 @@ impl ComparisonApp {
+             tiles,
+             fit: true,
+             fit_mask: false,
++            diagnostics_open: false,
++            diagnostics_mode: 0,
++            diagnostics_focus_mask: false,
+             traces: Vec::new(),
+             cursors: Vec::new(),
+         };
+@@ -115,6 +141,7 @@ impl ComparisonApp {
+         self.cursors.sort_by(|a, b| a.t_s.total_cmp(&b.t_s));
+         self.fit = true;
+         self.fit_mask = false;
++        self.diagnostics_focus_mask = false;
+     }
+ }
+ 
+@@ -137,44 +164,29 @@ impl eframe::App for ComparisonApp {
+                 if ui.button("Fit full drive").clicked() {
+                     self.fit = true;
+                     self.fit_mask = false;
++                    self.diagnostics_focus_mask = false;
+                 }
+                 if self.cases[self.selected].mask.is_some()
+                     && ui.button("Fit GNSS outage").clicked()
+                 {
+                     self.fit = true;
+                     self.fit_mask = true;
++                    self.diagnostics_focus_mask = true;
++                }
++                if self.cases[self.selected].diagnostics.is_some() {
++                    ui.toggle_value(&mut self.diagnostics_open, "Trajectory diagnostics");
+                 }
+             });
+             let case = &self.cases[self.selected];
+             let controls_palette = MapPalette::new(true);
+-            let names = [
+-                if case.traces[0].name.starts_with("GNSS") {
+-                    "Input GNSS"
+-                } else {
+-                    "Reference"
+-                },
+-                "INS/GNSS baseline",
+-                "Native aided",
+-                "Barefoot aided",
+-            ];
+-            let colors = [
+-                if case.traces[0].name.starts_with("GNSS") {
+-                    SeriesColor::Gnss
+-                } else {
+-                    SeriesColor::Reference
+-                },
+-                SeriesColor::Navigation,
+-                SeriesColor::RoadAided,
+-                SeriesColor::Barefoot,
+-            ];
+             ui.horizontal_wrapped(|ui| {
+-                for (i, name) in names.iter().enumerate() {
++                for (i, track) in case.traces.iter().enumerate() {
+                     ui.add_enabled(
+-                        !case.traces[i].samples.is_empty(),
++                        !track.samples.is_empty(),
+                         egui::Checkbox::new(
+                             &mut self.visible[i],
+-                            egui::RichText::new(*name)
+-                                .color(controls_palette.source_color(colors[i])),
++                            egui::RichText::new(&track.name)
++                                .color(controls_palette.trace_color(&track.name)),
+                         ),
+                     );
+                 }
+@@ -194,7 +206,11 @@ impl eframe::App for ComparisonApp {
+                 .show(ui, |ui| {
+                     for header in [
+                         "Estimator",
+-                        "Full RMSE (m)",
++                        if case.centerline_metric {
++                            "Centerline RMS (m)"
++                        } else {
++                            "Full RMSE (m)"
++                        },
+                         "Endpoint (m)",
+                         "Applied factors",
+                         "At cursor (m)",
+@@ -202,11 +218,23 @@ impl eframe::App for ComparisonApp {
+                         ui.label(header);
+                     }
+                     if case.mask.is_some() {
+-                        ui.label("Outage RMSE (m)");
++                        ui.label(if case.centerline_metric {
++                            "Outage centerline RMS (m)"
++                        } else {
++                            "Outage RMSE (m)"
++                        });
++                    }
++                    let has_drift = case.metrics.iter().any(|m| m.focus_impulse_p99_m.is_some());
++                    if has_drift {
++                        ui.label("Anchor drift RMS (m)");
++                        ui.label("Impulse P99 (cm)");
++                        ui.label("Max impulse (m)");
++                        ui.label("Max map step (m)");
+                     }
+                     ui.end_row();
++                    let first = case.traces.len() - case.metrics.len();
+                     for (i, metric) in case.metrics.iter().enumerate() {
+-                        let track = &case.traces[i + 1];
++                        let track = &case.traces[i + first];
+                         let current = track
+                             .samples
+                             .partition_point(|s| s.0 <= self.cursor)
+@@ -214,10 +242,7 @@ impl eframe::App for ComparisonApp {
+                             .and_then(|k| track.samples.get(k))
+                             .filter(|_| track.samples.last().is_some_and(|s| s.0 >= self.cursor))
+                             .and_then(|s| s.3);
+-                        ui.colored_label(
+-                            controls_palette.source_color(colors[i + 1]),
+-                            names[i + 1],
+-                        );
++                        ui.colored_label(controls_palette.trace_color(&track.name), &track.name);
+                         ui.monospace(if metric.partial {
+                             "Incomplete".into()
+                         } else {
+@@ -238,6 +263,12 @@ impl eframe::App for ComparisonApp {
+                                 .and_then(|w| w["reference_errors_m"][key]["rmse"].as_f64());
+                             ui.monospace(fmt(rmse));
+                         }
++                        if has_drift {
++                            ui.monospace(fmt(metric.focus_anchored_drift_rmse_m));
++                            ui.monospace(fmt(metric.focus_impulse_p99_m.map(|v| v * 100.)));
++                            ui.monospace(fmt(metric.focus_impulse_max_m));
++                            ui.monospace(fmt(metric.focus_map_step_max_m));
++                        }
+                         ui.end_row();
+                     }
+                 });
+@@ -256,6 +287,77 @@ impl eframe::App for ComparisonApp {
+                     .text("Publication time (s)")
+                     .fixed_decimals(2),
+             );
++            if self.diagnostics_open
++                && let Some(diagnostics) = &case.diagnostics
++            {
++                ui.horizontal_wrapped(|ui| {
++                    ui.selectable_value(&mut self.diagnostics_mode, 0, "Centerline distance");
++                    ui.selectable_value(&mut self.diagnostics_mode, 1, "Anchor drift");
++                    ui.selectable_value(&mut self.diagnostics_mode, 2, "Kinematic impulse");
++                    if case.mask.is_some() {
++                        ui.checkbox(&mut self.diagnostics_focus_mask, "Outage interval");
++                    }
++                });
++                let focus = if self.diagnostics_focus_mask {
++                    case.mask
++                } else {
++                    None
++                };
++                let in_focus = |time: f64| focus.is_none_or(|w| w[0] <= time && time < w[1]);
++                let ylabel = match self.diagnostics_mode {
++                    0 => "Centerline distance (m)",
++                    1 => "Anchor-relative drift (m)",
++                    _ => "Max impulse per 0.1 s (cm)",
++                };
++                let cursor_color = ui.visuals().text_color();
++                Plot::new((
++                    "road-diagnostics",
++                    self.selected,
++                    self.diagnostics_mode,
++                    self.diagnostics_focus_mask,
++                ))
++                .height(160.)
++                .x_axis_label("Publication time (s)")
++                .y_axis_label(ylabel)
++                .show(ui, |plot| {
++                    for (i, track) in case.traces.iter().enumerate().take(2) {
++                        if !self.visible[i] {
++                            continue;
++                        }
++                        let color = controls_palette.trace_color(&track.name);
++                        let points: Vec<[f64; 2]> = match self.diagnostics_mode {
++                            0 => track
++                                .samples
++                                .iter()
++                                .filter(|s| in_focus(s.0))
++                                .filter_map(|s| s.3.map(|value| [s.0, value]))
++                                .collect(),
++                            1 => diagnostics
++                                .drift
++                                .iter()
++                                .filter(|s| in_focus(s[0]))
++                                .map(|s| [s[0], s[i + 1]])
++                                .collect(),
++                            _ => diagnostics
++                                .impulse
++                                .iter()
++                                .filter(|s| in_focus(s[0]))
++                                .map(|s| [s[0], 100. * s[i + 1]])
++                                .collect(),
++                        };
++                        if self.diagnostics_mode == 1 {
++                            plot.points(Points::new(&track.name, points).color(color).radius(1.5));
++                        } else {
++                            plot.line(Line::new(&track.name, points).color(color).width(1.5));
++                        }
++                    }
++                    if in_focus(self.cursor) {
++                        plot.vline(
++                            VLine::new("Publication cursor", self.cursor).color(cursor_color),
++                        );
++                    }
++                });
++            }
+             ui.separator();
+             let size = egui::vec2(
+                 ui.available_width(),
+@@ -333,8 +435,9 @@ pub fn run(path: &Path) -> Result<()> {
+     ensure!(!input.cases.is_empty(), "No comparison cases");
+     for case in &input.cases {
+         ensure!(
+-            case.traces.len() == 4
+-                && case.metrics.len() == 3
++            (2..=4).contains(&case.traces.len())
++                && (case.metrics.len() == case.traces.len()
++                    || case.metrics.len() + 1 == case.traces.len())
+                 && case.traces.iter().any(|t| t.samples.len() >= 2)
+                 && case.traces.iter().all(|t| t
+                     .samples

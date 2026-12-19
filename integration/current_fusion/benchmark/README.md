@@ -8,6 +8,10 @@ The [Barefoot follow-up](barefoot/README.md) compares another actual online and
 offline HMM matcher on the same eight retained labeled traces.
 The [Barefoot-aided sensor-fusion replay](barefoot/fusion/README.md) evaluates
 that matcher inside the existing online estimator replay during all four GNSS masks.
+The later [continuous road-profile method](barefoot/fusion/trajectory_profile/DESIGN.md)
+is the tentative choice after comparing filter feedback with a continuous 2D output correction.
+Its [nine complete replay results](barefoot/fusion/trajectory_profile/fusion/continuous/README.md)
+use nearest-centerline distance and trajectory continuity because the recorded reference CSV has uncertain absolute accuracy.
 
 The implementation remains in `navigation_research`. It uses the existing native
 evaluator and actual road-update API, with a second checked patch layered over

@@ -1,0 +1,128 @@
+diff --git a/sensor_fusion/src/research_road.rs b/sensor_fusion/src/research_road.rs
+index d534082..f0b0d5e 100644
+--- a/sensor_fusion/src/research_road.rs
++++ b/sensor_fusion/src/research_road.rs
+@@ -35,8 +35,8 @@ pub struct MapPrior {
+     /// Orthonormal fixed east/north directions expressed in ECEF.
+     pub basis_e: [Vector3<Ecef>; 2],
+     pub covariance_m2: Matrix<2, 2>,
+-    /// Research-only deterministic-road hypothesis: allow a lateral constraint
+-    /// per admitted sample without treating a static map error as fresh noise.
++    /// Research-only repeated zero-width conditioning: local errors are treated
++    /// as independent while the shared map covariance is retained.
+     continuous_centerline: bool,
+     lateral_position_only: bool,
+     synchronized_measurement: Option<MeasurementKind>,
+@@ -63,9 +63,7 @@ impl MapPrior {
+     /// A deliberately high-trust centerline sensitivity arm. The map mean is
+     /// assumed exact. The caller must supply a zero-width road constraint.
+     pub fn exact_centerline(patch_id: u64, basis_e: [Vector3<Ecef>; 2]) -> Result<Self, RoadError> {
+-        let mut prior = Self::new(patch_id, basis_e, Matrix::zeros())?;
+-        prior.continuous_centerline = true;
+-        Ok(prior)
++        Self::new(patch_id, basis_e, Matrix::zeros()).map(Self::with_continuous_centerline)
+     }
+ 
+     /// Research arm that restricts the road gain to the lateral position.
+@@ -94,6 +92,12 @@ impl MapPrior {
+         Self::exact_lateral_position(patch_id, basis_e).map(Self::at_nhc)
+     }
+ 
++    /// Permit repeated zero-width factors without changing the shared map prior.
++    pub fn with_continuous_centerline(mut self) -> Self {
++        self.continuous_centerline = true;
++        self
++    }
++
+     /// Restrict direct map corrections while retaining this prior's uncertainty.
+     pub fn with_lateral_position_gain(mut self) -> Self {
+         self.lateral_position_only = true;
+diff --git a/sensor_fusion/src/research_road/tests.rs b/sensor_fusion/src/research_road/tests.rs
+index 1302543..345cffc 100644
+--- a/sensor_fusion/src/research_road/tests.rs
++++ b/sensor_fusion/src/research_road/tests.rs
+@@ -463,3 +463,49 @@ fn continuous_lateral_position_does_not_correct_correlated_states() {
+     }
+     assert_eq!(cross, original_cross);
+ }
++
++#[test]
++fn continuous_schmidt_centerline_reuses_cell_and_retains_shared_uncertainty() {
++    let map = MapPrior::new(17, prior().basis_e, Matrix::eye() * 2.25)
++        .unwrap()
++        .with_continuous_centerline()
++        .with_lateral_position_gain()
++        .at_nhc();
++    let mut state = RoadState::new(map, 1.).unwrap();
++    let observation = CorridorObservation {
++        half_width_m: 0.,
++        local_variance_m2: 1.,
++        ..corridor(1., 7)
++    };
++    let mut covariance = Matrix::<21, 21>::eye();
++    let mut cross = MapCross::zeros();
++    let mut position = Position::new(6_378_137., 10., 0.);
++    let mut steps = [0.; 2];
++    for step in &mut steps {
++        state.prepare(observation, 1.).unwrap();
++        let initial_cross = cross;
++        let mut delta = Vector::zeros();
++        let report = condition_corridor(
++            RoadConditioning {
++                prior: &map,
++                cross: &initial_cross,
++                position_e: position,
++                observation: Some(observation),
++            },
++            &mut covariance,
++            &mut cross,
++            &mut delta,
++            &[false; 21],
++        )
++        .unwrap();
++        assert!(report.applied());
++        *step = report.position_step_m.unwrap();
++        position[1] += f64::from(delta[1]);
++        state.consume(observation.cell_id);
++        assert_eq!(state.snapshot().used_cells, 0);
++        assert_eq!(state.snapshot().map_covariance_m2, Matrix::eye() * 2.25);
++        assert_ne!(cross, MapCross::zeros());
++    }
++    assert!((steps[0] - 7. / 4.25).abs() < 1e-5);
++    assert!(steps[1] < steps[0]);
++}
+diff --git a/tools/src/visualizer/road_benchmark.rs b/tools/src/visualizer/road_benchmark.rs
+index b03757a..1058be8 100644
+--- a/tools/src/visualizer/road_benchmark.rs
++++ b/tools/src/visualizer/road_benchmark.rs
+@@ -133,11 +133,11 @@ impl RoadBenchmark {
+         if self.nhc_synchronized_schmidt {
+             ensure!(
+                 graph.is_some()
+-                    && !self.continuous_centerline
+                     && !self.gnss_synchronized_lateral
+                     && !self.nhc_synchronized_lateral
+-                    && self.road_update_half_width_m.is_none_or(|width| width > 0.),
+-                "NHC Schmidt aiding requires a finite-width map corridor and its original uncertainty"
++                    && (self.continuous_centerline
++                        || self.road_update_half_width_m.is_none_or(|width| width > 0.)),
++                "NHC Schmidt aiding requires a road map and a compatible corridor or continuous centerline"
+             );
+         }
+         if self.continuous_centerline {
+diff --git a/tools/src/visualizer/road_replay.rs b/tools/src/visualizer/road_replay.rs
+index c7c0b8d..2bec36e 100644
+--- a/tools/src/visualizer/road_replay.rs
++++ b/tools/src/visualizer/road_replay.rs
+@@ -626,6 +626,11 @@ fn run_assisted(
+             )
+             .map(|prior| {
+                 let prior = prior.at_nhc();
++                let prior = if continuous_centerline {
++                    prior.with_continuous_centerline()
++                } else {
++                    prior
++                };
+                 if replay
+                     .road_benchmark
+                     .as_ref()

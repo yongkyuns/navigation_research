@@ -1,0 +1,224 @@
+{
+  "comparison_sha256": "35cb2cfd3d0febee692f797132133d9ca6d0063dd9c115049570ab406078df53",
+  "cases": [
+    {
+      "dataset": "urban-short-turn-loop-nominal-001",
+      "variant": "full",
+      "full": {
+        "samples": 1612,
+        "paired_rms_m": 0.07785332709214123,
+        "max_m": 0.2705103789071534,
+        "max_publication_s": 35.939238,
+        "max_publication_difference_s": 0.0
+      }
+    },
+    {
+      "dataset": "urban-short-turn-loop-nominal-002",
+      "variant": "full",
+      "full": {
+        "samples": 1826,
+        "paired_rms_m": 0.1151123671622393,
+        "max_m": 0.7949967562375789,
+        "max_publication_s": 15.034231,
+        "max_publication_difference_s": 0.0
+      }
+    },
+    {
+      "dataset": "urban-stop-go-tight-turns-nominal-001",
+      "variant": "full",
+      "full": {
+        "samples": 5264,
+        "paired_rms_m": 0.05465530008304791,
+        "max_m": 0.4044989612211073,
+        "max_publication_s": 21.125288,
+        "max_publication_difference_s": 0.0
+      }
+    },
+    {
+      "dataset": "ios-mixed-road-drive-001",
+      "variant": "full",
+      "full": {
+        "samples": 6465,
+        "paired_rms_m": 1.2714238424423003,
+        "max_m": 6.297628429955989,
+        "max_publication_s": 145.681156,
+        "max_publication_difference_s": 0.0
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "full",
+      "full": {
+        "samples": 20172,
+        "paired_rms_m": 0.6980916962382941,
+        "max_m": 4.3365396662302915,
+        "max_publication_s": 1145.468355,
+        "max_publication_difference_s": 0.0
+      },
+      "natural": {
+        "1122.5-1250.0": {
+          "baseline": {
+            "samples": 1269,
+            "rmse_m": 42.28687938645061,
+            "median_m": 41.09895,
+            "p95_m": 64.00077,
+            "maximum_m": 68.77234,
+            "endpoint_m": 0.45783,
+            "within_1m_fraction": 0.013396375098502758,
+            "within_3m_fraction": 0.017336485421591805,
+            "within_6m_fraction": 0.02364066193853428
+          },
+          "joint": {
+            "samples": 1269,
+            "rmse_m": 41.86214956334786,
+            "median_m": 40.58085,
+            "p95_m": 63.88004,
+            "maximum_m": 68.43375,
+            "endpoint_m": 1.82485,
+            "within_1m_fraction": 0.013396375098502758,
+            "within_3m_fraction": 0.02127659574468085,
+            "within_6m_fraction": 0.026004728132387706
+          },
+          "paired": {
+            "samples": 1269,
+            "paired_rms_m": 2.1570371964076154,
+            "max_m": 4.3365396662302915,
+            "max_publication_s": 1145.468355,
+            "max_publication_difference_s": 0.0
+          }
+        },
+        "1447.0-1506.0": {
+          "baseline": {
+            "samples": 587,
+            "rmse_m": 38.75712303451286,
+            "median_m": 38.56106,
+            "p95_m": 55.27794,
+            "maximum_m": 57.11022,
+            "endpoint_m": 4.81988,
+            "within_1m_fraction": 0.0,
+            "within_3m_fraction": 0.0,
+            "within_6m_fraction": 0.030664395229982964
+          },
+          "joint": {
+            "samples": 587,
+            "rmse_m": 38.820395542643176,
+            "median_m": 39.2584,
+            "p95_m": 54.59872,
+            "maximum_m": 56.53552,
+            "endpoint_m": 5.59438,
+            "within_1m_fraction": 0.0,
+            "within_3m_fraction": 0.0,
+            "within_6m_fraction": 0.028960817717206135
+          },
+          "paired": {
+            "samples": 587,
+            "paired_rms_m": 1.2437925814144175,
+            "max_m": 1.9458725956778922,
+            "max_publication_s": 1481.528352,
+            "max_publication_difference_s": 0.0
+          }
+        }
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_15s",
+      "full": {
+        "samples": 20172,
+        "paired_rms_m": 0.7448224616427745,
+        "max_m": 4.14139724398103,
+        "max_publication_s": 1252.497032,
+        "max_publication_difference_s": 0.0
+      },
+      "mask": {
+        "samples": 150,
+        "paired_rms_m": 1.5813574167077775,
+        "max_m": 3.0642695005943392,
+        "max_publication_s": 174.974516,
+        "max_publication_difference_s": 0.0
+      },
+      "post_mask": {
+        "samples": 19640,
+        "paired_rms_m": 0.7291962979257257,
+        "max_m": 4.14139724398103,
+        "max_publication_s": 1252.497032,
+        "max_publication_difference_s": 0.0
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_30s",
+      "full": {
+        "samples": 20172,
+        "paired_rms_m": 0.7421173038232427,
+        "max_m": 4.485480854963174,
+        "max_publication_s": 1145.468355,
+        "max_publication_difference_s": 0.0
+      },
+      "mask": {
+        "samples": 298,
+        "paired_rms_m": 1.9347823153266572,
+        "max_m": 3.3957241528866504,
+        "max_publication_s": 209.947267,
+        "max_publication_difference_s": 0.0
+      },
+      "post_mask": {
+        "samples": 19292,
+        "paired_rms_m": 0.705853048160653,
+        "max_m": 4.485480854963174,
+        "max_publication_s": 1145.468355,
+        "max_publication_difference_s": 0.0
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_60s",
+      "full": {
+        "samples": 20172,
+        "paired_rms_m": 2.6544767179392235,
+        "max_m": 25.570947140388377,
+        "max_publication_s": 230.046549,
+        "max_publication_difference_s": 0.0
+      },
+      "mask": {
+        "samples": 597,
+        "paired_rms_m": 7.320894457466976,
+        "max_m": 25.570947140388377,
+        "max_publication_s": 230.046549,
+        "max_publication_difference_s": 0.0
+      },
+      "post_mask": {
+        "samples": 18993,
+        "paired_rms_m": 2.40392981458423,
+        "max_m": 16.766688214826992,
+        "max_publication_s": 240.598672,
+        "max_publication_difference_s": 0.0
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_120s",
+      "full": {
+        "samples": 20172,
+        "paired_rms_m": 1.1261077790099543,
+        "max_m": 11.816416103231113,
+        "max_publication_s": 779.962909,
+        "max_publication_difference_s": 0.0
+      },
+      "mask": {
+        "samples": 1194,
+        "paired_rms_m": 3.776661050773171,
+        "max_m": 11.816416103231113,
+        "max_publication_s": 779.962909,
+        "max_publication_difference_s": 0.0
+      },
+      "post_mask": {
+        "samples": 13222,
+        "paired_rms_m": 0.7707535644562368,
+        "max_m": 5.823560739927989,
+        "max_publication_s": 820.060977,
+        "max_publication_difference_s": 0.0
+      }
+    }
+  ]
+}

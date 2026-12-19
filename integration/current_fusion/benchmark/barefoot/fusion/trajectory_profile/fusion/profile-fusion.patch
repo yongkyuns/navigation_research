@@ -1,0 +1,1178 @@
+diff --git a/sensor_fusion/src/research_road.rs b/sensor_fusion/src/research_road.rs
+index 24fa348..8653718 100644
+--- a/sensor_fusion/src/research_road.rs
++++ b/sensor_fusion/src/research_road.rs
+@@ -21,6 +21,8 @@ use stack_algebra::{Factor, Matrix, Vector};
+ // research budget (16 KiB of IDs) so its later GNSS outages remain evaluable.
+ pub const MAX_ROAD_CELLS: usize = 2048;
+ pub(crate) type MapCross = Matrix<21, 2>;
++mod profile;
++pub use profile::ProfileObservation;
+ 
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub enum RoadError {
+@@ -142,6 +144,7 @@ pub struct CorridorObservation {
+     /// Zero selects the Gaussian equality limit of the occupancy interval.
+     pub half_width_m: f32,
+     pub local_variance_m2: f32,
++    pub profile: Option<ProfileObservation>,
+ }
+ 
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+@@ -296,6 +299,15 @@ impl RoadState {
+         if observation.patch_id != self.prior.patch_id {
+             return Err(CorridorStatus::WrongPatch);
+         }
++        if let Some(profile) = observation.profile {
++            if !profile.valid()
++                || !self.prior.continuous_centerline
++                || !self.prior.lateral_position_only
++                || self.prior.covariance_m2.iter().any(|v| *v != 0.)
++            {
++                return Err(CorridorStatus::InvalidInput);
++            }
++        }
+         if self.prior.continuous_centerline {
+             return if observation.half_width_m == 0. {
+                 Ok(())
+@@ -360,6 +372,17 @@ pub(crate) fn condition_corridor(
+     if !joint_covariance_valid(covariance, cross, map) {
+         return Some(report);
+     }
++    if let Some(profile) = observation.profile {
++        return Some(self::profile::condition(
++            context,
++            observation,
++            profile,
++            covariance,
++            cross,
++            delta,
++            considered,
++        ));
++    }
+     if !within_segment(observation, context.position_e, delta) {
+         report.status = CorridorStatus::OutsideSegmentSupport;
+         return Some(report);
+diff --git a/sensor_fusion/src/research_road/profile.rs b/sensor_fusion/src/research_road/profile.rs
+new file mode 100644
+index 0000000..4d4dc24
+--- /dev/null
++++ b/sensor_fusion/src/research_road/profile.rs
+@@ -0,0 +1,127 @@
++//! Research-only horizontal position factor from a qualified road profile.
++use super::*;
++
++/// Target and two orthogonal information directions in the fixed EN frame.
++/// A zero information weight contributes no observation along that direction.
++#[derive(Clone, Copy, Debug)]
++pub struct ProfileObservation {
++    pub target_e: Position<Ecef>,
++    pub directions_en: [[f32; 2]; 2],
++    pub information_m2_inv: [f32; 2],
++}
++
++impl ProfileObservation {
++    pub(crate) fn valid(&self) -> bool {
++        let [a, b] = self.directions_en;
++        let [u, v] = self.information_m2_inv;
++        self.target_e.is_finite()
++            && self.directions_en.iter().flatten().all(|x| x.is_finite())
++            && (a[0] * a[0] + a[1] * a[1] - 1.).abs() < 1e-5
++            && (b[0] * b[0] + b[1] * b[1] - 1.).abs() < 1e-5
++            && (a[0] * b[0] + a[1] * b[1]).abs() < 1e-5
++            && u.is_finite()
++            && v.is_finite()
++            && u > 0.
++            && u <= 1.
++            && v >= 0.
++            && v <= u
++    }
++}
++
++pub(crate) fn condition(
++    context: RoadConditioning<'_>,
++    observation: CorridorObservation,
++    profile: ProfileObservation,
++    covariance: &mut Matrix<21, 21>,
++    cross: &MapCross,
++    delta: &mut Vector<21>,
++    considered: &[bool; 21],
++) -> CorridorReport {
++    let mut report = CorridorReport::new(observation, CorridorStatus::InvalidCovariance);
++    // The profile fit supplies finite connected route support. It does not
++    // impose an artificial finite line in either of its eigen-directions.
++    let directions: [[f64; 3]; 2] = core::array::from_fn(|k| {
++        core::array::from_fn(|i| {
++            (0..2)
++                .map(|j| {
++                    f64::from(profile.directions_en[k][j]) * f64::from(context.prior.basis_e[j][i])
++                })
++                .sum()
++        })
++    });
++    let h: [[f64; 3]; 2] = core::array::from_fn(|k| {
++        let weight = f64::from(profile.information_m2_inv[k]).sqrt();
++        directions[k].map(|v| v * weight)
++    });
++    let mismatch: [f64; 3] =
++        core::array::from_fn(|i| profile.target_e[i] - context.position_e[i] - f64::from(delta[i]));
++    let residual: [f64; 2] = core::array::from_fn(|k| (0..3).map(|i| h[k][i] * mismatch[i]).sum());
++    let a = Matrix::<21, 2, f64>::from_fn(|i, k| {
++        (0..3)
++            .map(|j| f64::from(covariance[(i, j)]) * h[k][j])
++            .sum()
++    });
++    // Information whitening gives unit noise even when the secondary
++    // direction is absent. Invert only this 2-by-2 innovation covariance.
++    let s = Matrix::<2, 2, f64>::from_fn(|i, j| {
++        (0..3).map(|k| h[i][k] * a[(k, j)]).sum::<f64>() + if i == j { 1. } else { 0. }
++    });
++    let determinant = s[(0, 0)] * s[(1, 1)] - s[(0, 1)] * s[(1, 0)];
++    if !determinant.is_finite() || determinant <= 0. || !residual.iter().all(|v| v.is_finite()) {
++        return report;
++    }
++    let inverse = Matrix::<2, 2, f64>::from_rows([
++        [s[(1, 1)] / determinant, -s[(0, 1)] / determinant],
++        [-s[(1, 0)] / determinant, s[(0, 0)] / determinant],
++    ]);
++    let raw = a * inverse;
++    // Retain the committed position-only gain restriction. Each whitened
++    // measurement acts in its own observable horizontal direction. In the
++    // rank-one case the other gain column vanishes continuously.
++    let directional_gain: [f64; 2] =
++        core::array::from_fn(|k| (0..3).map(|i| directions[k][i] * raw[(i, k)]).sum());
++    let gain = Matrix::<21, 2, f64>::from_fn(|i, k| {
++        if i < 3 && !considered[i] {
++            directions[k][i] * directional_gain[k]
++        } else {
++            0.
++        }
++    });
++    let mut next_p = *covariance;
++    let mut next_delta = *delta;
++    let gain_s = gain * s;
++    for i in 0..21 {
++        next_delta[i] += (gain[(i, 0)] * residual[0] + gain[(i, 1)] * residual[1]) as f32;
++        for j in 0..=i {
++            let change = (0..2)
++                .map(|k| {
++                    -gain[(i, k)] * a[(j, k)] - a[(i, k)] * gain[(j, k)]
++                        + gain_s[(i, k)] * gain[(j, k)]
++                })
++                .sum::<f64>();
++            let value = (f64::from(covariance[(i, j)]) + change) as f32;
++            next_p[(i, j)] = value;
++            next_p[(j, i)] = value;
++        }
++    }
++    if !next_delta.iter().all(|v| v.is_finite())
++        || !joint_covariance_valid(&next_p, cross, &context.prior.covariance_m2)
++    {
++        return report;
++    }
++    report.prior_cross_track_m =
++        Some(-(0..3).map(|i| directions[0][i] * mismatch[i]).sum::<f64>() as f32);
++    report.innovation_variance_m2 =
++        Some((s[(0, 0)] / f64::from(profile.information_m2_inv[0])) as f32);
++    report.information_fraction = Some(1.);
++    report.position_step_m = Some(
++        (0..3)
++            .map(|i| (next_delta[i] - delta[i]).powi(2))
++            .sum::<f32>()
++            .sqrt(),
++    );
++    report.status = CorridorStatus::Applied;
++    *covariance = next_p;
++    *delta = next_delta;
++    report
++}
+diff --git a/sensor_fusion/src/research_road/tests.rs b/sensor_fusion/src/research_road/tests.rs
+index 1302543..9d5b528 100644
+--- a/sensor_fusion/src/research_road/tests.rs
++++ b/sensor_fusion/src/research_road/tests.rs
+@@ -20,6 +20,7 @@ pub(crate) fn corridor(epoch: f64, cell: u64) -> CorridorObservation {
+         normal_e: Vector3::new(0., 1., 0.),
+         half_width_m: 1.,
+         local_variance_m2: 0.4,
++        profile: None,
+     }
+ }
+ 
+@@ -228,6 +229,7 @@ fn shared_map_uncertainty_is_not_reintroduced_as_independent_noise() {
+             point_e: Position::new(6_378_137., 0., 0.),
+             half_width_m: 0.05,
+             local_variance_m2: 1.,
++            profile: None,
+             ..corridor(1., cell)
+         };
+         let context = RoadConditioning {
+@@ -396,6 +398,7 @@ fn continuous_exact_centerline_reuses_geometry_and_corrects_large_offset() {
+     let observation = CorridorObservation {
+         half_width_m: 0.,
+         local_variance_m2: 0.01,
++        profile: None,
+         ..corridor(1., 7)
+     };
+     state.prepare(observation, 1.).unwrap();
+@@ -438,6 +441,7 @@ fn continuous_lateral_position_does_not_correct_correlated_states() {
+     let observation = CorridorObservation {
+         half_width_m: 0.,
+         local_variance_m2: 0.01,
++        profile: None,
+         ..corridor(1., 7)
+     };
+     let report = condition_corridor(
+@@ -463,3 +467,95 @@ fn continuous_lateral_position_does_not_correct_correlated_states() {
+     }
+     assert_eq!(cross, original_cross);
+ }
++
++#[test]
++fn rank_one_profile_matches_committed_position_only_measurement() {
++    let prior = MapPrior::exact_lateral_at_nhc(17, prior().basis_e).unwrap();
++    let position = Position::new(6_378_137., 0., 0.);
++    let mut p = Matrix::<21, 21>::eye();
++    p[(0, 1)] = 0.2;
++    p[(1, 0)] = 0.2;
++    p[(1, 4)] = 0.3;
++    p[(4, 1)] = 0.3;
++    let mut a = p;
++    let mut b = p;
++    let mut cross = Matrix::zeros();
++    let mut delta_a = Vector::zeros();
++    let mut delta_b = Vector::zeros();
++    let o = CorridorObservation {
++        half_width_m: 0.,
++        local_variance_m2: 1.,
++        ..corridor(1., 1)
++    };
++    let context = RoadConditioning {
++        prior: &prior,
++        cross: &Matrix::zeros(),
++        position_e: position,
++        observation: Some(o),
++    };
++    let conventional =
++        condition_corridor(context, &mut a, &mut cross, &mut delta_a, &[false; 21]).unwrap();
++    let point = ProfileObservation {
++        target_e: Position::new(6_378_147., 3., 0.),
++        directions_en: [[0., 1.], [1., 0.]],
++        information_m2_inv: [1., 0.],
++    };
++    let revised = condition_corridor(
++        RoadConditioning {
++            observation: Some(CorridorObservation {
++                profile: Some(point),
++                ..o
++            }),
++            ..context
++        },
++        &mut b,
++        &mut cross,
++        &mut delta_b,
++        &[false; 21],
++    )
++    .unwrap();
++    assert!(conventional.applied() && revised.applied());
++    for i in 0..21 {
++        assert!((delta_a[i] - delta_b[i]).abs() < 1e-6);
++        for j in 0..21 {
++            assert!((a[(i, j)] - b[(i, j)]).abs() < 1e-6);
++        }
++    }
++}
++
++#[test]
++fn rank_two_profile_moves_only_the_two_horizontal_position_components() {
++    let prior = MapPrior::exact_lateral_at_nhc(17, prior().basis_e).unwrap();
++    let position = Position::new(6_378_137., 0., 0.);
++    let mut covariance = Matrix::<21, 21>::eye();
++    let mut cross = Matrix::zeros();
++    let mut delta = Vector::zeros();
++    let profile = ProfileObservation {
++        target_e: Position::new(6_378_141., -3., 0.),
++        directions_en: [[1., 0.], [0., 1.]],
++        information_m2_inv: [1., 0.25],
++    };
++    let observation = CorridorObservation {
++        profile: Some(profile),
++        half_width_m: 0.,
++        ..corridor(1., 1)
++    };
++    let context = RoadConditioning {
++        prior: &prior,
++        cross: &Matrix::zeros(),
++        position_e: position,
++        observation: Some(observation),
++    };
++    let report = condition_corridor(
++        context,
++        &mut covariance,
++        &mut cross,
++        &mut delta,
++        &[false; 21],
++    )
++    .unwrap();
++    assert!(report.applied());
++    assert!((delta[0] - 2.).abs() < 1e-6 && (delta[1] + 0.6).abs() < 1e-6);
++    assert!((covariance[(0, 0)] - 0.5).abs() < 1e-6 && (covariance[(1, 1)] - 0.8).abs() < 1e-6);
++    assert!((2..21).all(|i| delta[i] == 0.));
++}
+diff --git a/sensor_fusion/tests/road_corridor.rs b/sensor_fusion/tests/road_corridor.rs
+index 54e46cb..4922322 100644
+--- a/sensor_fusion/tests/road_corridor.rs
++++ b/sensor_fusion/tests/road_corridor.rs
+@@ -65,6 +65,7 @@ fn observation(epoch_s: f64, cell_id: u64) -> CorridorObservation {
+         normal_e: Vector3::new(0., 1., 0.),
+         half_width_m: 1.,
+         local_variance_m2: 0.4,
++        profile: None,
+     }
+ }
+ 
+@@ -462,6 +463,7 @@ fn gnss_synchronized_lateral_requires_accepted_position_block() {
+         let road = CorridorObservation {
+             half_width_m: 0.,
+             local_variance_m2: 1.,
++            profile: None,
+             ..observation(event.end_s, 1)
+         };
+         let report = aided
+@@ -517,6 +519,7 @@ fn nhc_synchronized_lateral_requires_accepted_rear_axle_block() {
+             let road = CorridorObservation {
+                 half_width_m: 0.,
+                 local_variance_m2: 1.,
++                profile: None,
+                 ..observation(event.end_s, i)
+             };
+             let report = aided
+diff --git a/tools/examples/road_consistency_probe.rs b/tools/examples/road_consistency_probe.rs
+index 88b8da9..2f67147 100644
+--- a/tools/examples/road_consistency_probe.rs
++++ b/tools/examples/road_consistency_probe.rs
+@@ -145,6 +145,7 @@ fn run(
+                     normal_e: Vector3::new(0.0, normal[0] as f32, normal[1] as f32),
+                     half_width_m: width,
+                     local_variance_m2: local_variance,
++                    profile: None,
+                 }),
+             )
+             .unwrap();
+diff --git a/tools/src/visualizer/road_benchmark.rs b/tools/src/visualizer/road_benchmark.rs
+index f05d33a..797c678 100644
+--- a/tools/src/visualizer/road_benchmark.rs
++++ b/tools/src/visualizer/road_benchmark.rs
+@@ -9,6 +9,7 @@ use crate::datasets::generic_replay::{GenericGnssSample, GenericImuSample};
+ use anyhow::{Result, ensure};
+ use sensor_fusion::navigation::estimation::MeasurementKind;
+ use serde::{Deserialize, Serialize};
++use std::path::PathBuf;
+ 
+ #[derive(Clone, Debug, Deserialize, Serialize)]
+ #[serde(deny_unknown_fields)]
+@@ -40,6 +41,11 @@ pub struct RoadBenchmark {
+     pub gnss_synchronized_lateral: bool,
+     #[serde(default)]
+     pub nhc_synchronized_lateral: bool,
++    /// Causally generated profile targets from the independent shadow stream.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub profile_targets_path: Option<PathBuf>,
++    #[serde(default)]
++    pub record_late_assisted_rejections: bool,
+ }
+ 
+ #[derive(Clone, Debug, Deserialize, Serialize)]
+@@ -125,6 +131,15 @@ impl RoadBenchmark {
+             !(self.gnss_synchronized_lateral && self.nhc_synchronized_lateral),
+             "choose one road synchronization measurement"
+         );
++        if self.profile_targets_path.is_some() {
++            ensure!(
++                self.nhc_synchronized_lateral
++                    && self.barefoot_classpath.is_some()
++                    && self.continuous_centerline
++                    && self.lateral_position_only,
++                "profile targets require the committed Barefoot NHC position mode"
++            );
++        }
+         if self.continuous_centerline {
+             ensure!(
+                 self.road_update_half_width_m == Some(0.) && graph.is_some(),
+diff --git a/tools/src/visualizer/road_replay.rs b/tools/src/visualizer/road_replay.rs
+index e549122..8180012 100644
+--- a/tools/src/visualizer/road_replay.rs
++++ b/tools/src/visualizer/road_replay.rs
+@@ -10,12 +10,15 @@ use super::road_map::{
+ use crate::datasets::generic_replay::{fusion_gnss_sample, fusion_imu_sample};
+ use crate::eval::replay::ReplayEvent;
+ use anyhow::{Context, Result, bail, ensure};
++use sensor_fusion::RuntimeError;
+ use sensor_fusion::navigation::{NavigationFilter, StepReport, estimation::MeasurementKind};
+-use sensor_fusion::research_road::{CorridorObservation, CorridorReport, MapPrior, RoadCallbacks};
++use sensor_fusion::research_road::{
++    CorridorObservation, CorridorReport, MapPrior, ProfileObservation, RoadCallbacks,
++};
+ use serde::{Deserialize, Serialize};
+ use stack_algebra::Matrix;
+ use stack_algebra::robotics::Vector3;
+-use std::collections::BTreeMap;
++use std::collections::{BTreeMap, BTreeSet};
+ use std::io::{BufRead, BufReader, Write};
+ use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
+ use std::sync::Arc;
+@@ -110,6 +113,75 @@ pub struct RoadUpdate {
+     pub position_step_m: Option<f32>,
+ }
+ 
++/// Host-only profile replay input. Missing targets explicitly withhold aiding.
++#[derive(Clone, Debug, Deserialize)]
++struct ProfileEpoch {
++    epoch_s: f64,
++    published_s: f64,
++    available_s: f64,
++    edge_id: Option<String>,
++    target: Option<ProfileFit>,
++}
++
++#[derive(Clone, Debug, Deserialize)]
++struct ProfileFit {
++    translation_en_m: [f64; 2],
++    directions_en: [[f32; 2]; 2],
++    information_m2_inv: [f32; 2],
++    fit_rms_m: f64,
++}
++
++#[derive(Clone, Debug, Deserialize, Serialize)]
++pub struct ProfileAdmission {
++    pub source_epoch_s: f64,
++    pub source_published_s: f64,
++    pub source_available_s: f64,
++    pub current_shadow_published_s: f64,
++    pub source_edge_id: String,
++    pub translation_en_m: [f64; 2],
++    pub target_en_m: [f64; 2],
++    pub directions_en: [[f32; 2]; 2],
++    pub information_m2_inv: [f32; 2],
++    pub fit_rms_m: f64,
++}
++
++fn read_profile_targets(path: &std::path::Path, graph: &RoadGraph) -> Result<Vec<ProfileEpoch>> {
++    let records: Vec<ProfileEpoch> = serde_json::from_str(&std::fs::read_to_string(path)?)?;
++    ensure!(!records.is_empty(), "empty profile target stream");
++    let identities: BTreeSet<_> = graph.edges.iter().map(|e| e.id.as_str()).collect();
++    for row in &records {
++        ensure!(
++            row.epoch_s.is_finite()
++                && row.published_s >= row.epoch_s
++                && row.available_s.is_finite()
++                && row.available_s >= row.published_s,
++            "invalid profile publication time"
++        );
++        if let Some(target) = &row.target {
++            ensure!(
++                row.edge_id
++                    .as_deref()
++                    .is_some_and(|id| identities.contains(id))
++                    && target.translation_en_m.iter().all(|v| v.is_finite())
++                    && target.fit_rms_m.is_finite()
++                    && target.fit_rms_m >= 0.
++                    && target
++                        .information_m2_inv
++                        .iter()
++                        .all(|v| v.is_finite() && *v >= 0. && *v <= 1.),
++                "invalid profile target"
++            );
++        }
++    }
++    ensure!(
++        records
++            .windows(2)
++            .all(|w| w[0].epoch_s < w[1].epoch_s && w[0].available_s <= w[1].available_s),
++        "noncausal profile target stream"
++    );
++    Ok(records)
++}
++
+ #[derive(Clone, Debug, Deserialize, Serialize)]
+ pub struct RoadAssociationSample {
+     #[serde(flatten)]
+@@ -138,6 +210,8 @@ pub struct RoadAssociationSample {
+     pub assisted_position_covariance_enu_m2: Option<[[f64; 2]; 2]>,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub assisted_covariance_error: Option<String>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub profile_admission: Option<ProfileAdmission>,
+     pub update: Option<RoadUpdate>,
+     pub corridor_lonlat: Option<[[f64; 2]; 4]>,
+     pub baseline_position_enu_m: [f64; 2],
+@@ -204,6 +278,7 @@ pub struct RoadFailure {
+ struct AssistedResult {
+     epochs: Vec<(f64, [f64; 23], Option<f64>)>,
+     synchronized_epochs: Vec<f64>,
++    late_receiver_rejections: Vec<(f64, String)>,
+     additional_associations: Vec<RoadAssociationSample>,
+     failure: Option<RoadFailure>,
+ }
+@@ -297,6 +372,7 @@ pub fn evaluate_roads(
+             replay,
+             Arc::clone(graph),
+             &mut output.associations,
++            &recorder.epochs,
+             cfg,
+             seed,
+             outage_windows,
+@@ -316,6 +392,14 @@ pub fn evaluate_roads(
+         };
+         output.settings[key] = serde_json::json!(assisted.synchronized_epochs);
+     }
++    if replay
++        .road_benchmark
++        .as_ref()
++        .is_some_and(|c| c.record_late_assisted_rejections)
++    {
++        output.settings["assisted_late_receiver_rejections"] =
++            serde_json::json!(assisted.late_receiver_rejections);
++    }
+     output.associations.extend(assisted.additional_associations);
+     output
+         .associations
+@@ -555,6 +639,7 @@ fn build_associations(
+             assisted_position_enu_m: None,
+             assisted_position_covariance_enu_m2: None,
+             assisted_covariance_error: None,
++            profile_admission: None,
+             update: None,
+             corridor_lonlat,
+             baseline_position_enu_m: graph.ecef_to_en(p),
+@@ -596,6 +681,7 @@ fn run_assisted(
+     replay: &GenericReplayInput,
+     graph: Arc<RoadGraph>,
+     associations: &mut [RoadAssociationSample],
++    shadow_epochs: &[RawEpoch],
+     cfg: FusionTuningConfig,
+     seed: Option<[f32; 4]>,
+     outage_windows: &[(f64, f64)],
+@@ -637,14 +723,21 @@ fn run_assisted(
+         fusion
+             .enable_research_road(prior)
+             .map_err(|error| anyhow::anyhow!("road setup failed: {error:?}"))?;
+-        Ok(fusion)
++        let targets = replay
++            .road_benchmark
++            .as_ref()
++            .and_then(|c| c.profile_targets_path.as_deref())
++            .map(|p| read_profile_targets(p, &graph))
++            .transpose()?;
++        Ok((fusion, targets))
+     })();
+-    let mut fusion = match setup {
+-        Ok(fusion) => fusion,
++    let (mut fusion, profile_targets) = match setup {
++        Ok(result) => result,
+         Err(error) => {
+             return AssistedResult {
+                 epochs: Vec::new(),
+                 synchronized_epochs: Vec::new(),
++                late_receiver_rejections: Vec::new(),
+                 additional_associations: Vec::new(),
+                 failure: Some(RoadFailure {
+                     epoch_s: None,
+@@ -657,6 +750,9 @@ fn run_assisted(
+     let mut callbacks = AssistedReplay {
+         graph,
+         associations,
++        shadow_epochs,
++        profile_targets,
++        last_profile_source_s: None,
+         epochs: Vec::new(),
+         synchronized_epochs: Vec::new(),
+         additional_associations: Vec::new(),
+@@ -673,6 +769,11 @@ fn run_assisted(
+             .and_then(|config| config.road_update_half_width_m),
+     };
+     let mut epoch = None;
++    let mut late_receiver_rejections = Vec::new();
++    let record_late = replay
++        .road_benchmark
++        .as_ref()
++        .is_some_and(|c| c.record_late_assisted_rejections);
+     let input_result = replay.for_each_input_event(|event, available_at_s| {
+         if replay.road_benchmark.is_some() {
+             callbacks.published_at_s = Some(available_at_s);
+@@ -697,6 +798,10 @@ fn run_assisted(
+             }
+         };
+         if let Some(error) = update.error {
++            if record_late && error == RuntimeError::ObservationTooLate {
++                late_receiver_rejections.push((epoch.unwrap_or(0.), format!("{error:?}")));
++                return Ok(());
++            }
+             bail!("map-aided replay rejected input: {error:?}");
+         }
+         Ok(())
+@@ -705,6 +810,7 @@ fn run_assisted(
+         return AssistedResult {
+             epochs: callbacks.epochs,
+             synchronized_epochs: callbacks.synchronized_epochs,
++            late_receiver_rejections,
+             additional_associations: callbacks.additional_associations,
+             failure: Some(RoadFailure {
+                 epoch_s: epoch,
+@@ -726,6 +832,7 @@ fn run_assisted(
+     AssistedResult {
+         epochs: callbacks.epochs,
+         synchronized_epochs: callbacks.synchronized_epochs,
++        late_receiver_rejections,
+         additional_associations: callbacks.additional_associations,
+         failure,
+     }
+@@ -734,6 +841,9 @@ fn run_assisted(
+ struct AssistedReplay<'a> {
+     graph: Arc<RoadGraph>,
+     associations: &'a mut [RoadAssociationSample],
++    shadow_epochs: &'a [RawEpoch],
++    profile_targets: Option<Vec<ProfileEpoch>>,
++    last_profile_source_s: Option<f64>,
+     epochs: Vec<(f64, [f64; 23], Option<f64>)>,
+     synchronized_epochs: Vec<f64>,
+     additional_associations: Vec<RoadAssociationSample>,
+@@ -743,6 +853,57 @@ struct AssistedReplay<'a> {
+     continuous_centerline: bool,
+     synchronized_measurement: Option<MeasurementKind>,
+ }
++impl AssistedReplay<'_> {
++    fn profile_at_request(&self, epoch_s: f64) -> Result<ProfileAdmission, &'static str> {
++        let request = self.published_at_s.ok_or("missing publication clock")?;
++        let targets = self.profile_targets.as_ref().ok_or("no profile stream")?;
++        let end = targets.partition_point(|r| r.epoch_s <= epoch_s);
++        let row = targets[..end]
++            .iter()
++            .rev()
++            .take_while(|r| epoch_s - r.epoch_s <= 2. * ASSOCIATION_PERIOD_S)
++            .find(|r| r.available_s <= request)
++            .ok_or("no causal recent profile target")?;
++        if self
++            .last_profile_source_s
++            .is_some_and(|last| row.epoch_s <= last)
++        {
++            return Err("profile target already applied");
++        }
++        let fit = row.target.as_ref().ok_or("profile registration withheld")?;
++        let edge = row.edge_id.as_ref().ok_or("profile road identity absent")?;
++        // Transport the already available EN translation to the current
++        // physical aperture using the independently published shadow position.
++        let i = self
++            .shadow_epochs
++            .binary_search_by(|r| r.epoch_s.total_cmp(&epoch_s))
++            .map_err(|_| "shadow aperture absent")?;
++        let shadow = &self.shadow_epochs[i];
++        let published = shadow
++            .published_at_s
++            .filter(|&t| t <= request)
++            .ok_or("current shadow position not yet published")?;
++        let p = self
++            .graph
++            .ecef_to_en([shadow.state[0], shadow.state[1], shadow.state[2]]);
++        Ok(ProfileAdmission {
++            source_epoch_s: row.epoch_s,
++            source_published_s: row.published_s,
++            source_available_s: row.available_s,
++            current_shadow_published_s: published,
++            source_edge_id: edge.clone(),
++            translation_en_m: fit.translation_en_m,
++            target_en_m: [
++                p[0] + fit.translation_en_m[0],
++                p[1] + fit.translation_en_m[1],
++            ],
++            directions_en: fit.directions_en,
++            information_m2_inv: fit.information_m2_inv,
++            fit_rms_m: fit.fit_rms_m,
++        })
++    }
++}
++
+ impl RoadCallbacks for AssistedReplay<'_> {
+     fn corridor_for_aperture(
+         &mut self,
+@@ -762,6 +923,10 @@ impl RoadCallbacks for AssistedReplay<'_> {
+     }
+ 
+     fn corridor(&mut self, epoch_s: f64, _prior: &NavigationFilter) -> Option<CorridorObservation> {
++        let planned = self
++            .profile_targets
++            .as_ref()
++            .map(|_| self.profile_at_request(epoch_s));
+         let sample = match self
+             .associations
+             .binary_search_by(|sample| sample.association.epoch_s.total_cmp(&epoch_s))
+@@ -795,6 +960,7 @@ impl RoadCallbacks for AssistedReplay<'_> {
+                 sample.assisted_position_covariance_enu_m2 = None;
+                 sample.assisted_covariance_error = None;
+                 sample.update = None;
++                sample.profile_admission = None;
+                 self.additional_associations.push(sample);
+                 self.additional_associations.last_mut().unwrap()
+             }
+@@ -824,6 +990,30 @@ impl RoadCallbacks for AssistedReplay<'_> {
+             .candidates
+             .iter()
+             .find(|c| &c.edge_id == selected)?;
++        let profile = match planned {
++            None => None,
++            Some(Err(reason)) => {
++                sample.withheld_reason = Some(reason.into());
++                return None;
++            }
++            Some(Ok(admission)) => {
++                if &admission.source_edge_id != selected {
++                    sample.withheld_reason =
++                        Some("profile road transition awaiting current target".into());
++                    return None;
++                }
++                let target = self.graph.en_to_ecef(admission.target_en_m);
++                let observation = ProfileObservation {
++                    target_e: sensor_fusion::navigation::geodetic::Position::new(
++                        target[0], target[1], target[2],
++                    ),
++                    directions_en: admission.directions_en,
++                    information_m2_inv: admission.information_m2_inv,
++                };
++                sample.profile_admission = Some(admission);
++                Some(observation)
++            }
++        };
+         let [start, end] = candidate.segment_enu_m;
+         let point = self.graph.en_to_ecef(start);
+         let axes = self.graph.enu_basis_ecef();
+@@ -846,6 +1036,7 @@ impl RoadCallbacks for AssistedReplay<'_> {
+             normal_e: Vector3::new(normal[0] as f32, normal[1] as f32, normal[2] as f32),
+             tangent_e: Vector3::new(tangent[0], tangent[1], tangent[2]),
+             length_m: (end[0] - start[0]).hypot(end[1] - start[1]),
++            profile,
+             half_width_m: self
+                 .road_update_half_width_m
+                 .unwrap_or(candidate.half_width_m as f32),
+@@ -914,6 +1105,11 @@ impl RoadCallbacks for AssistedReplay<'_> {
+                 }
+             }
+             if let Some(road) = road {
++                if road.applied()
++                    && let Some(profile) = &sample.profile_admission
++                {
++                    self.last_profile_source_s = Some(profile.source_epoch_s);
++                }
+                 sample.update = Some(RoadUpdate {
+                     status: format!("{:?}", road.status),
+                     prior_cross_track_m: road.prior_cross_track_m,
+@@ -1341,6 +1537,7 @@ mod tests {
+                     assisted_position_enu_m: None,
+                     assisted_position_covariance_enu_m2: None,
+                     assisted_covariance_error: None,
++                    profile_admission: None,
+                     update: Some(RoadUpdate {
+                         status: status.into(),
+                         ..RoadUpdate::default()
+diff --git a/tools/src/visualizer/ui/maps.rs b/tools/src/visualizer/ui/maps.rs
+index 178ea47..19228d2 100644
+--- a/tools/src/visualizer/ui/maps.rs
++++ b/tools/src/visualizer/ui/maps.rs
+@@ -1034,6 +1034,9 @@ fn draw_map_source_legend(
+     let traces = &overlay.traces;
+     let color_scale = overlay.map_color.as_ref().map(|series| series.scale);
+     let palette = overlay.palette;
++    let profile_fusion = traces.iter().any(|t| {
++        t.name.starts_with("Road-aided segment") || t.name.starts_with("Barefoot 2D profile")
++    });
+     let reference_label = if traces
+         .iter()
+         .any(|trace| trace.name.starts_with("Synthetic truth"))
+@@ -1053,13 +1056,22 @@ fn draw_map_source_legend(
+         ),
+         (
+             SeriesColor::RoadAided,
+-            if overlay.comparison_roads.is_some() {
++            if profile_fusion {
++                "Segment aided"
++            } else if overlay.comparison_roads.is_some() {
+                 "Native aided"
+             } else {
+                 "Road-aided"
+             },
+         ),
+-        (SeriesColor::Barefoot, "Barefoot aided"),
++        (
++            SeriesColor::Barefoot,
++            if profile_fusion {
++                "2D profile aided"
++            } else {
++                "Barefoot aided"
++            },
++        ),
+         (SeriesColor::Gnss, "Input GNSS"),
+         (SeriesColor::Reference, reference_label),
+         (SeriesColor::Outage, "GNSS outage"),
+diff --git a/tools/src/visualizer/ui/outage_comparison.rs b/tools/src/visualizer/ui/outage_comparison.rs
+index b312664..57b6311 100644
+--- a/tools/src/visualizer/ui/outage_comparison.rs
++++ b/tools/src/visualizer/ui/outage_comparison.rs
+@@ -1,11 +1,12 @@
+ //! Retained full-recording results in the existing egui geographic map renderer.
+ use anyhow::{Result, ensure};
+ use eframe::egui;
++use egui_plot::{Line, Plot, VLine};
+ use serde::Deserialize;
+ use std::path::Path;
+ use walkers::{HttpTiles, Map, MapMemory, Position, Tiles, lon_lat};
+ 
+-use super::colors::{MapPalette, SeriesColor};
++use super::colors::MapPalette;
+ use super::maps::{
+     BasemapTheme, TrackOverlay, draw_map_attribution, fitted_route_view, map_tiles_from_token,
+ };
+@@ -27,6 +28,17 @@ struct Case {
+     metrics: Vec<Metric>,
+     #[serde(default)]
+     status: Option<String>,
++    #[serde(default)]
++    centerline_metric: bool,
++    #[serde(default)]
++    diagnostics: Option<Diagnostics>,
++}
++
++#[derive(Deserialize)]
++struct Diagnostics {
++    // Publication time, baseline, aided. Impulse is the maximum over a 10-epoch bin.
++    impulse: Vec<[f64; 4]>,
++    separation: Vec<[f64; 4]>,
+ }
+ impl Case {
+     fn label(&self) -> String {
+@@ -53,6 +65,14 @@ struct Metric {
+     partial: bool,
+     #[serde(default)]
+     mask_metrics: Option<serde_json::Value>,
++    #[serde(default)]
++    focus_impulse_p99_m: Option<f64>,
++    #[serde(default)]
++    focus_impulse_max_m: Option<f64>,
++    #[serde(default)]
++    focus_pair_rms_m: Option<f64>,
++    #[serde(default)]
++    focus_map_step_max_m: Option<f64>,
+ }
+ 
+ struct ComparisonApp {
+@@ -65,6 +85,9 @@ struct ComparisonApp {
+     tiles: HttpTiles,
+     fit: bool,
+     fit_mask: bool,
++    diagnostics_open: bool,
++    diagnostics_mode: usize,
++    diagnostics_focus_mask: bool,
+     traces: Vec<Trace>,
+     cursors: Vec<MapCursorSample>,
+ }
+@@ -82,6 +105,9 @@ impl ComparisonApp {
+             tiles,
+             fit: true,
+             fit_mask: false,
++            diagnostics_open: false,
++            diagnostics_mode: 0,
++            diagnostics_focus_mask: false,
+             traces: Vec::new(),
+             cursors: Vec::new(),
+         };
+@@ -115,6 +141,7 @@ impl ComparisonApp {
+         self.cursors.sort_by(|a, b| a.t_s.total_cmp(&b.t_s));
+         self.fit = true;
+         self.fit_mask = false;
++        self.diagnostics_focus_mask = false;
+     }
+ }
+ 
+@@ -137,44 +164,29 @@ impl eframe::App for ComparisonApp {
+                 if ui.button("Fit full drive").clicked() {
+                     self.fit = true;
+                     self.fit_mask = false;
++                    self.diagnostics_focus_mask = false;
+                 }
+                 if self.cases[self.selected].mask.is_some()
+                     && ui.button("Fit GNSS outage").clicked()
+                 {
+                     self.fit = true;
+                     self.fit_mask = true;
++                    self.diagnostics_focus_mask = true;
++                }
++                if self.cases[self.selected].diagnostics.is_some() {
++                    ui.toggle_value(&mut self.diagnostics_open, "Trajectory diagnostics");
+                 }
+             });
+             let case = &self.cases[self.selected];
+             let controls_palette = MapPalette::new(true);
+-            let names = [
+-                if case.traces[0].name.starts_with("GNSS") {
+-                    "Input GNSS"
+-                } else {
+-                    "Reference"
+-                },
+-                "INS/GNSS baseline",
+-                "Native aided",
+-                "Barefoot aided",
+-            ];
+-            let colors = [
+-                if case.traces[0].name.starts_with("GNSS") {
+-                    SeriesColor::Gnss
+-                } else {
+-                    SeriesColor::Reference
+-                },
+-                SeriesColor::Navigation,
+-                SeriesColor::RoadAided,
+-                SeriesColor::Barefoot,
+-            ];
+             ui.horizontal_wrapped(|ui| {
+-                for (i, name) in names.iter().enumerate() {
++                for (i, track) in case.traces.iter().enumerate() {
+                     ui.add_enabled(
+-                        !case.traces[i].samples.is_empty(),
++                        !track.samples.is_empty(),
+                         egui::Checkbox::new(
+                             &mut self.visible[i],
+-                            egui::RichText::new(*name)
+-                                .color(controls_palette.source_color(colors[i])),
++                            egui::RichText::new(&track.name)
++                                .color(controls_palette.trace_color(&track.name)),
+                         ),
+                     );
+                 }
+@@ -189,57 +201,96 @@ impl eframe::App for ComparisonApp {
+                 ));
+             }
+             let fmt = |v: Option<f64>| v.map_or("—".into(), |v| format!("{v:.2}"));
+-            egui::Grid::new("outage_metrics")
+-                .striped(true)
++            let has_drift = case.metrics.iter().any(|m| m.focus_impulse_p99_m.is_some());
++            egui::ScrollArea::horizontal()
++                .id_salt("comparison_metrics_scroll")
+                 .show(ui, |ui| {
+-                    for header in [
+-                        "Estimator",
+-                        "Full RMSE (m)",
+-                        "Endpoint (m)",
+-                        "Applied factors",
+-                        "At cursor (m)",
+-                    ] {
+-                        ui.label(header);
+-                    }
+-                    if case.mask.is_some() {
+-                        ui.label("Outage RMSE (m)");
+-                    }
+-                    ui.end_row();
+-                    for (i, metric) in case.metrics.iter().enumerate() {
+-                        let track = &case.traces[i + 1];
+-                        let current = track
+-                            .samples
+-                            .partition_point(|s| s.0 <= self.cursor)
+-                            .checked_sub(1)
+-                            .and_then(|k| track.samples.get(k))
+-                            .filter(|_| track.samples.last().is_some_and(|s| s.0 >= self.cursor))
+-                            .and_then(|s| s.3);
+-                        ui.colored_label(
+-                            controls_palette.source_color(colors[i + 1]),
+-                            names[i + 1],
+-                        );
+-                        ui.monospace(if metric.partial {
+-                            "Incomplete".into()
+-                        } else {
+-                            fmt(metric.rmse_m)
++                    egui::Grid::new("outage_metrics")
++                        .striped(true)
++                        .show(ui, |ui| {
++                            for header in [
++                                "Estimator",
++                                if has_drift {
++                                    "Full RMS (m)"
++                                } else if case.centerline_metric {
++                                    "Centerline RMS (m)"
++                                } else {
++                                    "Full RMSE (m)"
++                                },
++                                if has_drift { "End (m)" } else { "Endpoint (m)" },
++                                if has_drift {
++                                    "Factors"
++                                } else {
++                                    "Applied factors"
++                                },
++                                if has_drift {
++                                    "Cursor (m)"
++                                } else {
++                                    "At cursor (m)"
++                                },
++                            ] {
++                                ui.label(header);
++                            }
++                            if case.mask.is_some() {
++                                ui.label(if has_drift {
++                                    "Outage RMS (m)"
++                                } else if case.centerline_metric {
++                                    "Outage centerline RMS (m)"
++                                } else {
++                                    "Outage RMSE (m)"
++                                });
++                            }
++                            if has_drift {
++                                ui.label("Pair RMS (m)");
++                                ui.label("Impulse P99 (cm)");
++                                ui.label("Max impulse (m)");
++                                ui.label("Max map step (m)");
++                            }
++                            ui.end_row();
++                            let first = case.traces.len() - case.metrics.len();
++                            for (i, metric) in case.metrics.iter().enumerate() {
++                                let track = &case.traces[i + first];
++                                let current = track
++                                    .samples
++                                    .partition_point(|s| s.0 <= self.cursor)
++                                    .checked_sub(1)
++                                    .and_then(|k| track.samples.get(k))
++                                    .filter(|_| {
++                                        track.samples.last().is_some_and(|s| s.0 >= self.cursor)
++                                    })
++                                    .and_then(|s| s.3);
++                                ui.colored_label(
++                                    controls_palette.trace_color(&track.name),
++                                    &track.name,
++                                );
++                                ui.monospace(if metric.partial {
++                                    "Incomplete".into()
++                                } else {
++                                    fmt(metric.rmse_m)
++                                });
++                                ui.monospace(if metric.partial {
++                                    "—".into()
++                                } else {
++                                    fmt(metric.endpoint_m)
++                                });
++                                ui.monospace(format!("{}", metric.applied));
++                                ui.monospace(fmt(current));
++                                if case.mask.is_some() {
++                                    let key = if i == 0 { "baseline" } else { "assisted" };
++                                    let rmse = metric.mask_metrics.as_ref().and_then(|w| {
++                                        w["reference_errors_m"][key]["rmse"].as_f64()
++                                    });
++                                    ui.monospace(fmt(rmse));
++                                }
++                                if has_drift {
++                                    ui.monospace(fmt(metric.focus_pair_rms_m));
++                                    ui.monospace(fmt(metric.focus_impulse_p99_m.map(|v| v * 100.)));
++                                    ui.monospace(fmt(metric.focus_impulse_max_m));
++                                    ui.monospace(fmt(metric.focus_map_step_max_m));
++                                }
++                                ui.end_row();
++                            }
+                         });
+-                        ui.monospace(if metric.partial {
+-                            "—".into()
+-                        } else {
+-                            fmt(metric.endpoint_m)
+-                        });
+-                        ui.monospace(format!("{}", metric.applied));
+-                        ui.monospace(fmt(current));
+-                        if case.mask.is_some() {
+-                            let key = if i == 0 { "baseline" } else { "assisted" };
+-                            let rmse = metric
+-                                .mask_metrics
+-                                .as_ref()
+-                                .and_then(|w| w["reference_errors_m"][key]["rmse"].as_f64());
+-                            ui.monospace(fmt(rmse));
+-                        }
+-                        ui.end_row();
+-                    }
+                 });
+             let first = case
+                 .traces
+@@ -256,6 +307,73 @@ impl eframe::App for ComparisonApp {
+                     .text("Publication time (s)")
+                     .fixed_decimals(2),
+             );
++            if self.diagnostics_open
++                && let Some(diagnostics) = &case.diagnostics
++            {
++                ui.horizontal_wrapped(|ui| {
++                    ui.selectable_value(&mut self.diagnostics_mode, 0, "Centerline distance");
++                    ui.selectable_value(&mut self.diagnostics_mode, 1, "Paired separation");
++                    ui.selectable_value(&mut self.diagnostics_mode, 2, "Kinematic impulse");
++                    if case.mask.is_some() {
++                        ui.checkbox(&mut self.diagnostics_focus_mask, "Outage interval");
++                    }
++                });
++                let focus = if self.diagnostics_focus_mask {
++                    case.mask
++                } else {
++                    None
++                };
++                let in_focus = |time: f64| focus.is_none_or(|w| w[0] <= time && time < w[1]);
++                let ylabel = match self.diagnostics_mode {
++                    0 => "Centerline distance (m)",
++                    1 => "Horizontal separation from baseline (m)",
++                    _ => "Max impulse per 0.1 s (cm)",
++                };
++                let cursor_color = ui.visuals().text_color();
++                Plot::new((
++                    "road-diagnostics",
++                    self.selected,
++                    self.diagnostics_mode,
++                    self.diagnostics_focus_mask,
++                ))
++                .height(160.)
++                .x_axis_label("Publication time (s)")
++                .y_axis_label(ylabel)
++                .show(ui, |plot| {
++                    for (i, track) in case.traces.iter().enumerate().take(3) {
++                        if !self.visible[i] {
++                            continue;
++                        }
++                        let color = controls_palette.trace_color(&track.name);
++                        let points: Vec<[f64; 2]> = match self.diagnostics_mode {
++                            0 => track
++                                .samples
++                                .iter()
++                                .filter(|s| in_focus(s.0))
++                                .filter_map(|s| s.3.map(|value| [s.0, value]))
++                                .collect(),
++                            1 => diagnostics
++                                .separation
++                                .iter()
++                                .filter(|s| in_focus(s[0]))
++                                .map(|s| [s[0], s[i + 1]])
++                                .collect(),
++                            _ => diagnostics
++                                .impulse
++                                .iter()
++                                .filter(|s| in_focus(s[0]))
++                                .map(|s| [s[0], 100. * s[i + 1]])
++                                .collect(),
++                        };
++                        plot.line(Line::new(&track.name, points).color(color).width(1.5));
++                    }
++                    if in_focus(self.cursor) {
++                        plot.vline(
++                            VLine::new("Publication cursor", self.cursor).color(cursor_color),
++                        );
++                    }
++                });
++            }
+             ui.separator();
+             let size = egui::vec2(
+                 ui.available_width(),
+@@ -333,8 +451,9 @@ pub fn run(path: &Path) -> Result<()> {
+     ensure!(!input.cases.is_empty(), "No comparison cases");
+     for case in &input.cases {
+         ensure!(
+-            case.traces.len() == 4
+-                && case.metrics.len() == 3
++            (2..=4).contains(&case.traces.len())
++                && (case.metrics.len() == case.traces.len()
++                    || case.metrics.len() + 1 == case.traces.len())
+                 && case.traces.iter().any(|t| t.samples.len() >= 2)
+                 && case.traces.iter().all(|t| t
+                     .samples

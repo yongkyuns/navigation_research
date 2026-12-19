@@ -1,0 +1,252 @@
+diff --git a/sensor_fusion/src/navigation/dense.rs b/sensor_fusion/src/navigation/dense.rs
+index 7a55201..98b8b69 100644
+--- a/sensor_fusion/src/navigation/dense.rs
++++ b/sensor_fusion/src/navigation/dense.rs
+@@ -189,6 +189,14 @@ impl<'a, const C: usize> DenseConditioner<'a, C> {
+         &self,
+         road: Option<RoadConditioning<'_>>,
+     ) -> Result<DenseCorrection, NumericalError> {
++        #[cfg(feature = "std")]
++        super::observability_trace::stage_aperture(
++            &self.error,
++            &self.factors,
++            self.columns,
++            self.rows,
++            self.diagnostics,
++        );
+         let mut road_cross = road.map(|r| research_road::forecast_cross(&self.error, r.cross));
+         // Prediction-only epochs have no joint observation covariance to build.
+         if self.rows == 0 {
+diff --git a/sensor_fusion/src/navigation/filter.rs b/sensor_fusion/src/navigation/filter.rs
+index d6e7b1e..4096a6e 100644
+--- a/sensor_fusion/src/navigation/filter.rs
++++ b/sensor_fusion/src/navigation/filter.rs
+@@ -312,6 +312,14 @@ impl NavigationFilter {
+         }
+     }
+ 
++    /// Record an already computed read-only covariance-batch transition.
++    #[cfg(feature = "std")]
++    pub fn research_observability_peek(&self) {
++        if let Some(batch) = &self.pending_covariance {
++            super::observability_trace::peek(batch.start_s, self.epoch_s);
++        }
++    }
++
+     pub fn covariance_epoch_s(&self) -> f64 {
+         self.pending_covariance
+             .map_or(self.epoch_s, |batch| batch.start_s)
+@@ -470,6 +478,8 @@ impl NavigationFilter {
+             if batch.apertures == stride {
+                 let mut candidate_covariance = DenseCovariance(Matrix::zeros());
+                 let cross = self.flush_covariance(&batch, &mut candidate_covariance)?;
++                #[cfg(feature = "std")]
++                super::observability_trace::commit_forecast(batch.start_s, interval.end_s);
+                 self.covariance = candidate_covariance;
+                 if let (Some(road), Some(cross)) = (self.road.as_mut(), cross) {
+                     road.cross = cross;
+@@ -563,6 +573,17 @@ impl NavigationFilter {
+             return Ok(result);
+         }
+         let candidate = prediction.end.inject(&correction.estimate.delta)?;
++        #[cfg(feature = "std")]
++        {
++            if let Some(batch) = &self.pending_covariance {
++                super::observability_trace::commit_forecast(batch.start_s, interval.start_s);
++            }
++            super::observability_trace::commit_aperture(
++                interval.start_s,
++                interval.end_s,
++                &correction.estimate.delta,
++            );
++        }
+         // Commit only after all state and factor calculations succeed.
+         self.state = candidate;
+         self.covariance = correction.estimate.covariance;
+@@ -606,6 +627,8 @@ impl NavigationFilter {
+         let latent = LatentQuadrature::new(&prediction, &midpoint, &self.config, None);
+         latent.fill_error(prediction.dt, &mut factor);
+         write_forecast(&self.covariance, &factor, 27 + latent.columns(), candidate)?;
++        #[cfg(feature = "std")]
++        super::observability_trace::stage_forecast(&factor, 27 + latent.columns());
+         Ok(self
+             .road
+             .as_ref()
+diff --git a/sensor_fusion/src/navigation/mod.rs b/sensor_fusion/src/navigation/mod.rs
+index 5217384..8e62412 100644
+--- a/sensor_fusion/src/navigation/mod.rs
++++ b/sensor_fusion/src/navigation/mod.rs
+@@ -12,6 +12,8 @@ mod filter;
+ pub mod geodetic;
+ pub mod initialization;
+ pub mod measurement;
++#[cfg(feature = "std")]
++mod observability_trace;
+ pub mod prediction;
+ pub mod state;
+ 
+diff --git a/sensor_fusion/src/navigation/observability_trace.rs b/sensor_fusion/src/navigation/observability_trace.rs
+new file mode 100644
+index 0000000..7015bc4
+--- /dev/null
++++ b/sensor_fusion/src/navigation/observability_trace.rs
+@@ -0,0 +1,147 @@
++//! Host-only linearization capture for independent observability analysis.
++//! Entries are emitted on committed covariance transitions or read-only road snapshots.
++use super::estimation::UpdateDiagnostics;
++use super::state::{ErrorState, reset_jacobian};
++use stack_algebra::Factor;
++use std::{cell::RefCell, fs::File, io::Write, vec::Vec};
++
++struct Entry {
++    columns: usize,
++    rows: usize,
++    mask: u8,
++    rejected: u8,
++    dimensions: [u8; 4],
++    values: Vec<f32>,
++}
++
++struct Trace {
++    file: File,
++    forecast: Option<Entry>,
++    aperture: Option<Entry>,
++}
++
++std::thread_local! {
++    static TRACE: RefCell<Option<Trace>> = RefCell::new(
++        std::env::var_os("NAV_RESEARCH_LINEAR_TRACE").map(|path| Trace {
++            file: File::create(path).expect("create linearization trace"),
++            forecast: None,
++            aperture: None,
++        })
++    );
++}
++
++fn factors<const C: usize>(
++    error: &Factor<21, C>,
++    columns: usize,
++    observation: Option<(&Factor<10, C>, usize, UpdateDiagnostics)>,
++) -> Entry {
++    let (rows, mask, rejected, dimensions) =
++        observation.map_or((0, 0, 0, [0; 4]), |(_, rows, diag)| {
++            (
++                rows,
++                diag.accepted_mask(),
++                diag.rejected_mask(),
++                diag.blocks.map(|b| b.dimension),
++            )
++        });
++    let mut values = Vec::with_capacity((21 + rows) * columns);
++    for i in 0..21 {
++        values.extend_from_slice(&error[i][..columns]);
++    }
++    if let Some((factor, rows, _)) = observation {
++        for i in 0..rows {
++            values.extend_from_slice(&factor[i][..columns]);
++        }
++    }
++    Entry {
++        columns,
++        rows,
++        mask,
++        rejected,
++        dimensions,
++        values,
++    }
++}
++
++pub(crate) fn stage_forecast<const C: usize>(error: &Factor<21, C>, columns: usize) {
++    TRACE.with_borrow_mut(|slot| {
++        if let Some(trace) = slot {
++            trace.forecast = Some(factors(error, columns, None));
++        }
++    });
++}
++
++pub(crate) fn stage_aperture<const C: usize>(
++    error: &Factor<21, C>,
++    observation: &Factor<10, C>,
++    columns: usize,
++    rows: usize,
++    diagnostics: UpdateDiagnostics,
++) {
++    TRACE.with_borrow_mut(|slot| {
++        if let Some(trace) = slot {
++            trace.aperture = Some(factors(
++                error,
++                columns,
++                Some((observation, rows, diagnostics)),
++            ));
++        }
++    });
++}
++
++fn write_entry(file: &mut File, kind: u8, start: f64, end: f64, entry: &Entry, delta: &ErrorState) {
++    let partial = kind == 2;
++    let columns = if partial { 21 } else { entry.columns };
++    let mut data = Vec::with_capacity(100 + (21 + entry.rows) * columns * 4);
++    data.extend_from_slice(&[
++        kind,
++        columns as u8,
++        entry.rows as u8,
++        entry.mask,
++        entry.rejected,
++    ]);
++    data.extend_from_slice(&entry.dimensions);
++    data.extend_from_slice(&start.to_le_bytes());
++    data.extend_from_slice(&end.to_le_bytes());
++    let reset = reset_jacobian(delta);
++    for base in [6, 15] {
++        for i in 0..3 {
++            for j in 0..3 {
++                data.extend_from_slice(&reset[(base + i, base + j)].to_le_bytes());
++            }
++        }
++    }
++    for row in entry.values.chunks_exact(entry.columns) {
++        for value in &row[..columns] {
++            data.extend_from_slice(&value.to_le_bytes());
++        }
++    }
++    file.write_all(&data).expect("write linearization trace");
++}
++
++pub(crate) fn commit_forecast(start: f64, end: f64) {
++    TRACE.with_borrow_mut(|slot| {
++        if let Some(trace) = slot {
++            let entry = trace.forecast.take().expect("staged forecast");
++            write_entry(&mut trace.file, 0, start, end, &entry, &ErrorState::zeros());
++        }
++    });
++}
++
++pub(crate) fn commit_aperture(start: f64, end: f64, delta: &ErrorState) {
++    TRACE.with_borrow_mut(|slot| {
++        if let Some(trace) = slot {
++            let entry = trace.aperture.take().expect("staged aperture");
++            write_entry(&mut trace.file, 1, start, end, &entry, delta);
++        }
++    });
++}
++
++pub(crate) fn peek(start: f64, end: f64) {
++    TRACE.with_borrow_mut(|slot| {
++        if let Some(trace) = slot {
++            let entry = trace.forecast.take().expect("staged read-only forecast");
++            write_entry(&mut trace.file, 2, start, end, &entry, &ErrorState::zeros());
++        }
++    });
++}
+diff --git a/tools/src/visualizer/road_replay.rs b/tools/src/visualizer/road_replay.rs
+index 8799a7c..a122b23 100644
+--- a/tools/src/visualizer/road_replay.rs
++++ b/tools/src/visualizer/road_replay.rs
+@@ -52,6 +52,7 @@ impl RoadCallbacks for NavigationRecorder {
+                 self.next_map_epoch = filter.epoch_s() + ASSOCIATION_PERIOD_S;
+                 match filter.research_current_covariance() {
+                     Ok(covariance) => {
++                        filter.research_observability_peek();
+                         let p = covariance.to_covariance();
+                         Some(std::array::from_fn(|r| {
+                             std::array::from_fn(|c| f64::from(p[(r, c)]))

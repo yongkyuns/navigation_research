@@ -1,0 +1,22 @@
+{
+  "files": {
+    "manifest.json": {
+      "sha256": "9408f0b075f7830b177cd96be28c77c6c0ddf62eed5e3e8536b77df7179f4e2a",
+      "bytes": 59414
+    },
+    "nhc-state-manifest.json": {
+      "sha256": "3f1d9a4cccc42af10ec3389e7c265c799afd94a3d84162d755206ed353eb02b3",
+      "bytes": 9970
+    },
+    "observability.json.gz": {
+      "sha256": "960e56419a6394dcf75ada44342573a3c87d4a3673eb00214b07027cfa81c5a7",
+      "bytes": 246213
+    },
+    "validation.log": {
+      "sha256": "76e3271ecd4fc59b5bd1562bb7cad0e4c2578efc2cc73b0bf530ff67b247fc24",
+      "bytes": 324
+    }
+  },
+  "uncompressed_summary_sha256": "daf3791b404b9d4023c3207179116370dc0e19f87a139a8b7275bc6fc721854f",
+  "validation_sha256": "1bc2a2fe5b0f8169efeeccc16e1ff8a7ca5e233f37d3100441bad6d8ae8c96b9"
+}

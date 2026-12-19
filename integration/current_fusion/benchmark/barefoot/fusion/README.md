@@ -1,12 +1,30 @@
-# Barefoot road aiding during GNSS outages
+# Barefoot road-aiding research
+
+## Tentative method selection
+
+The [continuous road-profile design](trajectory_profile/DESIGN.md) combines Barefoot's causal road selection, robust connected-route 2D registration and a rate-limited correction of the independent INS/GNSS position and velocity. It is the tentative choice because the [nine full-replay comparison](trajectory_profile/fusion/continuous/README.md) retains substantial road convergence while bounding the added position change to 0.101 m per approximately 100 ms. The 60 s and 120 s outage results expose slower convergence, and the stop-go case exposes stale displacement after extended gaps. All recorded results remain geometry diagnostics without surveyed position or lane truth.
+
+Use the design and continuous comparison for the current method, parameters, reproduction and limitations. The remaining experiments document the path to this choice and preserve their original results and evidence.
+
+## Research history
 
 Does replacing the native road matcher with Barefoot improve the aided INS/GNSS trajectory? After the [eight-trace association comparison](../README.md), this experiment runs Barefoot inside the host sensor-fusion evaluator for the four previously fixed GNSS masks. Every arm uses the same pinned navigation implementation, frozen OSM graph, GNSS acquisition masks and IMU inputs. Aiding starts at the outage boundary, after warming the matcher on the available independent navigation stream.
 
 **The measured Barefoot configuration does not improve reference agreement during these outages.** It is close to the native arm on short masks and substantially worse on the longest. The results are from one drive with overlapping 30- and 60-second masks. They do not establish a population performance or absolute positioning accuracy.
 
+**Research status:** The map-aided filter variants below are diagnostic experiments. Exact-centerline aiding introduced discontinuities, shared Schmidt uncertainty substantially reduced correction strength, and the GNSS-anchored offset constraint covered only 12–48% of the artificial outages. The residual and observability studies motivated a joint navigation, map and lane filter. Its 60 s and 120 s outage runs exposed large position injections despite probabilistic lane and map uncertainty. Retain the independent navigation baseline and Barefoot association as the comparison foundation. Use nearest-road distance as a geometry diagnostic because the reference CSV cannot establish absolute navigation accuracy.
+
 The [full-recording egui comparison](map_view/README.md) extends each mask through the entire drive and runs the five original recordings with no artificial mask.
 The [zero-width centerline experiment](centerline/README.md) compares the same full drives and masks with the road-update half-width set to zero.
 The [nearest-road evaluation](nearest_road/README.md) measures map adherence without the recorded reference CSV. The [NHC-synchronized 1 m experiment](centerline/latch/lateral_position/nhc_synchronized/README.md) compares stronger road adherence and trajectory continuity during the full covered-parking recording.
+The [Barefoot Schmidt NHC comparison](schmidt_nhc/README.md) restores the uncertain finite-width corridor and repeated-cell protection at accepted NHC epochs, with the full independent baseline for comparison.
+The [GNSS-anchored road-relative experiment](road_relative/README.md) constrains drift relative to the initial road offset and evaluates all four outdoor masks.
+The [observe-only residual study](map_residuals/README.md) measures signed map residuals, empirical temporal correlation and road-transition steps across the full map-free navigation replays.
+The [joint map measurement model and observability analysis](joint_model/README.md) derives the hybrid geometric factors and evaluates normal excitation before integrating another navigation estimator.
+The [joint full-state map and lane filtering experiment](joint_model/fusion/README.md) compares the 24-dimensional augmented estimator at accepted NHC epochs with the clean baseline on all nine full replays in egui.
+The [GNSS-anchored lateral drift experiment](joint_model/anchored_drift/README.md) uses a correlated offset and probabilistic graph-connected transitions to increase outage coverage. Direct map corrections remain below 1 m across the nine replays, while the longest mask still exhibits worse centerline proximity and higher abruptness than baseline.
+The [observe-only trajectory profile registration experiment](trajectory_profile/README.md) returns to the committed Barefoot adapter and compares instantaneous segment displacement with robust lateral and 2D profile estimates. It reduces typical displacement changes and preserves the large Trafalgar Road offset, while exposing rare large registration changes and weak along-track observability.
+The [2D profile fusion experiment](trajectory_profile/fusion/README.md) applies the causal profile translation with geometry-dependent information at accepted NHC epochs. It improves typical abruptness relative to the segment factor and retains centerline convergence, with occasional large corrections during GNSS outages.
 
 ## Recorded comparison
 

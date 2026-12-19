@@ -3,6 +3,7 @@
 Can Barefoot reduce wrong road associations without accepting unsupported roads? This follow-up runs the actual [Barefoot 0.1.5 library](https://github.com/bmwcarit/barefoot/tree/97f1c03e5df96ef2571f8af443fc6dc39e8b217d) on the original eight authored fixtures. It compares its live endpoint estimates and batch paths with the retained native and Leuven 1.1.4 results from the [causal benchmark](../REPORT.md#2-actual-online-and-offline-matcher-comparison).
 
 The [sensor-fusion follow-up](fusion/README.md) executes the Barefoot-assisted navigation filter on the four recorded GNSS outage masks.
+The tentative research choice from the subsequent full-drive experiments is [continuous road-profile aiding](fusion/trajectory_profile/DESIGN.md), which retains Barefoot association and tracks the displacement inferred from connected road geometry.
 
 The fixtures have 1,841 labeled epochs and 119 explicitly unsupported epochs. They characterize association behavior on constructed road worlds, with no IMU dynamics or real-world road-label validation. The native and Leuven rows are the original executed runs, rescored against the same retained labels.
 

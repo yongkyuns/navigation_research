@@ -1,0 +1,45 @@
+WARN `--no-project` was provided, but no project was found
+test_connected_corner_resolves_shared_translation (test_registration.RegistrationTests.test_connected_corner_resolves_shared_translation) ... ok
+test_disconnected_transition_has_no_fresh_profile (test_registration.RegistrationTests.test_disconnected_transition_has_no_fresh_profile) ... ok
+test_ordered_assignment_uses_plausible_alternative_projection (test_registration.RegistrationTests.test_ordered_assignment_uses_plausible_alternative_projection) ... ok
+test_robust_history_reduces_single_corner_like_outlier (test_registration.RegistrationTests.test_robust_history_reduces_single_corner_like_outlier) ... ok
+test_straight_road_estimates_only_lateral_displacement (test_registration.RegistrationTests.test_straight_road_estimates_only_lateral_displacement) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+OK
+   Compiling fusion_tools v0.1.0 (/private/tmp/navigation-profile-registration/checkout/tools)
+    Finished `release` profile [optimized] target(s) in 6.13s
+     Running unittests src/lib.rs (/tmp/navigation-profile-registration/target/release/deps/fusion_tools-f18dbcdf5377594e)
+
+running 26 tests
+test visualizer::model::tests::road_event_samples_can_carry_hover_trigger_traces ... ok
+test visualizer::road_benchmark::tests::delivery_order_preserves_acquisition_time_and_stops_at_publication_horizon ... ok
+test visualizer::road_map::tests::known_identity_bypasses_query_gates_but_does_not_extend_finite_geometry ... ok
+test visualizer::road_map::tests::same_endpoint_curved_paths_form_a_loop_not_a_reversal ... ok
+test visualizer::road_benchmark::tests::acquisition_masks_keep_delayed_pre_outage_fixes_and_half_open_endpoints ... ok
+test visualizer::road_map::tests::nonfinite_navigation_input_is_withheld_explicitly ... ok
+test visualizer::road_map::tests::finite_road_does_not_extend_past_its_endpoints ... ok
+test visualizer::road_map::tests::genuine_fork_and_overlapping_levels_remain_ambiguous ... ok
+test visualizer::road_map::tests::crossing_a_closed_chain_seam_preserves_continuity ... ok
+test visualizer::road_map::tests::direction_comes_from_ordered_geometry_and_low_speed_is_ambiguous ... ok
+test visualizer::road_map::tests::splitting_a_curved_chain_preserves_association_geometry ... ok
+test visualizer::road_benchmark::tests::malformed_experiment_inputs_fail_before_replay ... ok
+test visualizer::road_map::tests::resource_limits_withhold_without_selecting_a_truncated_candidate_set ... ok
+test visualizer::road_map::tests::wrong_heading_on_nearest_leg_does_not_select_a_distant_leg ... ok
+test visualizer::ui::visual_test::render_road_research_workspace ... ignored, requires a native wgpu adapter; writes screenshots for visual inspection
+test visualizer::road_replay::tests::known_road_sidecar_validates_identity_and_source_before_replay ... ok
+test visualizer::road_replay::tests::csv_export_emits_corridor_status_only_at_update_epoch ... ok
+test visualizer::road_replay::tests::reference_scoring_never_extrapolates_or_bridges_large_gaps ... ok
+test visualizer::road_replay::tests::benchmark_rejects_future_reference_mount_and_whole_file_outage_sampling ... ok
+test visualizer::road_replay::tests::aided_setup_failure_retains_baseline_and_display_reduction_retains_metrics ... ok
+test visualizer::road_replay::tests::assisting_from_outage_start_keeps_the_common_prior_and_reports_all_covariances ... ok
+test visualizer::road_replay::tests::benchmark_no_mask_preserves_published_navigation_and_legacy_export_shape ... ok
+test visualizer::road_replay::tests::benchmark_masks_match_removing_the_same_acquisition_records ... ok
+test visualizer::road_replay::tests::known_road_labels_bypass_association_gates_and_keep_updates_explicit ... ok
+test visualizer::road_replay::tests::benchmark_prefix_is_invariant_across_initialization_and_arbitrary_suffix ... ok
+test visualizer::road_replay::tests::road_shadow_is_identical_and_reference_does_not_control_replay ... ok
+
+test result: ok. 25 passed; 0 failed; 1 ignored; 0 measured; 120 filtered out; finished in 0.05s
+

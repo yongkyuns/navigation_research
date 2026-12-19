@@ -1,0 +1,204 @@
+{
+  "source_manifest_sha256": "9408f0b075f7830b177cd96be28c77c6c0ddf62eed5e3e8536b77df7179f4e2a",
+  "script_sha256": "0cbd9505504302349b7af4fe2187676aebb3ea0982e7447485716106480e7d41",
+  "cases": [
+    {
+      "dataset": "urban-short-turn-loop-nominal-001",
+      "variant": "full",
+      "epochs": 1610,
+      "baseline_bits_sha256": "b38dc39b107531e2461f947d953bfc94655577e733328519dc5b9d0fb0def9b7",
+      "nhc_states_sha256": "4e3e9cff7a4561b1349a07cad142f506c1c98a80f7343cf4e32d963ff1763361",
+      "execution": {
+        "command": [
+          "/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/tmp/navigation-full-observability/results/urban-short-turn-loop-nominal-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/tmp/navigation-full-observability/results/urban-short-turn-loop-nominal-001/full/nhc-state-only",
+          "--road-benchmark",
+          "/tmp/navigation-full-observability/results/urban-short-turn-loop-nominal-001/full/nhc-state-only.benchmark.json"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.161177916044835,
+        "full_json_sha256": "739905a8ec9dadc3719b35d491476e35ffe210ae0dfecd9da8b1e4334c59f2f2"
+      }
+    },
+    {
+      "dataset": "urban-short-turn-loop-nominal-002",
+      "variant": "full",
+      "epochs": 1824,
+      "baseline_bits_sha256": "c365f2aa3e578639e0823b8ea612e26706cb9fa5d45d4070e95f1f1efd3060e9",
+      "nhc_states_sha256": "d4c2b783ae38768704c60dbf9ef85f3f713de5361761f5802fec5b714fe22aa8",
+      "execution": {
+        "command": [
+          "/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/tmp/navigation-full-observability/results/urban-short-turn-loop-nominal-002/inputs",
+          "--profile-only",
+          "--export-run",
+          "/tmp/navigation-full-observability/results/urban-short-turn-loop-nominal-002/full/nhc-state-only",
+          "--road-benchmark",
+          "/tmp/navigation-full-observability/results/urban-short-turn-loop-nominal-002/full/nhc-state-only.benchmark.json"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.16691537504084408,
+        "full_json_sha256": "0827d1f64d6a568196133543852dcf1f054882bf1de54e8c457c2d43cfd421b1"
+      }
+    },
+    {
+      "dataset": "urban-stop-go-tight-turns-nominal-001",
+      "variant": "full",
+      "epochs": 5263,
+      "baseline_bits_sha256": "789c540b6814e0e120c9f3353c8849423570bb02128b3a127746e3d0d1c9d3bc",
+      "nhc_states_sha256": "89e73dc778ecf05597c86dd2c0ebdabde31880386f04ee497a1615835c22ab99",
+      "execution": {
+        "command": [
+          "/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/tmp/navigation-full-observability/results/urban-stop-go-tight-turns-nominal-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/tmp/navigation-full-observability/results/urban-stop-go-tight-turns-nominal-001/full/nhc-state-only",
+          "--road-benchmark",
+          "/tmp/navigation-full-observability/results/urban-stop-go-tight-turns-nominal-001/full/nhc-state-only.benchmark.json"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.481253249978181,
+        "full_json_sha256": "1589a1b6555a0430ad09c77dca2d79af602ef96d35114f443216d0dcd2b68f93"
+      }
+    },
+    {
+      "dataset": "ios-mixed-road-drive-001",
+      "variant": "full",
+      "epochs": 6463,
+      "baseline_bits_sha256": "7628b26db27fc265e37c44a1be5c7e65dcd9fa3bf29b6d8bea5c8af3ed1e891e",
+      "nhc_states_sha256": "84a8e71c040720e861c365d9972da72ba0d56667d7b00abdb2d6ecacba615683",
+      "execution": {
+        "command": [
+          "/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/tmp/navigation-full-observability/results/ios-mixed-road-drive-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/tmp/navigation-full-observability/results/ios-mixed-road-drive-001/full/nhc-state-only",
+          "--road-benchmark",
+          "/tmp/navigation-full-observability/results/ios-mixed-road-drive-001/full/nhc-state-only.benchmark.json"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.49714312504511327,
+        "full_json_sha256": "2b4048c29a33be7747a01b809486636c468309a26608fcd5712462e6dd9e8b3b"
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "full",
+      "epochs": 20170,
+      "baseline_bits_sha256": "47997806c68c1d8515be5bc181f949cf8afb251588da53809b3ef5cda1a81f72",
+      "nhc_states_sha256": "d227aaa8307d3847ee0cde3c3e60859084b548fa41c69f85493600637db3d31c",
+      "execution": {
+        "command": [
+          "/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/full/nhc-state-only",
+          "--road-benchmark",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/full/nhc-state-only.benchmark.json"
+        ],
+        "returncode": 0,
+        "wall_seconds": 1.8669041660032235,
+        "full_json_sha256": "aa9347b4eadb7f4e96a458c76a473072ad7dd1e9e259ed560ceab0941599ac1a"
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_15s",
+      "epochs": 20170,
+      "baseline_bits_sha256": "913100d4fcb4a7f8219d4354e5c457ee5cc8a2442b3981ee161bf56e670ea565",
+      "nhc_states_sha256": "f8ad6d48fe637ecd702acdb6017c75ff1c7056b1fe1425c54d20e10370e41400",
+      "execution": {
+        "command": [
+          "/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_15s/nhc-state-only",
+          "--road-benchmark",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_15s/nhc-state-only.benchmark.json"
+        ],
+        "returncode": 0,
+        "wall_seconds": 1.7873045000014827,
+        "full_json_sha256": "ad0331af9b89c98cc103d8e496b65fa689a2e305333ffeaa9cad832fe978834f"
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_30s",
+      "epochs": 20170,
+      "baseline_bits_sha256": "1f21f592cd5b82a31b3c5acf70b7b08961b2f9593c299ec8a7ef78030980363c",
+      "nhc_states_sha256": "284aec9905c35d4247c438f3980c6c0b48d003641e3cc4f8fb5fbcda194a6078",
+      "execution": {
+        "command": [
+          "/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_30s/nhc-state-only",
+          "--road-benchmark",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_30s/nhc-state-only.benchmark.json"
+        ],
+        "returncode": 0,
+        "wall_seconds": 1.7729334160103463,
+        "full_json_sha256": "6d3903edaa853102c2a36960b96e23e4fdee8ea863db456005a8ad9699bd0352"
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_60s",
+      "epochs": 20170,
+      "baseline_bits_sha256": "937f75fc9eb2c327a09995d83060450ef26a4b5f49ae6e66cfed40e3b81d9be2",
+      "nhc_states_sha256": "a871d601abbb64a4a14eba6d2100760cd78cbb3e6a52675acc3a97e3a15fa989",
+      "execution": {
+        "command": [
+          "/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_60s/nhc-state-only",
+          "--road-benchmark",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_60s/nhc-state-only.benchmark.json"
+        ],
+        "returncode": 0,
+        "wall_seconds": 1.8277299579931423,
+        "full_json_sha256": "3304edee5a4f409e300f71de025be4a4e6d46649b59e368e3d77a1416f8f38d9"
+      }
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_120s",
+      "epochs": 20170,
+      "baseline_bits_sha256": "e739225dde762312d3717b4fd5762576fdaf975b4809e35e4d0ab8726b98294b",
+      "nhc_states_sha256": "f30dfa796412e0828cb12bf997749019336fccdb432b9e444d8cc9d4409dd632",
+      "execution": {
+        "command": [
+          "/tmp/navigation-full-observability/target/release/visualizer",
+          "--generic-replay-dir",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/inputs",
+          "--profile-only",
+          "--export-run",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_120s/nhc-state-only",
+          "--road-benchmark",
+          "/tmp/navigation-full-observability/results/covered-parking-urban-drive-gnss-outage-001/outdoor_120s/nhc-state-only.benchmark.json"
+        ],
+        "returncode": 0,
+        "wall_seconds": 1.7747600839938968,
+        "full_json_sha256": "a78a3646018b7619bec2abdfe6ddd7be52b4314ff4a64e808505d64d9ab0f25f"
+      }
+    }
+  ]
+}

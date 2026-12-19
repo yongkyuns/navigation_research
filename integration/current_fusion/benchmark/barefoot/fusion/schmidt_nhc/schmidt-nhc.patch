@@ -1,0 +1,275 @@
+diff --git a/sensor_fusion/src/research_road.rs b/sensor_fusion/src/research_road.rs
+index 24fa348..d534082 100644
+--- a/sensor_fusion/src/research_road.rs
++++ b/sensor_fusion/src/research_road.rs
+@@ -73,9 +73,7 @@ impl MapPrior {
+         patch_id: u64,
+         basis_e: [Vector3<Ecef>; 2],
+     ) -> Result<Self, RoadError> {
+-        let mut prior = Self::exact_centerline(patch_id, basis_e)?;
+-        prior.lateral_position_only = true;
+-        Ok(prior)
++        Self::exact_centerline(patch_id, basis_e).map(Self::with_lateral_position_gain)
+     }
+ 
+     /// Lateral map factors are allowed only during accepted GNSS position updates.
+@@ -93,9 +91,19 @@ impl MapPrior {
+         patch_id: u64,
+         basis_e: [Vector3<Ecef>; 2],
+     ) -> Result<Self, RoadError> {
+-        let mut prior = Self::exact_lateral_position(patch_id, basis_e)?;
+-        prior.synchronized_measurement = Some(MeasurementKind::RearAxleVelocity);
+-        Ok(prior)
++        Self::exact_lateral_position(patch_id, basis_e).map(Self::at_nhc)
++    }
++
++    /// Restrict direct map corrections while retaining this prior's uncertainty.
++    pub fn with_lateral_position_gain(mut self) -> Self {
++        self.lateral_position_only = true;
++        self
++    }
++
++    /// Retain this map prior and condition it at accepted NHC epochs.
++    pub fn at_nhc(mut self) -> Self {
++        self.synchronized_measurement = Some(MeasurementKind::RearAxleVelocity);
++        self
+     }
+ 
+     pub(crate) fn synchronized_measurement(&self) -> Option<MeasurementKind> {
+diff --git a/sensor_fusion/tests/road_corridor.rs b/sensor_fusion/tests/road_corridor.rs
+index 54e46cb..9e05e97 100644
+--- a/sensor_fusion/tests/road_corridor.rs
++++ b/sensor_fusion/tests/road_corridor.rs
+@@ -540,3 +540,53 @@ fn nhc_synchronized_lateral_requires_accepted_rear_axle_block() {
+         }
+     }
+ }
++
++#[test]
++fn schmidt_corridor_at_nhc_preserves_map_uncertainty_and_cell_history() {
++    use sensor_fusion::navigation::{ConstraintValidity, estimation::MeasurementKind};
++
++    for lateral_only in [false, true] {
++        let mut aided = filter();
++        let map = if lateral_only {
++            prior().at_nhc().with_lateral_position_gain()
++        } else {
++            prior().at_nhc()
++        };
++        aided.enable_research_road(map).unwrap();
++        for i in 1..=20 {
++            let event = interval(&aided, i as f64 * 0.01);
++            let observations = Observations {
++                constraints: ConstraintValidity {
++                    rear_axle: true,
++                    gyro_turn: false,
++                },
++                ..Observations::default()
++            };
++            let road = CorridorObservation {
++                local_variance_m2: 1.,
++                ..observation(event.end_s, 1)
++            };
++            let report = aided
++                .step_with_road(event, observations, Some(road))
++                .unwrap();
++            assert_eq!(
++                report.diagnostics.blocks[MeasurementKind::RearAxleVelocity.index()].accepted,
++                i % 10 == 0
++            );
++            let snapshot = aided.research_road_snapshot().unwrap();
++            assert_eq!(snapshot.map_covariance_m2, map.covariance_m2);
++            if i == 10 {
++                assert!(aided.research_road_report().unwrap().applied());
++                assert!(snapshot.cross_covariance.iter().any(|value| *value != 0.));
++            } else if i == 20 {
++                assert_eq!(
++                    aided.research_road_report().unwrap().status,
++                    CorridorStatus::DuplicateCell
++                );
++            } else {
++                assert!(aided.research_road_report().is_none());
++            }
++            assert_eq!(snapshot.used_cells, usize::from(i >= 10));
++        }
++    }
++}
+diff --git a/tools/src/visualizer/road_benchmark.rs b/tools/src/visualizer/road_benchmark.rs
+index f05d33a..b03757a 100644
+--- a/tools/src/visualizer/road_benchmark.rs
++++ b/tools/src/visualizer/road_benchmark.rs
+@@ -40,6 +40,8 @@ pub struct RoadBenchmark {
+     pub gnss_synchronized_lateral: bool,
+     #[serde(default)]
+     pub nhc_synchronized_lateral: bool,
++    #[serde(default)]
++    pub nhc_synchronized_schmidt: bool,
+ }
+ 
+ #[derive(Clone, Debug, Deserialize, Serialize)]
+@@ -82,7 +84,7 @@ impl RoadBenchmark {
+     pub fn synchronized_measurement(&self) -> Option<MeasurementKind> {
+         if self.gnss_synchronized_lateral {
+             Some(MeasurementKind::GnssPosition)
+-        } else if self.nhc_synchronized_lateral {
++        } else if self.nhc_synchronized_lateral || self.nhc_synchronized_schmidt {
+             Some(MeasurementKind::RearAxleVelocity)
+         } else {
+             None
+@@ -114,17 +116,30 @@ impl RoadBenchmark {
+         );
+         validate_intervals(&self.gnss_masks_s, "GNSS masks")?;
+         ensure!(
+-            !self.lateral_position_only || self.continuous_centerline,
+-            "lateral position only requires continuous centerline"
++            !self.lateral_position_only
++                || self.continuous_centerline
++                || self.nhc_synchronized_schmidt,
++            "lateral position only requires an explicit road experiment"
+         );
+         ensure!(
+-            self.synchronized_measurement().is_none() || self.lateral_position_only,
+-            "synchronized road updates require lateral position only"
++            !(self.gnss_synchronized_lateral || self.nhc_synchronized_lateral)
++                || self.lateral_position_only,
++            "synchronized exact-centerline updates require lateral position only"
+         );
+         ensure!(
+             !(self.gnss_synchronized_lateral && self.nhc_synchronized_lateral),
+             "choose one road synchronization measurement"
+         );
++        if self.nhc_synchronized_schmidt {
++            ensure!(
++                graph.is_some()
++                    && !self.continuous_centerline
++                    && !self.gnss_synchronized_lateral
++                    && !self.nhc_synchronized_lateral
++                    && self.road_update_half_width_m.is_none_or(|width| width > 0.),
++                "NHC Schmidt aiding requires a finite-width map corridor and its original uncertainty"
++            );
++        }
+         if self.continuous_centerline {
+             ensure!(
+                 self.road_update_half_width_m == Some(0.) && graph.is_some(),
+diff --git a/tools/src/visualizer/road_replay.rs b/tools/src/visualizer/road_replay.rs
+index e549122..c7c0b8d 100644
+--- a/tools/src/visualizer/road_replay.rs
++++ b/tools/src/visualizer/road_replay.rs
+@@ -614,7 +614,29 @@ fn run_assisted(
+             .enu_basis_ecef()
+             .map(|a| Vector3::new(a[0] as f32, a[1] as f32, a[2] as f32));
+         let variance = graph.map_horizontal_sigma_m.powi(2) as f32;
+-        let prior = if synchronized_measurement == Some(MeasurementKind::GnssPosition) {
++        let prior = if replay
++            .road_benchmark
++            .as_ref()
++            .is_some_and(|config| config.nhc_synchronized_schmidt)
++        {
++            MapPrior::new(
++                1,
++                basis,
++                Matrix::from_rows([[variance, 0.], [0., variance]]),
++            )
++            .map(|prior| {
++                let prior = prior.at_nhc();
++                if replay
++                    .road_benchmark
++                    .as_ref()
++                    .is_some_and(|config| config.lateral_position_only)
++                {
++                    prior.with_lateral_position_gain()
++                } else {
++                    prior
++                }
++            })
++        } else if synchronized_measurement == Some(MeasurementKind::GnssPosition) {
+             MapPrior::exact_lateral_at_gnss(1, basis)
+         } else if synchronized_measurement == Some(MeasurementKind::RearAxleVelocity) {
+             MapPrior::exact_lateral_at_nhc(1, basis)
+diff --git a/tools/src/visualizer/ui/outage_comparison.rs b/tools/src/visualizer/ui/outage_comparison.rs
+index e50e6da..93749cc 100644
+--- a/tools/src/visualizer/ui/outage_comparison.rs
++++ b/tools/src/visualizer/ui/outage_comparison.rs
+@@ -5,7 +5,7 @@ use serde::Deserialize;
+ use std::path::Path;
+ use walkers::{HttpTiles, Map, MapMemory, Position, Tiles, lon_lat};
+ 
+-use super::colors::{MapPalette, SeriesColor};
++use super::colors::MapPalette;
+ use super::maps::{
+     BasemapTheme, TrackOverlay, draw_map_attribution, fitted_route_view, map_tiles_from_token,
+ };
+@@ -165,34 +165,14 @@ impl eframe::App for ComparisonApp {
+             });
+             let case = &self.cases[self.selected];
+             let controls_palette = MapPalette::new(true);
+-            let names = [
+-                if case.traces[0].name.starts_with("GNSS") {
+-                    "Input GNSS"
+-                } else {
+-                    "Reference"
+-                },
+-                "INS/GNSS baseline",
+-                "Native aided",
+-                "Barefoot aided",
+-            ];
+-            let colors = [
+-                if case.traces[0].name.starts_with("GNSS") {
+-                    SeriesColor::Gnss
+-                } else {
+-                    SeriesColor::Reference
+-                },
+-                SeriesColor::Navigation,
+-                SeriesColor::RoadAided,
+-                SeriesColor::Barefoot,
+-            ];
+             ui.horizontal_wrapped(|ui| {
+-                for (i, name) in names.iter().enumerate() {
++                for (i, track) in case.traces.iter().enumerate() {
+                     ui.add_enabled(
+-                        !case.traces[i].samples.is_empty(),
++                        !track.samples.is_empty(),
+                         egui::Checkbox::new(
+                             &mut self.visible[i],
+-                            egui::RichText::new(*name)
+-                                .color(controls_palette.source_color(colors[i])),
++                            egui::RichText::new(&track.name)
++                                .color(controls_palette.trace_color(&track.name)),
+                         ),
+                     );
+                 }
+@@ -231,8 +211,9 @@ impl eframe::App for ComparisonApp {
+                         ui.label("Interval RMSE (m)");
+                     }
+                     ui.end_row();
++                    let first_estimator = case.traces.len() - case.metrics.len();
+                     for (i, metric) in case.metrics.iter().enumerate() {
+-                        let track = &case.traces[i + 1];
++                        let track = &case.traces[i + first_estimator];
+                         let current = track
+                             .samples
+                             .partition_point(|s| s.0 <= self.cursor)
+@@ -240,10 +221,7 @@ impl eframe::App for ComparisonApp {
+                             .and_then(|k| track.samples.get(k))
+                             .filter(|_| track.samples.last().is_some_and(|s| s.0 >= self.cursor))
+                             .and_then(|s| s.3);
+-                        ui.colored_label(
+-                            controls_palette.source_color(colors[i + 1]),
+-                            names[i + 1],
+-                        );
++                        ui.colored_label(controls_palette.trace_color(&track.name), &track.name);
+                         ui.monospace(if metric.partial {
+                             "Incomplete".into()
+                         } else {
+@@ -362,8 +340,9 @@ pub fn run(path: &Path) -> Result<()> {
+     ensure!(!input.cases.is_empty(), "No comparison cases");
+     for case in &input.cases {
+         ensure!(
+-            case.traces.len() == 4
+-                && case.metrics.len() == 3
++            (2..=4).contains(&case.traces.len())
++                && (case.metrics.len() == case.traces.len()
++                    || case.metrics.len() + 1 == case.traces.len())
+                 && case.traces.iter().any(|t| t.samples.len() >= 2)
+                 && case.traces.iter().all(|t| t
+                     .samples

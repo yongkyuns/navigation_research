@@ -1,0 +1,196 @@
+{
+  "complete": false,
+  "dataset": "covered-parking-urban-drive-gnss-outage-001",
+  "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+  "binary_sha256": "1f53c9157db139affe2fad8e5576fda4ec20810f73a4c92dcd35261f1a0a552e",
+  "jar_sha256": "793d9cf580b7f22d607f6a7da2c3137d0a374784e0088a32652b24c2791fd842",
+  "patch_sha256": "a2439731170f9ef1016effe2ea948c8c8dfe1307cae28068d053db763dc1c418",
+  "runner_sha256": "c249d38c139f98ccbd711b6d078e229e435c6d6522e03e128f431404c4cd46fc",
+  "baseline_bits_sha256": "47997806c68c1d8515be5bc181f949cf8afb251588da53809b3ef5cda1a81f72",
+  "full_json_sha256": "605a6cf3dd5d9a5e0fac27e40400f26025cbfed014fcc17f47ad0dc5ea26d931",
+  "road_epoch_rule": "accepted NHC rear-axle velocity block",
+  "assist_from_s": null,
+  "local_std_m": 1.0,
+  "map_horizontal_sigma_m": 1.5,
+  "cell_size_m": 10.0,
+  "width_source": "frozen graph",
+  "accepted_nhc_epochs": 12647,
+  "applied": 850,
+  "unique_applied_cells": 850,
+  "applied_without_accepted_nhc": 0,
+  "median_nhc_interval_s": 0.10049641072748727,
+  "update_statuses": {
+    "no factor": 30372,
+    "Applied": 850,
+    "DuplicateCell": 9119
+  },
+  "median_map_step_m": 0.008090664000000001,
+  "max_map_step_m": 0.5570177,
+  "gnss_acquisition_gaps_s": [
+    [
+      1122.5,
+      1250.0
+    ],
+    [
+      1447.0,
+      1506.0
+    ]
+  ],
+  "applied_during_gnss_gaps": {
+    "1122.5-1250.0": 0,
+    "1447.0-1506.0": 0
+  },
+  "full": {
+    "samples": 12647,
+    "baseline_nearest_rms_m": 13.83657147217274,
+    "aided_nearest_rms_m": 13.808766742287153,
+    "paired_displacement_rms_m": 0.14489883648363833,
+    "paired_displacement_max_m": 0.7685294462164797,
+    "displacement_gt_50m": 0
+  },
+  "near_road": {
+    "samples": 9276,
+    "baseline_nearest_rms_m": 2.273736591416379,
+    "aided_nearest_rms_m": 2.2497687786856373,
+    "paired_displacement_rms_m": 0.06469112555268489,
+    "paired_displacement_max_m": 0.5538298711695644,
+    "displacement_gt_50m": 0
+  },
+  "continuity": {
+    "adjacent_offset_changes_gt_1m": 0,
+    "max_adjacent_offset_change_m": 0.5574142470002876
+  },
+  "windows": {
+    "540-650": {
+      "samples": 1094,
+      "baseline_nearest_rms_m": 7.143646691279882,
+      "aided_nearest_rms_m": 6.9188843267171505,
+      "paired_displacement_rms_m": 0.23067538100587257,
+      "paired_displacement_max_m": 0.3256496395181003,
+      "displacement_gt_50m": 0,
+      "factor_statuses": {
+        "DuplicateCell": 863,
+        "no factor": 1181,
+        "Applied": 144
+      }
+    },
+    "730-860": {
+      "samples": 1294,
+      "baseline_nearest_rms_m": 3.4206045832325502,
+      "aided_nearest_rms_m": 3.387388855294197,
+      "paired_displacement_rms_m": 0.053697490646364913,
+      "paired_displacement_max_m": 0.1635802006757558,
+      "displacement_gt_50m": 0,
+      "factor_statuses": {
+        "DuplicateCell": 912,
+        "no factor": 1606,
+        "Applied": 70
+      }
+    },
+    "1030-1070": {
+      "samples": 398,
+      "baseline_nearest_rms_m": 0.8518653388084977,
+      "aided_nearest_rms_m": 0.851309786102019,
+      "paired_displacement_rms_m": 0.019609818591509422,
+      "paired_displacement_max_m": 0.03658102916166663,
+      "displacement_gt_50m": 0,
+      "factor_statuses": {
+        "DuplicateCell": 367,
+        "no factor": 428,
+        "Applied": 1
+      }
+    },
+    "1087-1257": {
+      "samples": 1691,
+      "baseline_nearest_rms_m": 36.71344714811753,
+      "aided_nearest_rms_m": 36.68344159359003,
+      "paired_displacement_rms_m": 0.29161206505699394,
+      "paired_displacement_max_m": 0.708570034111007,
+      "displacement_gt_50m": 0,
+      "factor_statuses": {
+        "DuplicateCell": 344,
+        "no factor": 3009,
+        "Applied": 29
+      }
+    },
+    "1620-1900": {
+      "samples": 0,
+      "baseline_nearest_rms_m": null,
+      "aided_nearest_rms_m": null,
+      "paired_displacement_rms_m": null,
+      "paired_displacement_max_m": null,
+      "displacement_gt_50m": 0,
+      "factor_statuses": {
+        "no factor": 5574
+      }
+    },
+    "1950-2065": {
+      "samples": 0,
+      "baseline_nearest_rms_m": null,
+      "aided_nearest_rms_m": null,
+      "paired_displacement_rms_m": null,
+      "paired_displacement_max_m": null,
+      "displacement_gt_50m": 0,
+      "factor_statuses": {
+        "no factor": 2288
+      }
+    }
+  },
+  "trafalgar": {
+    "540-650": [
+      {
+        "samples": 1094,
+        "rmse_m": 7.202557268279776,
+        "median_m": 7.352505,
+        "p95_m": 8.46819,
+        "maximum_m": 9.20764,
+        "endpoint_m": 6.82686,
+        "within_1m_fraction": 0.0,
+        "within_3m_fraction": 0.0,
+        "within_6m_fraction": 0.048446069469835464
+      },
+      {
+        "samples": 1094,
+        "rmse_m": 6.975017955413274,
+        "median_m": 7.09876,
+        "p95_m": 8.20536,
+        "maximum_m": 8.94706,
+        "endpoint_m": 6.61705,
+        "within_1m_fraction": 0.0,
+        "within_3m_fraction": 0.0,
+        "within_6m_fraction": 0.048446069469835464
+      }
+    ],
+    "1030-1070": [
+      {
+        "samples": 398,
+        "rmse_m": 0.8518653388084977,
+        "median_m": 0.870545,
+        "p95_m": 1.16189,
+        "maximum_m": 1.23714,
+        "endpoint_m": 0.4755,
+        "within_1m_fraction": 0.6708542713567839,
+        "within_3m_fraction": 1.0,
+        "within_6m_fraction": 1.0
+      },
+      {
+        "samples": 398,
+        "rmse_m": 0.851309786102019,
+        "median_m": 0.86917,
+        "p95_m": 1.16017,
+        "maximum_m": 1.23562,
+        "endpoint_m": 0.47563,
+        "within_1m_fraction": 0.6708542713567839,
+        "within_3m_fraction": 1.0,
+        "within_6m_fraction": 1.0
+      }
+    ]
+  },
+  "failure": {
+    "epoch_s": 1392.5890285699368,
+    "stage": "input",
+    "reason": "map-aided replay rejected input: ObservationTooLate"
+  },
+  "last_aided_publication_s": 1392.578979,
+  "comparison_sha256": "32b58446a168ab23e4cbf85f75111c5457cdb88b1fc846cd610621b8e93347b3"
+}

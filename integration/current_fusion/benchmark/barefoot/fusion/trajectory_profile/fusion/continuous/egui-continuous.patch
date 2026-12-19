@@ -1,0 +1,476 @@
+diff --git a/tools/src/visualizer/ui/colors.rs b/tools/src/visualizer/ui/colors.rs
+index 8b39c63..6ce3c1c 100644
+--- a/tools/src/visualizer/ui/colors.rs
++++ b/tools/src/visualizer/ui/colors.rs
+@@ -69,6 +69,8 @@ pub(super) fn series_source(name: &str) -> Option<SeriesColor> {
+         Some(SeriesColor::Outage)
+     } else if name.starts_with("Navigation") || name.starts_with("navigation") {
+         Some(SeriesColor::Navigation)
++    } else if name.starts_with("Continuous profile") {
++        Some(SeriesColor::ContinuousProfile)
+     } else if name.starts_with("Barefoot") {
+         Some(SeriesColor::Barefoot)
+     } else if name.starts_with("Road-aided") {
+@@ -183,6 +185,8 @@ impl MapPalette {
+             (SeriesColor::RoadAided, true) => [234, 134, 211],
+             (SeriesColor::Barefoot, false) => [174, 95, 0],
+             (SeriesColor::Barefoot, true) => [240, 190, 85],
++            (SeriesColor::ContinuousProfile, false) => [0, 107, 77],
++            (SeriesColor::ContinuousProfile, true) => [88, 218, 156],
+         };
+         Color32::from_rgb(r, g, b)
+     }
+@@ -210,6 +214,7 @@ pub(super) enum SeriesColor {
+     Navigation,
+     RoadAided,
+     Barefoot,
++    ContinuousProfile,
+     Gnss,
+     Outage,
+ }
+@@ -234,6 +239,8 @@ impl SeriesColor {
+             (Self::RoadAided, false) => [[161, 53, 133], [173, 61, 104], [129, 64, 164]],
+             (Self::Barefoot, true) => [[240, 190, 85]; 3],
+             (Self::Barefoot, false) => [[174, 95, 0]; 3],
++            (Self::ContinuousProfile, true) => [[88, 218, 156]; 3],
++            (Self::ContinuousProfile, false) => [[0, 107, 77]; 3],
+         };
+         let [r, g, b] = colors[index];
+         Color32::from_rgb(r, g, b)
+@@ -270,6 +277,7 @@ mod tests {
+                 SeriesColor::Navigation,
+                 SeriesColor::Gnss,
+                 SeriesColor::Outage,
++                SeriesColor::ContinuousProfile,
+             ] {
+                 let a = luminance(palette.source_color(source));
+                 let b = luminance(casing);
+diff --git a/tools/src/visualizer/ui/maps.rs b/tools/src/visualizer/ui/maps.rs
+index 178ea47..f567a03 100644
+--- a/tools/src/visualizer/ui/maps.rs
++++ b/tools/src/visualizer/ui/maps.rs
+@@ -560,6 +560,7 @@ impl Plugin for TrackOverlay<'_> {
+                     SeriesColor::Navigation
+                     | SeriesColor::Outage
+                     | SeriesColor::Barefoot
++                    | SeriesColor::ContinuousProfile
+                     | SeriesColor::RoadAided,
+                 ) => 2.6,
+                 Some(SeriesColor::Reference) => 1.9,
+@@ -1034,6 +1035,9 @@ fn draw_map_source_legend(
+     let traces = &overlay.traces;
+     let color_scale = overlay.map_color.as_ref().map(|series| series.scale);
+     let palette = overlay.palette;
++    let profile_fusion = traces.iter().any(|t| {
++        t.name.starts_with("Road-aided segment") || t.name.starts_with("Barefoot 2D profile")
++    });
+     let reference_label = if traces
+         .iter()
+         .any(|trace| trace.name.starts_with("Synthetic truth"))
+@@ -1053,13 +1057,23 @@ fn draw_map_source_legend(
+         ),
+         (
+             SeriesColor::RoadAided,
+-            if overlay.comparison_roads.is_some() {
++            if profile_fusion {
++                "Segment aided"
++            } else if overlay.comparison_roads.is_some() {
+                 "Native aided"
+             } else {
+                 "Road-aided"
+             },
+         ),
+-        (SeriesColor::Barefoot, "Barefoot aided"),
++        (
++            SeriesColor::Barefoot,
++            if profile_fusion {
++                "2D profile aided"
++            } else {
++                "Barefoot aided"
++            },
++        ),
++        (SeriesColor::ContinuousProfile, "Continuous profile"),
+         (SeriesColor::Gnss, "Input GNSS"),
+         (SeriesColor::Reference, reference_label),
+         (SeriesColor::Outage, "GNSS outage"),
+diff --git a/tools/src/visualizer/ui/outage_comparison.rs b/tools/src/visualizer/ui/outage_comparison.rs
+index b312664..c8fae78 100644
+--- a/tools/src/visualizer/ui/outage_comparison.rs
++++ b/tools/src/visualizer/ui/outage_comparison.rs
+@@ -1,11 +1,12 @@
+ //! Retained full-recording results in the existing egui geographic map renderer.
+ use anyhow::{Result, ensure};
+ use eframe::egui;
++use egui_plot::{Line, Plot, VLine};
+ use serde::Deserialize;
+ use std::path::Path;
+ use walkers::{HttpTiles, Map, MapMemory, Position, Tiles, lon_lat};
+ 
+-use super::colors::{MapPalette, SeriesColor};
++use super::colors::MapPalette;
+ use super::maps::{
+     BasemapTheme, TrackOverlay, draw_map_attribution, fitted_route_view, map_tiles_from_token,
+ };
+@@ -27,6 +28,18 @@ struct Case {
+     metrics: Vec<Metric>,
+     #[serde(default)]
+     status: Option<String>,
++    #[serde(default)]
++    centerline_metric: bool,
++    #[serde(default)]
++    diagnostics: Option<Diagnostics>,
++}
++
++#[derive(Deserialize)]
++struct Diagnostics {
++    // Publication time followed by one value for each displayed trace.
++    // Impulse is the maximum over a 10-epoch bin.
++    impulse: Vec<Vec<f64>>,
++    separation: Vec<Vec<f64>>,
+ }
+ impl Case {
+     fn label(&self) -> String {
+@@ -53,6 +66,14 @@ struct Metric {
+     partial: bool,
+     #[serde(default)]
+     mask_metrics: Option<serde_json::Value>,
++    #[serde(default)]
++    focus_impulse_p99_m: Option<f64>,
++    #[serde(default)]
++    focus_impulse_max_m: Option<f64>,
++    #[serde(default)]
++    focus_pair_rms_m: Option<f64>,
++    #[serde(default)]
++    focus_map_step_max_m: Option<f64>,
+ }
+ 
+ struct ComparisonApp {
+@@ -65,6 +86,9 @@ struct ComparisonApp {
+     tiles: HttpTiles,
+     fit: bool,
+     fit_mask: bool,
++    diagnostics_open: bool,
++    diagnostics_mode: usize,
++    diagnostics_focus_mask: bool,
+     traces: Vec<Trace>,
+     cursors: Vec<MapCursorSample>,
+ }
+@@ -82,6 +106,9 @@ impl ComparisonApp {
+             tiles,
+             fit: true,
+             fit_mask: false,
++            diagnostics_open: false,
++            diagnostics_mode: 0,
++            diagnostics_focus_mask: false,
+             traces: Vec::new(),
+             cursors: Vec::new(),
+         };
+@@ -115,6 +142,7 @@ impl ComparisonApp {
+         self.cursors.sort_by(|a, b| a.t_s.total_cmp(&b.t_s));
+         self.fit = true;
+         self.fit_mask = false;
++        self.diagnostics_focus_mask = false;
+     }
+ }
+ 
+@@ -137,44 +165,29 @@ impl eframe::App for ComparisonApp {
+                 if ui.button("Fit full drive").clicked() {
+                     self.fit = true;
+                     self.fit_mask = false;
++                    self.diagnostics_focus_mask = false;
+                 }
+                 if self.cases[self.selected].mask.is_some()
+                     && ui.button("Fit GNSS outage").clicked()
+                 {
+                     self.fit = true;
+                     self.fit_mask = true;
++                    self.diagnostics_focus_mask = true;
++                }
++                if self.cases[self.selected].diagnostics.is_some() {
++                    ui.toggle_value(&mut self.diagnostics_open, "Trajectory diagnostics");
+                 }
+             });
+             let case = &self.cases[self.selected];
+             let controls_palette = MapPalette::new(true);
+-            let names = [
+-                if case.traces[0].name.starts_with("GNSS") {
+-                    "Input GNSS"
+-                } else {
+-                    "Reference"
+-                },
+-                "INS/GNSS baseline",
+-                "Native aided",
+-                "Barefoot aided",
+-            ];
+-            let colors = [
+-                if case.traces[0].name.starts_with("GNSS") {
+-                    SeriesColor::Gnss
+-                } else {
+-                    SeriesColor::Reference
+-                },
+-                SeriesColor::Navigation,
+-                SeriesColor::RoadAided,
+-                SeriesColor::Barefoot,
+-            ];
+             ui.horizontal_wrapped(|ui| {
+-                for (i, name) in names.iter().enumerate() {
++                for (i, track) in case.traces.iter().enumerate() {
+                     ui.add_enabled(
+-                        !case.traces[i].samples.is_empty(),
++                        !track.samples.is_empty(),
+                         egui::Checkbox::new(
+                             &mut self.visible[i],
+-                            egui::RichText::new(*name)
+-                                .color(controls_palette.source_color(colors[i])),
++                            egui::RichText::new(&track.name)
++                                .color(controls_palette.trace_color(&track.name)),
+                         ),
+                     );
+                 }
+@@ -189,57 +202,96 @@ impl eframe::App for ComparisonApp {
+                 ));
+             }
+             let fmt = |v: Option<f64>| v.map_or("—".into(), |v| format!("{v:.2}"));
+-            egui::Grid::new("outage_metrics")
+-                .striped(true)
++            let has_drift = case.metrics.iter().any(|m| m.focus_impulse_p99_m.is_some());
++            egui::ScrollArea::horizontal()
++                .id_salt("comparison_metrics_scroll")
+                 .show(ui, |ui| {
+-                    for header in [
+-                        "Estimator",
+-                        "Full RMSE (m)",
+-                        "Endpoint (m)",
+-                        "Applied factors",
+-                        "At cursor (m)",
+-                    ] {
+-                        ui.label(header);
+-                    }
+-                    if case.mask.is_some() {
+-                        ui.label("Outage RMSE (m)");
+-                    }
+-                    ui.end_row();
+-                    for (i, metric) in case.metrics.iter().enumerate() {
+-                        let track = &case.traces[i + 1];
+-                        let current = track
+-                            .samples
+-                            .partition_point(|s| s.0 <= self.cursor)
+-                            .checked_sub(1)
+-                            .and_then(|k| track.samples.get(k))
+-                            .filter(|_| track.samples.last().is_some_and(|s| s.0 >= self.cursor))
+-                            .and_then(|s| s.3);
+-                        ui.colored_label(
+-                            controls_palette.source_color(colors[i + 1]),
+-                            names[i + 1],
+-                        );
+-                        ui.monospace(if metric.partial {
+-                            "Incomplete".into()
+-                        } else {
+-                            fmt(metric.rmse_m)
+-                        });
+-                        ui.monospace(if metric.partial {
+-                            "—".into()
+-                        } else {
+-                            fmt(metric.endpoint_m)
++                    egui::Grid::new("outage_metrics")
++                        .striped(true)
++                        .show(ui, |ui| {
++                            for header in [
++                                "Estimator",
++                                if has_drift {
++                                    "Full RMS (m)"
++                                } else if case.centerline_metric {
++                                    "Centerline RMS (m)"
++                                } else {
++                                    "Full RMSE (m)"
++                                },
++                                if has_drift { "End (m)" } else { "Endpoint (m)" },
++                                if has_drift {
++                                    "Map inputs"
++                                } else {
++                                    "Applied factors"
++                                },
++                                if has_drift {
++                                    "Cursor (m)"
++                                } else {
++                                    "At cursor (m)"
++                                },
++                            ] {
++                                ui.label(header);
++                            }
++                            if case.mask.is_some() {
++                                ui.label(if has_drift {
++                                    "Outage RMS (m)"
++                                } else if case.centerline_metric {
++                                    "Outage centerline RMS (m)"
++                                } else {
++                                    "Outage RMSE (m)"
++                                });
++                            }
++                            if has_drift {
++                                ui.label("Pair RMS (m)");
++                                ui.label("Impulse P99 (cm)");
++                                ui.label("Max impulse (m)");
++                                ui.label("Max map increment (m)");
++                            }
++                            ui.end_row();
++                            let first = case.traces.len() - case.metrics.len();
++                            for (i, metric) in case.metrics.iter().enumerate() {
++                                let track = &case.traces[i + first];
++                                let current = track
++                                    .samples
++                                    .partition_point(|s| s.0 <= self.cursor)
++                                    .checked_sub(1)
++                                    .and_then(|k| track.samples.get(k))
++                                    .filter(|_| {
++                                        track.samples.last().is_some_and(|s| s.0 >= self.cursor)
++                                    })
++                                    .and_then(|s| s.3);
++                                ui.colored_label(
++                                    controls_palette.trace_color(&track.name),
++                                    &track.name,
++                                );
++                                ui.monospace(if metric.partial {
++                                    "Incomplete".into()
++                                } else {
++                                    fmt(metric.rmse_m)
++                                });
++                                ui.monospace(if metric.partial {
++                                    "—".into()
++                                } else {
++                                    fmt(metric.endpoint_m)
++                                });
++                                ui.monospace(format!("{}", metric.applied));
++                                ui.monospace(fmt(current));
++                                if case.mask.is_some() {
++                                    let key = if i == 0 { "baseline" } else { "assisted" };
++                                    let rmse = metric.mask_metrics.as_ref().and_then(|w| {
++                                        w["reference_errors_m"][key]["rmse"].as_f64()
++                                    });
++                                    ui.monospace(fmt(rmse));
++                                }
++                                if has_drift {
++                                    ui.monospace(fmt(metric.focus_pair_rms_m));
++                                    ui.monospace(fmt(metric.focus_impulse_p99_m.map(|v| v * 100.)));
++                                    ui.monospace(fmt(metric.focus_impulse_max_m));
++                                    ui.monospace(fmt(metric.focus_map_step_max_m));
++                                }
++                                ui.end_row();
++                            }
+                         });
+-                        ui.monospace(format!("{}", metric.applied));
+-                        ui.monospace(fmt(current));
+-                        if case.mask.is_some() {
+-                            let key = if i == 0 { "baseline" } else { "assisted" };
+-                            let rmse = metric
+-                                .mask_metrics
+-                                .as_ref()
+-                                .and_then(|w| w["reference_errors_m"][key]["rmse"].as_f64());
+-                            ui.monospace(fmt(rmse));
+-                        }
+-                        ui.end_row();
+-                    }
+                 });
+             let first = case
+                 .traces
+@@ -256,6 +308,73 @@ impl eframe::App for ComparisonApp {
+                     .text("Publication time (s)")
+                     .fixed_decimals(2),
+             );
++            if self.diagnostics_open
++                && let Some(diagnostics) = &case.diagnostics
++            {
++                ui.horizontal_wrapped(|ui| {
++                    ui.selectable_value(&mut self.diagnostics_mode, 0, "Centerline distance");
++                    ui.selectable_value(&mut self.diagnostics_mode, 1, "Paired separation");
++                    ui.selectable_value(&mut self.diagnostics_mode, 2, "Kinematic impulse");
++                    if case.mask.is_some() {
++                        ui.checkbox(&mut self.diagnostics_focus_mask, "Outage interval");
++                    }
++                });
++                let focus = if self.diagnostics_focus_mask {
++                    case.mask
++                } else {
++                    None
++                };
++                let in_focus = |time: f64| focus.is_none_or(|w| w[0] <= time && time < w[1]);
++                let ylabel = match self.diagnostics_mode {
++                    0 => "Centerline distance (m)",
++                    1 => "Horizontal separation from baseline (m)",
++                    _ => "Max impulse per 0.1 s (cm)",
++                };
++                let cursor_color = ui.visuals().text_color();
++                Plot::new((
++                    "road-diagnostics",
++                    self.selected,
++                    self.diagnostics_mode,
++                    self.diagnostics_focus_mask,
++                ))
++                .height(160.)
++                .x_axis_label("Publication time (s)")
++                .y_axis_label(ylabel)
++                .show(ui, |plot| {
++                    for (i, track) in case.traces.iter().enumerate() {
++                        if !self.visible[i] {
++                            continue;
++                        }
++                        let color = controls_palette.trace_color(&track.name);
++                        let points: Vec<[f64; 2]> = match self.diagnostics_mode {
++                            0 => track
++                                .samples
++                                .iter()
++                                .filter(|s| in_focus(s.0))
++                                .filter_map(|s| s.3.map(|value| [s.0, value]))
++                                .collect(),
++                            1 => diagnostics
++                                .separation
++                                .iter()
++                                .filter(|s| in_focus(s[0]))
++                                .filter_map(|s| s.get(i + 1).map(|value| [s[0], *value]))
++                                .collect(),
++                            _ => diagnostics
++                                .impulse
++                                .iter()
++                                .filter(|s| in_focus(s[0]))
++                                .filter_map(|s| s.get(i + 1).map(|value| [s[0], 100. * value]))
++                                .collect(),
++                        };
++                        plot.line(Line::new(&track.name, points).color(color).width(1.5));
++                    }
++                    if in_focus(self.cursor) {
++                        plot.vline(
++                            VLine::new("Publication cursor", self.cursor).color(cursor_color),
++                        );
++                    }
++                });
++            }
+             ui.separator();
+             let size = egui::vec2(
+                 ui.available_width(),
+@@ -333,8 +452,9 @@ pub fn run(path: &Path) -> Result<()> {
+     ensure!(!input.cases.is_empty(), "No comparison cases");
+     for case in &input.cases {
+         ensure!(
+-            case.traces.len() == 4
+-                && case.metrics.len() == 3
++            (2..=4).contains(&case.traces.len())
++                && (case.metrics.len() == case.traces.len()
++                    || case.metrics.len() + 1 == case.traces.len())
+                 && case.traces.iter().any(|t| t.samples.len() >= 2)
+                 && case.traces.iter().all(|t| t
+                     .samples
+@@ -342,6 +462,14 @@ pub fn run(path: &Path) -> Result<()> {
+                     .all(|s| s.0.is_finite() && s.1.is_finite() && s.2.is_finite())),
+             "Incomplete map case"
+         );
++        ensure!(
++            case.diagnostics.as_ref().is_none_or(|d| {
++                d.impulse.iter().chain(&d.separation).all(|row| {
++                    row.len() == case.traces.len() + 1 && row.iter().all(|v| v.is_finite())
++                })
++            }),
++            "Invalid comparison diagnostic series"
++        );
+     }
+     eframe::run_native(
+         "IMU/GNSS Filter Evaluation · full recording comparison",

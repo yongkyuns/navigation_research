@@ -1,0 +1,39 @@
+{
+  "baseline_evaluator_sha256": "d5a24fa662a643ead00101e1566f6704deb953a9ed8f89a586a6a3ce721a5bce",
+  "viewer_binary_sha256": "d5a24fa662a643ead00101e1566f6704deb953a9ed8f89a586a6a3ce721a5bce",
+  "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+  "comparison_sha256": "5487cf5d0d0b681a54f33c07c27a35bdcc7b15e6da31f3496b49d252ab134b8c",
+  "files_sha256": {
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/continuous/correction.py": "2f68b393d1caad9327f3852eab9e0617523e477e129b71ab61d42b9926effcbb",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/continuous/run.py": "793ee0ed1d60154b2817e811054a303b8b6399d76a3add9a652f7a1404f9c39d",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/continuous/test_correction.py": "c925bad40260c75d12b92b07e2f96b00ffd41d393f1f8cfec438e7a2aea7c372",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/continuous/egui-continuous.patch": "12c5105ae62ffb195dbb211d93cc8422adf9394b5c831f7455cf7e99905e4924",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/profile-fusion.patch": "af796f80c1a6f5a7ca1efce152faa9b25dd3a191ebf017bea90ee9e09df22a2c",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/evidence/capture-manifest.json": "625aba7e8e6a144d252a4242898adc946560efe2cdbe27015ac5ccd04c22ca5c",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/evidence/target-manifest.json": "56fef8049d3e848186514bf27e0f45b3b77e522bad9ce81d0ece314ee42ba612",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/evidence/summary.json": "9d088fef5bdcfa89130b131609cbaf93092e76d22cdef11d5961f78e4d607262",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/evidence/comparison.json.gz": "773c6f36d4b8469e53dcd786e104ae139e6f643eaefe786781a7e61187af4808",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/evidence/summary.json": "d724f8d7a7f5eb9d99d11b230b86f1b27f24246f1f9804eb397f1e6304ab7e03",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/evidence/comparison.json.gz": "d59be868145f833ba00a9de77df6ab049c42e09c9e2c89ab7c2dce3d4f8208bc",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/continuous/evidence/comparison.json.gz": "33b5b4a7b09cc7c8d0a9f6d6995be1013cccf2e60dc24cefefcc0c6b7e5cad25",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/continuous/evidence/summary.json": "6a0b97fb687d4dfa9cc8a6f95d78b975fbcd344f461690818e9dd73964b6bd7e",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/continuous/evidence/tests.log": "c6a16363ef3f37c1d85657d0c96af99fd9db41c8cdfd4227a4b0586b2051bbe0",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/continuous/evidence/viewer-tests.log": "f9b18d84721f46c59c7c1585ce0305905a9cc16efac5807a199b39b4c203bfe8",
+    "integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/DESIGN.md": "ce506557416fb115aca2b32b604ea38c5b391edbacf6c414f30683cbae530357"
+  },
+  "validation": {
+    "complete_cases": 9,
+    "baseline_epochs": 1160158,
+    "consumed_profile_targets": 63932,
+    "baseline_matches_every_case": true,
+    "max_correction_increment_m_at_display_rate": 0.10049867405543467,
+    "max_impulse_difference_from_baseline_m": 1.346802324013325e-06,
+    "correction_tests_passed": 3,
+    "native_map_verified": "initial viewer verified; clean viewer uses identical UI source and comparison payload",
+    "comparison_byte_identical_to_initial_replay": true,
+    "clean_evaluator_viewer_only_patch": true,
+    "python_tests_passed": 90,
+    "native_tests_passed": 141,
+    "native_tests_ignored": 5
+  }
+}

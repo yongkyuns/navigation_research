@@ -1,0 +1,111 @@
+{
+  "target_delay_s": 0.02,
+  "weak_relative_information": 0.05,
+  "prior_comparison_sha256": "d626f78f39d24e69321a81b0869c1ccde61971461e155fb70577be20441797db",
+  "registration_sha256": "f42c616bf1e254bdce14d480383f47ead12d82ed28af4c9c52a32da0e55309fa",
+  "capture_manifest_sha256": "625aba7e8e6a144d252a4242898adc946560efe2cdbe27015ac5ccd04c22ca5c",
+  "cases": [
+    {
+      "dataset": "urban-short-turn-loop-nominal-001",
+      "variant": "full",
+      "mask": null,
+      "association_epochs": 1611,
+      "targets": 1209,
+      "rank2_factors": 118,
+      "targets_sha256": "b5f3083db3b054e184a47e7f10ab445e72d3af15dad912a24c8ac84c17de3913",
+      "baseline_bits_sha256": "b38dc39b107531e2461f947d953bfc94655577e733328519dc5b9d0fb0def9b7"
+    },
+    {
+      "dataset": "urban-short-turn-loop-nominal-002",
+      "variant": "full",
+      "mask": null,
+      "association_epochs": 1825,
+      "targets": 1180,
+      "rank2_factors": 235,
+      "targets_sha256": "2ac1f38937636ac3011b342124b05c5e9faae97f2d6b72b252f995e1d274b29c",
+      "baseline_bits_sha256": "c365f2aa3e578639e0823b8ea612e26706cb9fa5d45d4070e95f1f1efd3060e9"
+    },
+    {
+      "dataset": "urban-stop-go-tight-turns-nominal-001",
+      "variant": "full",
+      "mask": null,
+      "association_epochs": 5264,
+      "targets": 2157,
+      "rank2_factors": 49,
+      "targets_sha256": "31404d100d099067184a39df04e0b739c6f99e81f052b75dbdf4b3fd2d882e5f",
+      "baseline_bits_sha256": "789c540b6814e0e120c9f3353c8849423570bb02128b3a127746e3d0d1c9d3bc"
+    },
+    {
+      "dataset": "ios-mixed-road-drive-001",
+      "variant": "full",
+      "mask": null,
+      "association_epochs": 6464,
+      "targets": 4465,
+      "rank2_factors": 112,
+      "targets_sha256": "942a128a586c780c42d9df1a1dad73313c207618cd9f4f03ef1497d4967b4407",
+      "baseline_bits_sha256": "7628b26db27fc265e37c44a1be5c7e65dcd9fa3bf29b6d8bea5c8af3ed1e891e"
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "full",
+      "mask": null,
+      "association_epochs": 20171,
+      "targets": 11015,
+      "rank2_factors": 556,
+      "targets_sha256": "c575872745dca5846af04b51899515506c8577ca81d2cc284805de6560d51d60",
+      "baseline_bits_sha256": "47997806c68c1d8515be5bc181f949cf8afb251588da53809b3ef5cda1a81f72"
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_15s",
+      "mask": [
+        160,
+        175
+      ],
+      "association_epochs": 20171,
+      "targets": 11011,
+      "rank2_factors": 556,
+      "targets_sha256": "6e715763e6ee468096b9ec021d3a8d90f9e3f2f6a984f8ed7a13bb25f1eaf421",
+      "baseline_bits_sha256": "913100d4fcb4a7f8219d4354e5c457ee5cc8a2442b3981ee161bf56e670ea565"
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_30s",
+      "mask": [
+        180,
+        210
+      ],
+      "association_epochs": 20171,
+      "targets": 11002,
+      "rank2_factors": 554,
+      "targets_sha256": "d3543741e9a41a9665495dea00c1da8ae6ced8e5cc7dbca8f726cbf22c919d35",
+      "baseline_bits_sha256": "1f21f592cd5b82a31b3c5acf70b7b08961b2f9593c299ec8a7ef78030980363c"
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_60s",
+      "mask": [
+        180,
+        240
+      ],
+      "association_epochs": 20171,
+      "targets": 10978,
+      "rank2_factors": 554,
+      "targets_sha256": "193b92634c90cf3b99c8a8afe216b7006093d4472adee58baf6900337ce5c6b6",
+      "baseline_bits_sha256": "937f75fc9eb2c327a09995d83060450ef26a4b5f49ae6e66cfed40e3b81d9be2"
+    },
+    {
+      "dataset": "covered-parking-urban-drive-gnss-outage-001",
+      "variant": "outdoor_120s",
+      "mask": [
+        700,
+        820
+      ],
+      "association_epochs": 20171,
+      "targets": 10915,
+      "rank2_factors": 518,
+      "targets_sha256": "cfed70d84292b2c27ab3638358fcc34590543e40bf6ee5fb32ef0db060e4af28",
+      "baseline_bits_sha256": "e739225dde762312d3717b4fd5762576fdaf975b4809e35e4d0ab8726b98294b"
+    }
+  ]
+}

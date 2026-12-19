@@ -36,6 +36,8 @@ jobs:
         run: |
           .venv/bin/python -m unittest discover -s integration/current_fusion/tests -v
           .venv/bin/python -m unittest discover -s integration/current_fusion/benchmark/tests -v
+          .venv/bin/python integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/test_registration.py
+          .venv/bin/python integration/current_fusion/benchmark/barefoot/fusion/trajectory_profile/fusion/continuous/test_correction.py
       - name: Prepare the separate benchmark layer
         run: .venv/bin/python integration/current_fusion/benchmark/build.py --upstream .cache/upstream --output .cache/benchmark
       - name: Verify native timing, label gates and shared build

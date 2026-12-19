@@ -1,0 +1,2045 @@
+{
+  "complete": true,
+  "binary_sha256": "2524e8bf8ccbcffb3a4578b6a0f7a7803346e13bcfd0058409817dad4c2d90f7",
+  "jar_sha256": "793d9cf580b7f22d607f6a7da2c3137d0a374784e0088a32652b24c2791fd842",
+  "graph_sha256": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+  "analyzer_sha256": "65b031b022973c0c9836f51aa08d10927f739eac171065da1ede03114b0638fe",
+  "sampled_offset_after_540": {
+    "continuous_0_1m": {
+      "offset_step": {
+        "count": 16007,
+        "rms_m": 0.2941789935076798,
+        "median_m": 0.016825187174587312,
+        "p95_m": 0.13988947996284087,
+        "p99_m": 0.46996937784734605,
+        "p999_m": 4.543946762792868,
+        "max_m": 12.07780476554044,
+        "counts_above_m": {
+          "0.05": 3129,
+          "0.1": 1347,
+          "0.25": 372,
+          "0.5": 146,
+          "1.0": 75
+        }
+      },
+      "apparent_relative_speed_mps": {
+        "median": 0.16741979536269921,
+        "p99": 4.67649834667298,
+        "maximum": 120.18074933134204
+      }
+    },
+    "gnss_1m": {
+      "offset_step": {
+        "count": 16007,
+        "rms_m": 0.1179694941929842,
+        "median_m": 0.03238558865549342,
+        "p95_m": 0.20303866600670334,
+        "p99_m": 0.49633842639868764,
+        "p999_m": 0.9633656306243564,
+        "max_m": 3.4340890897278142,
+        "counts_above_m": {
+          "0.05": 5349,
+          "0.1": 2446,
+          "0.25": 630,
+          "0.5": 155,
+          "1.0": 16
+        }
+      },
+      "apparent_relative_speed_mps": {
+        "median": 0.322272300916609,
+        "p99": 4.938838237937798,
+        "maximum": 34.17140074963049
+      }
+    },
+    "nhc_1m": {
+      "offset_step": {
+        "count": 16007,
+        "rms_m": 0.12258927965578079,
+        "median_m": 0.03060105761774741,
+        "p95_m": 0.15052008838172282,
+        "p99_m": 0.323573790452442,
+        "p999_m": 1.428722649622653,
+        "max_m": 4.310349564415914,
+        "counts_above_m": {
+          "0.05": 4897,
+          "0.1": 1784,
+          "0.25": 276,
+          "0.5": 82,
+          "1.0": 32
+        }
+      },
+      "apparent_relative_speed_mps": {
+        "median": 0.3045255479997219,
+        "p99": 3.2197678559581906,
+        "maximum": 42.89033070052086
+      }
+    },
+    "schmidt_nhc": {
+      "offset_step": {
+        "count": 16007,
+        "rms_m": 0.012440474715032214,
+        "median_m": 0.000987475918713705,
+        "p95_m": 0.013904842379557022,
+        "p99_m": 0.05901333928789807,
+        "p999_m": 0.10930866439367214,
+        "max_m": 0.554341218498349,
+        "counts_above_m": {
+          "0.05": 208,
+          "0.1": 26,
+          "0.25": 4,
+          "0.5": 1,
+          "1.0": 0
+        }
+      },
+      "apparent_relative_speed_mps": {
+        "median": 0.009825938251775888,
+        "p99": 0.5872207778208658,
+        "maximum": 5.5160525642635845
+      }
+    }
+  },
+  "full_rate": {
+    "schmidt_nhc": {
+      "baseline_bits_sha256": "47997806c68c1d8515be5bc181f949cf8afb251588da53809b3ef5cda1a81f72",
+      "full_json_sha256": "0a0d553d1bb6469f50c83106269bc8da86e537a72be3a75673006570e449629d",
+      "matched_retained_trajectory": true,
+      "navigation_apertures": 201707,
+      "kinematic_impulse": {
+        "full": {
+          "baseline_impulse": {
+            "count": 201707,
+            "rms_m": 0.013010939034604208,
+            "median_m": 4.799216996640891e-08,
+            "p95_m": 0.0026776728843760323,
+            "p99_m": 0.03466897095532903,
+            "p999_m": 0.13021731828515484,
+            "max_m": 1.4831128105088074,
+            "counts_above_m": {
+              "0.05": 1265,
+              "0.1": 364,
+              "0.25": 71,
+              "0.5": 26,
+              "1.0": 5
+            }
+          },
+          "aided_impulse": {
+            "count": 201707,
+            "rms_m": 0.013427767132552266,
+            "median_m": 4.795624641992466e-08,
+            "p95_m": 0.0029018025823965587,
+            "p99_m": 0.040567798515118936,
+            "p999_m": 0.13622652802972945,
+            "max_m": 1.417391650387552,
+            "counts_above_m": {
+              "0.05": 1535,
+              "0.1": 418,
+              "0.25": 75,
+              "0.5": 25,
+              "1.0": 5
+            }
+          },
+          "paired_excess_impulse": {
+            "count": 201707,
+            "rms_m": 0.007070522019902858,
+            "median_m": 3.0060119824129824e-09,
+            "p95_m": 0.0003027452627669257,
+            "p99_m": 0.009395964353282132,
+            "p999_m": 0.08121962171568803,
+            "max_m": 1.370800218742342,
+            "counts_above_m": {
+              "0.05": 540,
+              "0.1": 106,
+              "0.25": 15,
+              "0.5": 3,
+              "1.0": 2
+            }
+          }
+        },
+        "after_540": {
+          "baseline_impulse": {
+            "count": 160065,
+            "rms_m": 0.013174157531846255,
+            "median_m": 5.3726841135847846e-08,
+            "p95_m": 0.0027505819084578196,
+            "p99_m": 0.03440405959559665,
+            "p999_m": 0.11864713484437484,
+            "max_m": 1.4831128105088074,
+            "counts_above_m": {
+              "0.05": 961,
+              "0.1": 238,
+              "0.25": 44,
+              "0.5": 26,
+              "1.0": 5
+            }
+          },
+          "aided_impulse": {
+            "count": 160065,
+            "rms_m": 0.01358876743841162,
+            "median_m": 5.3710499993794176e-08,
+            "p95_m": 0.002959169699532442,
+            "p99_m": 0.04041158771745825,
+            "p999_m": 0.12365622797082165,
+            "max_m": 1.417391650387552,
+            "counts_above_m": {
+              "0.05": 1196,
+              "0.1": 277,
+              "0.25": 48,
+              "0.5": 25,
+              "1.0": 5
+            }
+          },
+          "paired_excess_impulse": {
+            "count": 160065,
+            "rms_m": 0.007359507519300991,
+            "median_m": 2.874543337727205e-09,
+            "p95_m": 0.00031906113660648474,
+            "p99_m": 0.009219307724688387,
+            "p999_m": 0.08157180472488311,
+            "max_m": 1.370800218742342,
+            "counts_above_m": {
+              "0.05": 462,
+              "0.1": 76,
+              "0.25": 8,
+              "0.5": 3,
+              "1.0": 2
+            }
+          }
+        }
+      },
+      "geometry_events": {
+        "full": {
+          "no_road": {
+            "events": 4173,
+            "applied": 0,
+            "map_step": {
+              "count": 0
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 0
+            },
+            "line_projection_change": {
+              "count": 0
+            }
+          },
+          "reacquisition": {
+            "events": 190,
+            "applied": 104,
+            "map_step": {
+              "count": 104,
+              "rms_m": 0.07636082521989207,
+              "median_m": 0.021749652,
+              "p95_m": 0.16649544,
+              "p99_m": 0.27201962,
+              "p999_m": 0.28200257,
+              "max_m": 0.28200257,
+              "counts_above_m": {
+                "0.05": 33,
+                "0.1": 13,
+                "0.25": 3,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 104,
+              "rms_m": 0.07627789524047966,
+              "median_m": 0.021161484645391672,
+              "p95_m": 0.16710447500966621,
+              "p99_m": 0.2720093157648071,
+              "p999_m": 0.2822520696090343,
+              "max_m": 0.2822520696090343,
+              "counts_above_m": {
+                "0.05": 33,
+                "0.1": 13,
+                "0.25": 3,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "line_projection_change": {
+              "count": 0
+            }
+          },
+          "all_applied": {
+            "events": 1192,
+            "applied": 1192,
+            "map_step": {
+              "count": 1192,
+              "rms_m": 0.047613048844017694,
+              "median_m": 0.01068278725,
+              "p95_m": 0.091365084,
+              "p99_m": 0.15480165,
+              "p999_m": 0.28200257,
+              "max_m": 0.5546197,
+              "counts_above_m": {
+                "0.05": 251,
+                "0.1": 41,
+                "0.25": 5,
+                "0.5": 1,
+                "1.0": 0
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 1192,
+              "rms_m": 0.04762421507746801,
+              "median_m": 0.010654192019468916,
+              "p95_m": 0.09149696082648119,
+              "p99_m": 0.15442401958909177,
+              "p999_m": 0.2822520696090343,
+              "max_m": 0.5546744862438361,
+              "counts_above_m": {
+                "0.05": 253,
+                "0.1": 40,
+                "0.25": 5,
+                "0.5": 1,
+                "1.0": 0
+              }
+            },
+            "line_projection_change": {
+              "count": 1088,
+              "rms_m": 0.6220988968995295,
+              "median_m": 0.0,
+              "p95_m": 0.0,
+              "p99_m": 0.5582891532777581,
+              "p999_m": 11.456872487139233,
+              "max_m": 11.741833261631054,
+              "counts_above_m": {
+                "0.05": 27,
+                "0.1": 23,
+                "0.25": 16,
+                "0.5": 12,
+                "1.0": 10
+              }
+            }
+          },
+          "same_leg": {
+            "events": 15543,
+            "applied": 1046,
+            "map_step": {
+              "count": 1046,
+              "rms_m": 0.044170758590428134,
+              "median_m": 0.0101062945,
+              "p95_m": 0.086988136,
+              "p99_m": 0.12064675,
+              "p999_m": 0.27407804,
+              "max_m": 0.5546197,
+              "counts_above_m": {
+                "0.05": 211,
+                "0.1": 27,
+                "0.25": 2,
+                "0.5": 1,
+                "1.0": 0
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 1046,
+              "rms_m": 0.044189603803398585,
+              "median_m": 0.01016578750768721,
+              "p95_m": 0.08710392177342367,
+              "p99_m": 0.12063843912308457,
+              "p999_m": 0.2740349966278943,
+              "max_m": 0.5546744862438361,
+              "counts_above_m": {
+                "0.05": 213,
+                "0.1": 26,
+                "0.25": 2,
+                "0.5": 1,
+                "1.0": 0
+              }
+            },
+            "line_projection_change": {
+              "count": 1046,
+              "rms_m": 0.0,
+              "median_m": 0.0,
+              "p95_m": 0.0,
+              "p99_m": 0.0,
+              "p999_m": 0.0,
+              "max_m": 0.0,
+              "counts_above_m": {
+                "0.05": 0,
+                "0.1": 0,
+                "0.25": 0,
+                "0.5": 0,
+                "1.0": 0
+              }
+            }
+          },
+          "new_leg_same_way": {
+            "events": 198,
+            "applied": 29,
+            "map_step": {
+              "count": 29,
+              "rms_m": 0.03991927302031394,
+              "median_m": 0.0146186855,
+              "p95_m": 0.094329774,
+              "p99_m": 0.10044152,
+              "p999_m": 0.10044152,
+              "max_m": 0.10044152,
+              "counts_above_m": {
+                "0.05": 6,
+                "0.1": 1,
+                "0.25": 0,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 29,
+              "rms_m": 0.040247855585482564,
+              "median_m": 0.01827488681939834,
+              "p95_m": 0.09484017399673465,
+              "p99_m": 0.1005144124083637,
+              "p999_m": 0.1005144124083637,
+              "max_m": 0.1005144124083637,
+              "counts_above_m": {
+                "0.05": 6,
+                "0.1": 1,
+                "0.25": 0,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "line_projection_change": {
+              "count": 29,
+              "rms_m": 0.8980391631658827,
+              "median_m": 0.15103370372756872,
+              "p95_m": 1.908009816065818,
+              "p99_m": 3.9251478150474743,
+              "p999_m": 3.9251478150474743,
+              "max_m": 3.9251478150474743,
+              "counts_above_m": {
+                "0.05": 18,
+                "0.1": 15,
+                "0.25": 9,
+                "0.5": 5,
+                "1.0": 3
+              }
+            }
+          },
+          "way_change": {
+            "events": 66,
+            "applied": 13,
+            "map_step": {
+              "count": 13,
+              "rms_m": 0.026059149658262917,
+              "median_m": 0.007985798,
+              "p95_m": 0.04580132,
+              "p99_m": 0.058386393,
+              "p999_m": 0.058386393,
+              "max_m": 0.058386393,
+              "counts_above_m": {
+                "0.05": 1,
+                "0.1": 0,
+                "0.25": 0,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 13,
+              "rms_m": 0.026174631114971144,
+              "median_m": 0.008180041179211638,
+              "p95_m": 0.04621803635024794,
+              "p99_m": 0.0582206986951025,
+              "p999_m": 0.0582206986951025,
+              "max_m": 0.0582206986951025,
+              "counts_above_m": {
+                "0.05": 1,
+                "0.1": 0,
+                "0.25": 0,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "line_projection_change": {
+              "count": 13,
+              "rms_m": 5.5308637592699785,
+              "median_m": 1.310445912591637,
+              "p95_m": 11.456872487139233,
+              "p99_m": 11.741833261631054,
+              "p999_m": 11.741833261631054,
+              "max_m": 11.741833261631054,
+              "counts_above_m": {
+                "0.05": 9,
+                "0.1": 8,
+                "0.25": 7,
+                "0.5": 7,
+                "1.0": 7
+              }
+            }
+          }
+        },
+        "after_540": {
+          "same_leg": {
+            "events": 11764,
+            "applied": 674,
+            "map_step": {
+              "count": 674,
+              "rms_m": 0.050249961755436286,
+              "median_m": 0.0113280745,
+              "p95_m": 0.0935435,
+              "p99_m": 0.11879861,
+              "p999_m": 0.27407804,
+              "max_m": 0.5546197,
+              "counts_above_m": {
+                "0.05": 186,
+                "0.1": 22,
+                "0.25": 2,
+                "0.5": 1,
+                "1.0": 0
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 674,
+              "rms_m": 0.05030188785570913,
+              "median_m": 0.011544566274318775,
+              "p95_m": 0.093564915165117,
+              "p99_m": 0.1193878663280921,
+              "p999_m": 0.2740349966278943,
+              "max_m": 0.5546744862438361,
+              "counts_above_m": {
+                "0.05": 188,
+                "0.1": 21,
+                "0.25": 2,
+                "0.5": 1,
+                "1.0": 0
+              }
+            },
+            "line_projection_change": {
+              "count": 674,
+              "rms_m": 0.0,
+              "median_m": 0.0,
+              "p95_m": 0.0,
+              "p99_m": 0.0,
+              "p999_m": 0.0,
+              "max_m": 0.0,
+              "counts_above_m": {
+                "0.05": 0,
+                "0.1": 0,
+                "0.25": 0,
+                "0.5": 0,
+                "1.0": 0
+              }
+            }
+          },
+          "all_applied": {
+            "events": 774,
+            "applied": 774,
+            "map_step": {
+              "count": 774,
+              "rms_m": 0.05318791270300305,
+              "median_m": 0.0112567285,
+              "p95_m": 0.096097074,
+              "p99_m": 0.15942612,
+              "p999_m": 0.28200257,
+              "max_m": 0.5546197,
+              "counts_above_m": {
+                "0.05": 214,
+                "0.1": 33,
+                "0.25": 4,
+                "0.5": 1,
+                "1.0": 0
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 774,
+              "rms_m": 0.053224552657835086,
+              "median_m": 0.011544566274318775,
+              "p95_m": 0.09567000273066825,
+              "p99_m": 0.1594075871115375,
+              "p999_m": 0.2822520696090343,
+              "max_m": 0.5546744862438361,
+              "counts_above_m": {
+                "0.05": 216,
+                "0.1": 32,
+                "0.25": 4,
+                "0.5": 1,
+                "1.0": 0
+              }
+            },
+            "line_projection_change": {
+              "count": 701,
+              "rms_m": 0.7605108009371364,
+              "median_m": 0.0,
+              "p95_m": 0.0,
+              "p99_m": 1.7289806146474516,
+              "p999_m": 11.456872487139233,
+              "max_m": 11.741833261631054,
+              "counts_above_m": {
+                "0.05": 18,
+                "0.1": 14,
+                "0.25": 13,
+                "0.5": 9,
+                "1.0": 8
+              }
+            }
+          },
+          "no_road": {
+            "events": 3896,
+            "applied": 0,
+            "map_step": {
+              "count": 0
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 0
+            },
+            "line_projection_change": {
+              "count": 0
+            }
+          },
+          "reacquisition": {
+            "events": 149,
+            "applied": 73,
+            "map_step": {
+              "count": 73,
+              "rms_m": 0.07833742120478751,
+              "median_m": 0.015424706,
+              "p95_m": 0.16649544,
+              "p99_m": 0.27201962,
+              "p999_m": 0.28200257,
+              "max_m": 0.28200257,
+              "counts_above_m": {
+                "0.05": 23,
+                "0.1": 10,
+                "0.25": 2,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 73,
+              "rms_m": 0.07821844907611457,
+              "median_m": 0.015271422339808062,
+              "p95_m": 0.16710447500966621,
+              "p99_m": 0.2720093157648071,
+              "p999_m": 0.2822520696090343,
+              "max_m": 0.2822520696090343,
+              "counts_above_m": {
+                "0.05": 23,
+                "0.1": 10,
+                "0.25": 2,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "line_projection_change": {
+              "count": 0
+            }
+          },
+          "new_leg_same_way": {
+            "events": 157,
+            "applied": 20,
+            "map_step": {
+              "count": 20,
+              "rms_m": 0.0430075938246269,
+              "median_m": 0.0071874655,
+              "p95_m": 0.094329774,
+              "p99_m": 0.10044152,
+              "p999_m": 0.10044152,
+              "max_m": 0.10044152,
+              "counts_above_m": {
+                "0.05": 5,
+                "0.1": 1,
+                "0.25": 0,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 20,
+              "rms_m": 0.04347431721849819,
+              "median_m": 0.009229309139789733,
+              "p95_m": 0.09484017399673465,
+              "p99_m": 0.1005144124083637,
+              "p999_m": 0.1005144124083637,
+              "max_m": 0.1005144124083637,
+              "counts_above_m": {
+                "0.05": 5,
+                "0.1": 1,
+                "0.25": 0,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "line_projection_change": {
+              "count": 20,
+              "rms_m": 1.0704294564393169,
+              "median_m": 0.06822076959196022,
+              "p95_m": 1.908009816065818,
+              "p99_m": 3.9251478150474743,
+              "p999_m": 3.9251478150474743,
+              "max_m": 3.9251478150474743,
+              "counts_above_m": {
+                "0.05": 12,
+                "0.1": 9,
+                "0.25": 8,
+                "0.5": 4,
+                "1.0": 3
+              }
+            }
+          },
+          "way_change": {
+            "events": 40,
+            "applied": 7,
+            "map_step": {
+              "count": 7,
+              "rms_m": 0.01980252417790255,
+              "median_m": 0.007985798,
+              "p95_m": 0.045731317,
+              "p99_m": 0.045731317,
+              "p999_m": 0.045731317,
+              "max_m": 0.045731317,
+              "counts_above_m": {
+                "0.05": 0,
+                "0.1": 0,
+                "0.25": 0,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 7,
+              "rms_m": 0.019985895877750726,
+              "median_m": 0.008180041179211638,
+              "p95_m": 0.04621803635024794,
+              "p99_m": 0.04621803635024794,
+              "p999_m": 0.04621803635024794,
+              "max_m": 0.04621803635024794,
+              "counts_above_m": {
+                "0.05": 0,
+                "0.1": 0,
+                "0.25": 0,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "line_projection_change": {
+              "count": 7,
+              "rms_m": 7.3923287176979615,
+              "median_m": 6.066028870722521,
+              "p95_m": 11.741833261631054,
+              "p99_m": 11.741833261631054,
+              "p999_m": 11.741833261631054,
+              "max_m": 11.741833261631054,
+              "counts_above_m": {
+                "0.05": 6,
+                "0.1": 5,
+                "0.25": 5,
+                "0.5": 5,
+                "1.0": 5
+              }
+            }
+          }
+        }
+      },
+      "largest_map_steps": [
+        {
+          "epoch_s": 1261.230170081377,
+          "published_at_s": 1261.3306664921045,
+          "geometry_event": "same_leg",
+          "edge_id": "74269392:0:8:1",
+          "road_name": null,
+          "previous_edge_id": "74269392:0:8:1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 0.5546197,
+          "baseline_impulse_m": 0.005096571529737558,
+          "aided_impulse_m": 0.5588525690183177,
+          "paired_excess_impulse_m": 0.5546744862438361
+        },
+        {
+          "epoch_s": 1110.8875396026374,
+          "published_at_s": 1110.9880360133648,
+          "geometry_event": "reacquisition",
+          "edge_id": "74269392:0:8:-1",
+          "road_name": null,
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 0.28200257,
+          "baseline_impulse_m": 0.0035256333115804735,
+          "aided_impulse_m": 0.28577587888767864,
+          "paired_excess_impulse_m": 0.2822520696090343
+        },
+        {
+          "epoch_s": 1262.1346377781629,
+          "published_at_s": 1262.2351341888905,
+          "geometry_event": "same_leg",
+          "edge_id": "74269392:0:8:1",
+          "road_name": null,
+          "previous_edge_id": "74269392:0:8:1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 0.27407804,
+          "baseline_impulse_m": 0.0023811018568368507,
+          "aided_impulse_m": 0.27607836006786,
+          "paired_excess_impulse_m": 0.2740349966278943
+        },
+        {
+          "epoch_s": 1307.860504668355,
+          "published_at_s": 1307.9610010790825,
+          "geometry_event": "reacquisition",
+          "edge_id": "34617157:0:1:-1",
+          "road_name": null,
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 0.27201962,
+          "baseline_impulse_m": 0.003841136301358139,
+          "aided_impulse_m": 0.26960455913317893,
+          "paired_excess_impulse_m": 0.2720093157648071
+        },
+        {
+          "epoch_s": 362.18927953112126,
+          "published_at_s": 362.28977594184875,
+          "geometry_event": "reacquisition",
+          "edge_id": "201028831:0:1:1",
+          "road_name": "Leighland Avenue",
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 0.27039972,
+          "baseline_impulse_m": 0.001643946352018685,
+          "aided_impulse_m": 0.2699501567563305,
+          "paired_excess_impulse_m": 0.2704995483028624
+        },
+        {
+          "epoch_s": 125.41973580920697,
+          "published_at_s": 125.52023221993447,
+          "geometry_event": "same_leg",
+          "edge_id": "32783265:0:3:1",
+          "road_name": "Lincoln Gate",
+          "previous_edge_id": "32783265:0:3:1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 0.2338449,
+          "baseline_impulse_m": 0.0011101980757500718,
+          "aided_impulse_m": 0.23385120761087966,
+          "paired_excess_impulse_m": 0.23384540916351004
+        },
+        {
+          "epoch_s": 1363.1335305796863,
+          "published_at_s": 1363.2340269904137,
+          "geometry_event": "reacquisition",
+          "edge_id": "34617159:0:1:1",
+          "road_name": null,
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 0.22724795,
+          "baseline_impulse_m": 0.003918476138054613,
+          "aided_impulse_m": 0.2311334615516055,
+          "paired_excess_impulse_m": 0.22721524114638286
+        },
+        {
+          "epoch_s": 1417.8035780265332,
+          "published_at_s": 1417.9040744372608,
+          "geometry_event": "reacquisition",
+          "edge_id": "43930099:0:3:1",
+          "road_name": "Cornwall Road",
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 0.20934437,
+          "baseline_impulse_m": 0.007363028569866318,
+          "aided_impulse_m": 0.20397256943918785,
+          "paired_excess_impulse_m": 0.20928107896129472
+        },
+        {
+          "epoch_s": 1280.2239917126894,
+          "published_at_s": 1280.324488123417,
+          "geometry_event": "same_leg",
+          "edge_id": "187046744:2:8:1",
+          "road_name": "Cornwall Road",
+          "previous_edge_id": "187046744:2:8:1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 0.17053789,
+          "baseline_impulse_m": 0.006049915080202716,
+          "aided_impulse_m": 0.17573896541062775,
+          "paired_excess_impulse_m": 0.17019943544101185
+        },
+        {
+          "epoch_s": 1547.4439478912354,
+          "published_at_s": 1547.5444443019628,
+          "geometry_event": "reacquisition",
+          "edge_id": "378459745:0:1:1",
+          "road_name": "Speers Road",
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 0.16649544,
+          "baseline_impulse_m": 0.0018522557893500457,
+          "aided_impulse_m": 0.16895653701363045,
+          "paired_excess_impulse_m": 0.16710447500966621
+        }
+      ],
+      "largest_paired_excess_at_map_updates": [
+        {
+          "epoch_s": 1261.230170081377,
+          "published_at_s": 1261.3306664921045,
+          "geometry_event": "same_leg",
+          "edge_id": "74269392:0:8:1",
+          "road_name": null,
+          "previous_edge_id": "74269392:0:8:1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 0.5546197,
+          "baseline_impulse_m": 0.005096571529737558,
+          "aided_impulse_m": 0.5588525690183177,
+          "paired_excess_impulse_m": 0.5546744862438361
+        },
+        {
+          "epoch_s": 1110.8875396026374,
+          "published_at_s": 1110.9880360133648,
+          "geometry_event": "reacquisition",
+          "edge_id": "74269392:0:8:-1",
+          "road_name": null,
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 0.28200257,
+          "baseline_impulse_m": 0.0035256333115804735,
+          "aided_impulse_m": 0.28577587888767864,
+          "paired_excess_impulse_m": 0.2822520696090343
+        },
+        {
+          "epoch_s": 1262.1346377781629,
+          "published_at_s": 1262.2351341888905,
+          "geometry_event": "same_leg",
+          "edge_id": "74269392:0:8:1",
+          "road_name": null,
+          "previous_edge_id": "74269392:0:8:1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 0.27407804,
+          "baseline_impulse_m": 0.0023811018568368507,
+          "aided_impulse_m": 0.27607836006786,
+          "paired_excess_impulse_m": 0.2740349966278943
+        },
+        {
+          "epoch_s": 1307.860504668355,
+          "published_at_s": 1307.9610010790825,
+          "geometry_event": "reacquisition",
+          "edge_id": "34617157:0:1:-1",
+          "road_name": null,
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 0.27201962,
+          "baseline_impulse_m": 0.003841136301358139,
+          "aided_impulse_m": 0.26960455913317893,
+          "paired_excess_impulse_m": 0.2720093157648071
+        },
+        {
+          "epoch_s": 362.18927953112126,
+          "published_at_s": 362.28977594184875,
+          "geometry_event": "reacquisition",
+          "edge_id": "201028831:0:1:1",
+          "road_name": "Leighland Avenue",
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 0.27039972,
+          "baseline_impulse_m": 0.001643946352018685,
+          "aided_impulse_m": 0.2699501567563305,
+          "paired_excess_impulse_m": 0.2704995483028624
+        },
+        {
+          "epoch_s": 125.41973580920697,
+          "published_at_s": 125.52023221993447,
+          "geometry_event": "same_leg",
+          "edge_id": "32783265:0:3:1",
+          "road_name": "Lincoln Gate",
+          "previous_edge_id": "32783265:0:3:1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 0.2338449,
+          "baseline_impulse_m": 0.0011101980757500718,
+          "aided_impulse_m": 0.23385120761087966,
+          "paired_excess_impulse_m": 0.23384540916351004
+        },
+        {
+          "epoch_s": 1363.1335305796863,
+          "published_at_s": 1363.2340269904137,
+          "geometry_event": "reacquisition",
+          "edge_id": "34617159:0:1:1",
+          "road_name": null,
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 0.22724795,
+          "baseline_impulse_m": 0.003918476138054613,
+          "aided_impulse_m": 0.2311334615516055,
+          "paired_excess_impulse_m": 0.22721524114638286
+        },
+        {
+          "epoch_s": 1417.8035780265332,
+          "published_at_s": 1417.9040744372608,
+          "geometry_event": "reacquisition",
+          "edge_id": "43930099:0:3:1",
+          "road_name": "Cornwall Road",
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 0.20934437,
+          "baseline_impulse_m": 0.007363028569866318,
+          "aided_impulse_m": 0.20397256943918785,
+          "paired_excess_impulse_m": 0.20928107896129472
+        },
+        {
+          "epoch_s": 1280.2239917126894,
+          "published_at_s": 1280.324488123417,
+          "geometry_event": "same_leg",
+          "edge_id": "187046744:2:8:1",
+          "road_name": "Cornwall Road",
+          "previous_edge_id": "187046744:2:8:1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 0.17053789,
+          "baseline_impulse_m": 0.006049915080202716,
+          "aided_impulse_m": 0.17573896541062775,
+          "paired_excess_impulse_m": 0.17019943544101185
+        },
+        {
+          "epoch_s": 1547.4439478912354,
+          "published_at_s": 1547.5444443019628,
+          "geometry_event": "reacquisition",
+          "edge_id": "378459745:0:1:1",
+          "road_name": "Speers Road",
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 0.16649544,
+          "baseline_impulse_m": 0.0018522557893500457,
+          "aided_impulse_m": 0.16895653701363045,
+          "paired_excess_impulse_m": 0.16710447500966621
+        }
+      ],
+      "map_step_all": {
+        "count": 1192,
+        "rms_m": 0.047613048844017694,
+        "median_m": 0.01068278725,
+        "p95_m": 0.091365084,
+        "p99_m": 0.15480165,
+        "p999_m": 0.28200257,
+        "max_m": 0.5546197,
+        "counts_above_m": {
+          "0.05": 251,
+          "0.1": 41,
+          "0.25": 5,
+          "0.5": 1,
+          "1.0": 0
+        }
+      },
+      "map_step_after_540": {
+        "count": 774,
+        "rms_m": 0.05318791270300305,
+        "median_m": 0.0112567285,
+        "p95_m": 0.096097074,
+        "p99_m": 0.15942612,
+        "p999_m": 0.28200257,
+        "max_m": 0.5546197,
+        "counts_above_m": {
+          "0.05": 214,
+          "0.1": 33,
+          "0.25": 4,
+          "0.5": 1,
+          "1.0": 0
+        }
+      }
+    },
+    "nhc_1m": {
+      "baseline_bits_sha256": "47997806c68c1d8515be5bc181f949cf8afb251588da53809b3ef5cda1a81f72",
+      "full_json_sha256": "9c95d4882ea66cf3967448df89407b75c8ba92301f58313e232fa5b6cc027ca5",
+      "matched_retained_trajectory": true,
+      "navigation_apertures": 201707,
+      "kinematic_impulse": {
+        "full": {
+          "baseline_impulse": {
+            "count": 201707,
+            "rms_m": 0.013010939034604208,
+            "median_m": 4.799216996640891e-08,
+            "p95_m": 0.0026776728843760323,
+            "p99_m": 0.03466897095532903,
+            "p999_m": 0.13021731828515484,
+            "max_m": 1.4831128105088074,
+            "counts_above_m": {
+              "0.05": 1265,
+              "0.1": 364,
+              "0.25": 71,
+              "0.5": 26,
+              "1.0": 5
+            }
+          },
+          "aided_impulse": {
+            "count": 201707,
+            "rms_m": 0.036509792381794956,
+            "median_m": 4.7992445598777196e-08,
+            "p95_m": 0.026111784360654047,
+            "p99_m": 0.11552249451223207,
+            "p999_m": 0.3022232322115233,
+            "max_m": 4.281233531855254,
+            "counts_above_m": {
+              "0.05": 7054,
+              "0.1": 2537,
+              "0.25": 361,
+              "0.5": 76,
+              "1.0": 31
+            }
+          },
+          "paired_excess_impulse": {
+            "count": 201707,
+            "rms_m": 0.03741135804866543,
+            "median_m": 3.0748737727619186e-09,
+            "p95_m": 0.029324260324304574,
+            "p99_m": 0.11552840884312682,
+            "p999_m": 0.30932917115100483,
+            "max_m": 4.281233539039358,
+            "counts_above_m": {
+              "0.05": 7329,
+              "0.1": 2565,
+              "0.25": 366,
+              "0.5": 89,
+              "1.0": 36
+            }
+          }
+        },
+        "after_540": {
+          "baseline_impulse": {
+            "count": 160065,
+            "rms_m": 0.013174157531846255,
+            "median_m": 5.3726841135847846e-08,
+            "p95_m": 0.0027505819084578196,
+            "p99_m": 0.03440405959559665,
+            "p999_m": 0.11864713484437484,
+            "max_m": 1.4831128105088074,
+            "counts_above_m": {
+              "0.05": 961,
+              "0.1": 238,
+              "0.25": 44,
+              "0.5": 26,
+              "1.0": 5
+            }
+          },
+          "aided_impulse": {
+            "count": 160065,
+            "rms_m": 0.04049664449626861,
+            "median_m": 5.380494820734503e-08,
+            "p95_m": 0.037138998807732825,
+            "p99_m": 0.12709714484807016,
+            "p999_m": 0.3146346692260949,
+            "max_m": 4.281233531855254,
+            "counts_above_m": {
+              "0.05": 6750,
+              "0.1": 2411,
+              "0.25": 334,
+              "0.5": 76,
+              "1.0": 31
+            }
+          },
+          "paired_excess_impulse": {
+            "count": 160065,
+            "rms_m": 0.04199675833357997,
+            "median_m": 4.628391198419654e-09,
+            "p95_m": 0.04495739771350258,
+            "p99_m": 0.13017982317185423,
+            "p999_m": 0.3544913968798878,
+            "max_m": 4.281233539039358,
+            "counts_above_m": {
+              "0.05": 7329,
+              "0.1": 2565,
+              "0.25": 366,
+              "0.5": 89,
+              "1.0": 36
+            }
+          }
+        }
+      },
+      "geometry_events": {
+        "full": {
+          "no_road": {
+            "events": 4173,
+            "applied": 0,
+            "map_step": {
+              "count": 0
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 0
+            },
+            "line_projection_change": {
+              "count": 0
+            }
+          },
+          "reacquisition": {
+            "events": 190,
+            "applied": 131,
+            "map_step": {
+              "count": 131,
+              "rms_m": 0.45100386894059397,
+              "median_m": 0.15432538,
+              "p95_m": 0.6873238,
+              "p99_m": 1.9942197,
+              "p999_m": 2.8656178,
+              "max_m": 2.8656178,
+              "counts_above_m": {
+                "0.05": 101,
+                "0.1": 84,
+                "0.25": 43,
+                "0.5": 12,
+                "1.0": 6
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 131,
+              "rms_m": 0.4517123231336891,
+              "median_m": 0.15060329879337636,
+              "p95_m": 0.6928406129007407,
+              "p99_m": 1.9950726677429365,
+              "p999_m": 2.8684482422059796,
+              "max_m": 2.8684482422059796,
+              "counts_above_m": {
+                "0.05": 102,
+                "0.1": 84,
+                "0.25": 43,
+                "0.5": 12,
+                "1.0": 6
+              }
+            },
+            "line_projection_change": {
+              "count": 0
+            }
+          },
+          "same_leg": {
+            "events": 15543,
+            "applied": 11173,
+            "map_step": {
+              "count": 11173,
+              "rms_m": 0.10001395573798134,
+              "median_m": 0.036474377,
+              "p95_m": 0.15741819,
+              "p99_m": 0.28561068,
+              "p999_m": 0.90384144,
+              "max_m": 4.051129,
+              "counts_above_m": {
+                "0.05": 4674,
+                "0.1": 1360,
+                "0.25": 163,
+                "0.5": 32,
+                "1.0": 9
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 11173,
+              "rms_m": 0.10759778362455683,
+              "median_m": 0.03913409964936869,
+              "p95_m": 0.16053842111583097,
+              "p99_m": 0.28930607319046725,
+              "p999_m": 0.9232558845121888,
+              "max_m": 4.044117303066762,
+              "counts_above_m": {
+                "0.05": 4750,
+                "0.1": 1396,
+                "0.25": 172,
+                "0.5": 33,
+                "1.0": 10
+              }
+            },
+            "line_projection_change": {
+              "count": 11173,
+              "rms_m": 0.0,
+              "median_m": 0.0,
+              "p95_m": 0.0,
+              "p99_m": 0.0,
+              "p999_m": 0.0,
+              "max_m": 0.0,
+              "counts_above_m": {
+                "0.05": 0,
+                "0.1": 0,
+                "0.25": 0,
+                "0.5": 0,
+                "1.0": 0
+              }
+            }
+          },
+          "new_leg_same_way": {
+            "events": 198,
+            "applied": 57,
+            "map_step": {
+              "count": 57,
+              "rms_m": 0.1116069095896615,
+              "median_m": 0.053142264,
+              "p95_m": 0.24497253,
+              "p99_m": 0.32454172,
+              "p999_m": 0.40186515,
+              "max_m": 0.40186515,
+              "counts_above_m": {
+                "0.05": 30,
+                "0.1": 12,
+                "0.25": 3,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 57,
+              "rms_m": 0.11184905413915841,
+              "median_m": 0.04973493677521314,
+              "p95_m": 0.24468061391173881,
+              "p99_m": 0.32329995816032187,
+              "p999_m": 0.4056878944225985,
+              "max_m": 0.4056878944225985,
+              "counts_above_m": {
+                "0.05": 28,
+                "0.1": 12,
+                "0.25": 3,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "line_projection_change": {
+              "count": 57,
+              "rms_m": 0.6231438586723511,
+              "median_m": 0.046290633574052026,
+              "p95_m": 0.6269895715796164,
+              "p99_m": 1.908009816065818,
+              "p999_m": 3.9251478150474743,
+              "max_m": 3.9251478150474743,
+              "counts_above_m": {
+                "0.05": 28,
+                "0.1": 22,
+                "0.25": 15,
+                "0.5": 6,
+                "1.0": 2
+              }
+            }
+          },
+          "way_change": {
+            "events": 66,
+            "applied": 23,
+            "map_step": {
+              "count": 23,
+              "rms_m": 0.12670538237900758,
+              "median_m": 0.07565906,
+              "p95_m": 0.14997707,
+              "p99_m": 0.47187582,
+              "p999_m": 0.47187582,
+              "max_m": 0.47187582,
+              "counts_above_m": {
+                "0.05": 14,
+                "0.1": 7,
+                "0.25": 1,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 23,
+              "rms_m": 0.1260423290923448,
+              "median_m": 0.07102880263157624,
+              "p95_m": 0.14487348451037466,
+              "p99_m": 0.4716989814680767,
+              "p999_m": 0.4716989814680767,
+              "max_m": 0.4716989814680767,
+              "counts_above_m": {
+                "0.05": 14,
+                "0.1": 7,
+                "0.25": 1,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "line_projection_change": {
+              "count": 23,
+              "rms_m": 2.8650351759937336,
+              "median_m": 0.028731486842540215,
+              "p95_m": 6.066028870722521,
+              "p99_m": 11.741833261631054,
+              "p999_m": 11.741833261631054,
+              "max_m": 11.741833261631054,
+              "counts_above_m": {
+                "0.05": 10,
+                "0.1": 9,
+                "0.25": 9,
+                "0.5": 7,
+                "1.0": 5
+              }
+            }
+          },
+          "all_applied": {
+            "events": 11384,
+            "applied": 11384,
+            "map_step": {
+              "count": 11384,
+              "rms_m": 0.11069258325890761,
+              "median_m": 0.0373845495,
+              "p95_m": 0.16596316,
+              "p99_m": 0.31229338,
+              "p999_m": 1.201779,
+              "max_m": 4.051129,
+              "counts_above_m": {
+                "0.05": 4819,
+                "0.1": 1463,
+                "0.25": 210,
+                "0.5": 44,
+                "1.0": 15
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 11384,
+              "rms_m": 0.11749658934616065,
+              "median_m": 0.03967594505490744,
+              "p95_m": 0.16958604902806432,
+              "p99_m": 0.3153810692114875,
+              "p999_m": 1.2234807832822383,
+              "max_m": 4.044117303066762,
+              "counts_above_m": {
+                "0.05": 4894,
+                "0.1": 1499,
+                "0.25": 219,
+                "0.5": 45,
+                "1.0": 16
+              }
+            },
+            "line_projection_change": {
+              "count": 11253,
+              "rms_m": 0.13690910200284967,
+              "median_m": 0.0,
+              "p95_m": 0.0,
+              "p99_m": 0.0,
+              "p999_m": 0.5147400486604174,
+              "max_m": 11.741833261631054,
+              "counts_above_m": {
+                "0.05": 38,
+                "0.1": 31,
+                "0.25": 24,
+                "0.5": 13,
+                "1.0": 7
+              }
+            }
+          }
+        },
+        "after_540": {
+          "same_leg": {
+            "events": 11764,
+            "applied": 11173,
+            "map_step": {
+              "count": 11173,
+              "rms_m": 0.10001395573798134,
+              "median_m": 0.036474377,
+              "p95_m": 0.15741819,
+              "p99_m": 0.28561068,
+              "p999_m": 0.90384144,
+              "max_m": 4.051129,
+              "counts_above_m": {
+                "0.05": 4674,
+                "0.1": 1360,
+                "0.25": 163,
+                "0.5": 32,
+                "1.0": 9
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 11173,
+              "rms_m": 0.10759778362455683,
+              "median_m": 0.03913409964936869,
+              "p95_m": 0.16053842111583097,
+              "p99_m": 0.28930607319046725,
+              "p999_m": 0.9232558845121888,
+              "max_m": 4.044117303066762,
+              "counts_above_m": {
+                "0.05": 4750,
+                "0.1": 1396,
+                "0.25": 172,
+                "0.5": 33,
+                "1.0": 10
+              }
+            },
+            "line_projection_change": {
+              "count": 11173,
+              "rms_m": 0.0,
+              "median_m": 0.0,
+              "p95_m": 0.0,
+              "p99_m": 0.0,
+              "p999_m": 0.0,
+              "max_m": 0.0,
+              "counts_above_m": {
+                "0.05": 0,
+                "0.1": 0,
+                "0.25": 0,
+                "0.5": 0,
+                "1.0": 0
+              }
+            }
+          },
+          "all_applied": {
+            "events": 11384,
+            "applied": 11384,
+            "map_step": {
+              "count": 11384,
+              "rms_m": 0.11069258325890761,
+              "median_m": 0.0373845495,
+              "p95_m": 0.16596316,
+              "p99_m": 0.31229338,
+              "p999_m": 1.201779,
+              "max_m": 4.051129,
+              "counts_above_m": {
+                "0.05": 4819,
+                "0.1": 1463,
+                "0.25": 210,
+                "0.5": 44,
+                "1.0": 15
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 11384,
+              "rms_m": 0.11749658934616065,
+              "median_m": 0.03967594505490744,
+              "p95_m": 0.16958604902806432,
+              "p99_m": 0.3153810692114875,
+              "p999_m": 1.2234807832822383,
+              "max_m": 4.044117303066762,
+              "counts_above_m": {
+                "0.05": 4894,
+                "0.1": 1499,
+                "0.25": 219,
+                "0.5": 45,
+                "1.0": 16
+              }
+            },
+            "line_projection_change": {
+              "count": 11253,
+              "rms_m": 0.13690910200284967,
+              "median_m": 0.0,
+              "p95_m": 0.0,
+              "p99_m": 0.0,
+              "p999_m": 0.5147400486604174,
+              "max_m": 11.741833261631054,
+              "counts_above_m": {
+                "0.05": 38,
+                "0.1": 31,
+                "0.25": 24,
+                "0.5": 13,
+                "1.0": 7
+              }
+            }
+          },
+          "no_road": {
+            "events": 3896,
+            "applied": 0,
+            "map_step": {
+              "count": 0
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 0
+            },
+            "line_projection_change": {
+              "count": 0
+            }
+          },
+          "reacquisition": {
+            "events": 149,
+            "applied": 131,
+            "map_step": {
+              "count": 131,
+              "rms_m": 0.45100386894059397,
+              "median_m": 0.15432538,
+              "p95_m": 0.6873238,
+              "p99_m": 1.9942197,
+              "p999_m": 2.8656178,
+              "max_m": 2.8656178,
+              "counts_above_m": {
+                "0.05": 101,
+                "0.1": 84,
+                "0.25": 43,
+                "0.5": 12,
+                "1.0": 6
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 131,
+              "rms_m": 0.4517123231336891,
+              "median_m": 0.15060329879337636,
+              "p95_m": 0.6928406129007407,
+              "p99_m": 1.9950726677429365,
+              "p999_m": 2.8684482422059796,
+              "max_m": 2.8684482422059796,
+              "counts_above_m": {
+                "0.05": 102,
+                "0.1": 84,
+                "0.25": 43,
+                "0.5": 12,
+                "1.0": 6
+              }
+            },
+            "line_projection_change": {
+              "count": 0
+            }
+          },
+          "new_leg_same_way": {
+            "events": 157,
+            "applied": 57,
+            "map_step": {
+              "count": 57,
+              "rms_m": 0.1116069095896615,
+              "median_m": 0.053142264,
+              "p95_m": 0.24497253,
+              "p99_m": 0.32454172,
+              "p999_m": 0.40186515,
+              "max_m": 0.40186515,
+              "counts_above_m": {
+                "0.05": 30,
+                "0.1": 12,
+                "0.25": 3,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 57,
+              "rms_m": 0.11184905413915841,
+              "median_m": 0.04973493677521314,
+              "p95_m": 0.24468061391173881,
+              "p99_m": 0.32329995816032187,
+              "p999_m": 0.4056878944225985,
+              "max_m": 0.4056878944225985,
+              "counts_above_m": {
+                "0.05": 28,
+                "0.1": 12,
+                "0.25": 3,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "line_projection_change": {
+              "count": 57,
+              "rms_m": 0.6231438586723511,
+              "median_m": 0.046290633574052026,
+              "p95_m": 0.6269895715796164,
+              "p99_m": 1.908009816065818,
+              "p999_m": 3.9251478150474743,
+              "max_m": 3.9251478150474743,
+              "counts_above_m": {
+                "0.05": 28,
+                "0.1": 22,
+                "0.25": 15,
+                "0.5": 6,
+                "1.0": 2
+              }
+            }
+          },
+          "way_change": {
+            "events": 40,
+            "applied": 23,
+            "map_step": {
+              "count": 23,
+              "rms_m": 0.12670538237900758,
+              "median_m": 0.07565906,
+              "p95_m": 0.14997707,
+              "p99_m": 0.47187582,
+              "p999_m": 0.47187582,
+              "max_m": 0.47187582,
+              "counts_above_m": {
+                "0.05": 14,
+                "0.1": 7,
+                "0.25": 1,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "paired_excess_impulse_when_applied": {
+              "count": 23,
+              "rms_m": 0.1260423290923448,
+              "median_m": 0.07102880263157624,
+              "p95_m": 0.14487348451037466,
+              "p99_m": 0.4716989814680767,
+              "p999_m": 0.4716989814680767,
+              "max_m": 0.4716989814680767,
+              "counts_above_m": {
+                "0.05": 14,
+                "0.1": 7,
+                "0.25": 1,
+                "0.5": 0,
+                "1.0": 0
+              }
+            },
+            "line_projection_change": {
+              "count": 23,
+              "rms_m": 2.8650351759937336,
+              "median_m": 0.028731486842540215,
+              "p95_m": 6.066028870722521,
+              "p99_m": 11.741833261631054,
+              "p999_m": 11.741833261631054,
+              "max_m": 11.741833261631054,
+              "counts_above_m": {
+                "0.05": 10,
+                "0.1": 9,
+                "0.25": 9,
+                "0.5": 7,
+                "1.0": 5
+              }
+            }
+          }
+        }
+      },
+      "largest_map_steps": [
+        {
+          "epoch_s": 1252.1854931141138,
+          "published_at_s": 1252.2859895248414,
+          "geometry_event": "same_leg",
+          "edge_id": "74269392:0:8:1",
+          "road_name": null,
+          "previous_edge_id": "74269392:0:8:1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 4.051129,
+          "baseline_impulse_m": 0.04130653602123016,
+          "aided_impulse_m": 4.011564196486145,
+          "paired_excess_impulse_m": 4.044117303066762
+        },
+        {
+          "epoch_s": 1429.561658084035,
+          "published_at_s": 1429.6621544947625,
+          "geometry_event": "same_leg",
+          "edge_id": "74269392:0:8:-1",
+          "road_name": null,
+          "previous_edge_id": "74269392:0:8:-1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 3.0544457,
+          "baseline_impulse_m": 0.000945937741467106,
+          "aided_impulse_m": 3.137091974764457,
+          "paired_excess_impulse_m": 3.1379625086818304
+        },
+        {
+          "epoch_s": 1509.355808217764,
+          "published_at_s": 1509.4563046286107,
+          "geometry_event": "reacquisition",
+          "edge_id": "74269392:0:8:1",
+          "road_name": null,
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 2.8656178,
+          "baseline_impulse_m": 0.0060517037788006415,
+          "aided_impulse_m": 2.8741590249214126,
+          "paired_excess_impulse_m": 2.8684482422059796
+        },
+        {
+          "epoch_s": 1307.860504668355,
+          "published_at_s": 1307.9610010790825,
+          "geometry_event": "reacquisition",
+          "edge_id": "34617157:0:1:-1",
+          "road_name": null,
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 1.9942197,
+          "baseline_impulse_m": 0.003841136301358139,
+          "aided_impulse_m": 1.9926521653147542,
+          "paired_excess_impulse_m": 1.9950726677429365
+        },
+        {
+          "epoch_s": 1522.4203416150808,
+          "published_at_s": 1522.5208380258084,
+          "geometry_event": "same_leg",
+          "edge_id": "187046744:2:8:1",
+          "road_name": "Cornwall Road",
+          "previous_edge_id": "187046744:2:8:1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 1.8601474,
+          "baseline_impulse_m": 0.00862300492306375,
+          "aided_impulse_m": 1.8432883307675136,
+          "paired_excess_impulse_m": 1.8516674940657247
+        },
+        {
+          "epoch_s": 1430.9686078344585,
+          "published_at_s": 1431.0691042451858,
+          "geometry_event": "same_leg",
+          "edge_id": "74269392:0:8:-1",
+          "road_name": null,
+          "previous_edge_id": "74269392:0:8:-1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 1.6150688,
+          "baseline_impulse_m": 0.011063721178301678,
+          "aided_impulse_m": 1.640767596507476,
+          "paired_excess_impulse_m": 1.651823763384807
+        },
+        {
+          "epoch_s": 1091.9942143820524,
+          "published_at_s": 1092.09471079278,
+          "geometry_event": "same_leg",
+          "edge_id": "187046744:0:2:1",
+          "road_name": "Cornwall Road",
+          "previous_edge_id": "187046744:0:2:1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 1.5787146,
+          "baseline_impulse_m": 0.003350306484458711,
+          "aided_impulse_m": 1.5599935978621315,
+          "paired_excess_impulse_m": 1.5620722862547545
+        },
+        {
+          "epoch_s": 1110.8875396026374,
+          "published_at_s": 1110.9880360133648,
+          "geometry_event": "reacquisition",
+          "edge_id": "74269392:0:8:-1",
+          "road_name": null,
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 1.561933,
+          "baseline_impulse_m": 0.0035256333115804735,
+          "aided_impulse_m": 1.572290062291493,
+          "paired_excess_impulse_m": 1.5687662292656228
+        },
+        {
+          "epoch_s": 1307.9610010790825,
+          "published_at_s": 1308.0614974899293,
+          "geometry_event": "same_leg",
+          "edge_id": "34617157:0:1:-1",
+          "road_name": null,
+          "previous_edge_id": "34617157:0:1:-1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 1.4441584,
+          "baseline_impulse_m": 0.00444169959486314,
+          "aided_impulse_m": 1.4427122159989128,
+          "paired_excess_impulse_m": 1.4456095602854944
+        },
+        {
+          "epoch_s": 1417.8035780265332,
+          "published_at_s": 1417.9040744372608,
+          "geometry_event": "reacquisition",
+          "edge_id": "43930099:0:3:1",
+          "road_name": "Cornwall Road",
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 1.4153206,
+          "baseline_impulse_m": 0.007363028569866318,
+          "aided_impulse_m": 1.4165753937634877,
+          "paired_excess_impulse_m": 1.4219402808597563
+        }
+      ],
+      "largest_paired_excess_at_map_updates": [
+        {
+          "epoch_s": 1252.1854931141138,
+          "published_at_s": 1252.2859895248414,
+          "geometry_event": "same_leg",
+          "edge_id": "74269392:0:8:1",
+          "road_name": null,
+          "previous_edge_id": "74269392:0:8:1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 4.051129,
+          "baseline_impulse_m": 0.04130653602123016,
+          "aided_impulse_m": 4.011564196486145,
+          "paired_excess_impulse_m": 4.044117303066762
+        },
+        {
+          "epoch_s": 684.9837508531809,
+          "published_at_s": 685.0842472639084,
+          "geometry_event": "same_leg",
+          "edge_id": "1268329144:0:2:-1",
+          "road_name": "Trafalgar Road",
+          "previous_edge_id": "1268329144:0:2:-1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 0.11282921,
+          "baseline_impulse_m": 0.006899681000162216,
+          "aided_impulse_m": 3.7912301072734134,
+          "paired_excess_impulse_m": 3.788035598504578
+        },
+        {
+          "epoch_s": 1429.561658084035,
+          "published_at_s": 1429.6621544947625,
+          "geometry_event": "same_leg",
+          "edge_id": "74269392:0:8:-1",
+          "road_name": null,
+          "previous_edge_id": "74269392:0:8:-1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 3.0544457,
+          "baseline_impulse_m": 0.000945937741467106,
+          "aided_impulse_m": 3.137091974764457,
+          "paired_excess_impulse_m": 3.1379625086818304
+        },
+        {
+          "epoch_s": 1509.355808217764,
+          "published_at_s": 1509.4563046286107,
+          "geometry_event": "reacquisition",
+          "edge_id": "74269392:0:8:1",
+          "road_name": null,
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 2.8656178,
+          "baseline_impulse_m": 0.0060517037788006415,
+          "aided_impulse_m": 2.8741590249214126,
+          "paired_excess_impulse_m": 2.8684482422059796
+        },
+        {
+          "epoch_s": 1307.860504668355,
+          "published_at_s": 1307.9610010790825,
+          "geometry_event": "reacquisition",
+          "edge_id": "34617157:0:1:-1",
+          "road_name": null,
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 1.9942197,
+          "baseline_impulse_m": 0.003841136301358139,
+          "aided_impulse_m": 1.9926521653147542,
+          "paired_excess_impulse_m": 1.9950726677429365
+        },
+        {
+          "epoch_s": 1522.4203416150808,
+          "published_at_s": 1522.5208380258084,
+          "geometry_event": "same_leg",
+          "edge_id": "187046744:2:8:1",
+          "road_name": "Cornwall Road",
+          "previous_edge_id": "187046744:2:8:1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 1.8601474,
+          "baseline_impulse_m": 0.00862300492306375,
+          "aided_impulse_m": 1.8432883307675136,
+          "paired_excess_impulse_m": 1.8516674940657247
+        },
+        {
+          "epoch_s": 1430.9686078344585,
+          "published_at_s": 1431.0691042451858,
+          "geometry_event": "same_leg",
+          "edge_id": "74269392:0:8:-1",
+          "road_name": null,
+          "previous_edge_id": "74269392:0:8:-1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 1.6150688,
+          "baseline_impulse_m": 0.011063721178301678,
+          "aided_impulse_m": 1.640767596507476,
+          "paired_excess_impulse_m": 1.651823763384807
+        },
+        {
+          "epoch_s": 1110.8875396026374,
+          "published_at_s": 1110.9880360133648,
+          "geometry_event": "reacquisition",
+          "edge_id": "74269392:0:8:-1",
+          "road_name": null,
+          "previous_edge_id": null,
+          "line_projection_change_m": null,
+          "normal_angle_change_deg": null,
+          "update_status": "Applied",
+          "map_step_m": 1.561933,
+          "baseline_impulse_m": 0.0035256333115804735,
+          "aided_impulse_m": 1.572290062291493,
+          "paired_excess_impulse_m": 1.5687662292656228
+        },
+        {
+          "epoch_s": 1091.9942143820524,
+          "published_at_s": 1092.09471079278,
+          "geometry_event": "same_leg",
+          "edge_id": "187046744:0:2:1",
+          "road_name": "Cornwall Road",
+          "previous_edge_id": "187046744:0:2:1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 1.5787146,
+          "baseline_impulse_m": 0.003350306484458711,
+          "aided_impulse_m": 1.5599935978621315,
+          "paired_excess_impulse_m": 1.5620722862547545
+        },
+        {
+          "epoch_s": 1307.9610010790825,
+          "published_at_s": 1308.0614974899293,
+          "geometry_event": "same_leg",
+          "edge_id": "34617157:0:1:-1",
+          "road_name": null,
+          "previous_edge_id": "34617157:0:1:-1",
+          "line_projection_change_m": 0.0,
+          "normal_angle_change_deg": 0.0,
+          "update_status": "Applied",
+          "map_step_m": 1.4441584,
+          "baseline_impulse_m": 0.00444169959486314,
+          "aided_impulse_m": 1.4427122159989128,
+          "paired_excess_impulse_m": 1.4456095602854944
+        }
+      ],
+      "map_step_all": {
+        "count": 11384,
+        "rms_m": 0.11069258325890761,
+        "median_m": 0.0373845495,
+        "p95_m": 0.16596316,
+        "p99_m": 0.31229338,
+        "p999_m": 1.201779,
+        "max_m": 4.051129,
+        "counts_above_m": {
+          "0.05": 4819,
+          "0.1": 1463,
+          "0.25": 210,
+          "0.5": 44,
+          "1.0": 15
+        }
+      },
+      "map_step_after_540": {
+        "count": 11384,
+        "rms_m": 0.11069258325890761,
+        "median_m": 0.0373845495,
+        "p95_m": 0.16596316,
+        "p99_m": 0.31229338,
+        "p999_m": 1.201779,
+        "max_m": 4.051129,
+        "counts_above_m": {
+          "0.05": 4819,
+          "0.1": 1463,
+          "0.25": 210,
+          "0.5": 44,
+          "1.0": 15
+        }
+      }
+    }
+  },
+  "nhc-events.json.gz_sha256": "a47fa5f602156afa6098e77a580d2363e01734a56d3d3533a2e091fabc0aee34",
+  "timeline.json.gz_sha256": "b6ebef5502d75ffdc4590a9c7ecd1f533660c7a32fcfe8d6b388f84e02be2cd2"
+}

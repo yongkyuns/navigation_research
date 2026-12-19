@@ -1,0 +1,29 @@
+{
+  "files_sha256": {
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/fusion/joint-map-lane.patch": "f73ac97ee7e6f246b9b917515067b3f8649b3c101f59d02988eb4a546a42586d",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/fusion/run.py": "291a59ceff194451b66a79ac9ec717cd9466469adccbc8f73049d96ee2ab3f15",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/fusion/analyze_tracks.py": "570c934d0a6c5d67370e13ca17908c573720b21b9535aba8f6b63f712339f478",
+    "integration/current_fusion/benchmark/barefoot/fusion/road-barefoot.patch": "834003af5a652f2609f73987c5d9865ebc4efa7e359d7d578b8e26b705e9ce81",
+    "integration/current_fusion/benchmark/barefoot/fusion/map_view/egui-comparison.patch": "38d76a85d3616fe1d7babd07a0214e5bddfc62073a34717a3c1fa53c79fe7e65",
+    "integration/current_fusion/benchmark/barefoot/fusion/BarefootFusion.java": "17acb66b5795292613c17368e602a940980c156ed6401e38a921f1dba8f6f9a2",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/full_state/evidence/manifest.json": "9408f0b075f7830b177cd96be28c77c6c0ddf62eed5e3e8536b77df7179f4e2a",
+    "integration/current_fusion/benchmark/barefoot/fusion/map_residuals/evidence/manifest.json": "8f5bb5e77615745182cabea5f09a384d04df76af2c4daf0c50c362ccd263c3ed",
+    "integration/current_fusion/maps/road-graph.json": "6649127497c3e2ab6b7d4f694e60edd43d13ed341cdcc94a773e46aea7be318e",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/fusion/evidence/summary.json": "950ca82d8f8383d2a1b2b1ff707b74ab862a2f25671dcdc6afecbef1d74c9284",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/fusion/evidence/comparison.json.gz": "8746b4f0b1a04b4b5f297261d5a878e3caeefacaa672e2d9286dbebbdac7656f",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/fusion/evidence/track-comparison.json": "ab0f4a442929a383282761d9fa0e0eb6082248362365cb2c1c0a0c5a1514d7ca",
+    "integration/current_fusion/benchmark/barefoot/fusion/joint_model/fusion/evidence/tests.log": "0f12e89e05d528fed4e68c3658c30e85d129543caa80cc01482f931952968943"
+  },
+  "visualizer_sha256": "12b7fa706b30697ab26f0f3207c2260fbb46d919fee8e211ff60bbbb7d863bc2",
+  "uncompressed_comparison_sha256": "35cb2cfd3d0febee692f797132133d9ca6d0063dd9c115049570ab406078df53",
+  "barefoot_jar_sha256": "793d9cf580b7f22d607f6a7da2c3137d0a374784e0088a32652b24c2791fd842",
+  "validation": {
+    "full_runs": 9,
+    "paired_epochs": 1160158,
+    "applied_factors": 64511,
+    "independent_baselines_match": true,
+    "tests_passed": 92,
+    "tests_ignored": 1,
+    "egui_basemap_and_outage_zoom_verified": true
+  }
+}

@@ -1,0 +1,45 @@
+   Compiling proc-macro2 v1.0.106
+   Compiling autocfg v1.5.0
+   Compiling unicode-ident v1.0.24
+   Compiling syn v1.0.109
+   Compiling stride v0.3.0
+   Compiling num-traits v0.2.19
+   Compiling quote v1.0.40
+   Compiling approx v0.5.1
+   Compiling vectrix-macro v0.3.0
+   Compiling stack-algebra v0.4.0 (https://github.com/yongkyuns/stack-algebra?rev=1b56af6c405ebca63554683be78f2456662e61bf#1b56af6c)
+   Compiling sensor_fusion v0.1.0 (/private/tmp/navigation-schmidt-centerline/checkout/sensor_fusion)
+    Finished `release` profile [optimized] target(s) in 4.08s
+     Running unittests src/lib.rs (/tmp/navigation-schmidt-centerline/target/release/deps/sensor_fusion-f966c0eccf83959a)
+
+running 10 tests
+test research_road::tests::finite_support_requires_a_valid_orthogonal_map_tangent ... ok
+test research_road::tests::continuous_lateral_position_does_not_correct_correlated_states ... ok
+test research_road::tests::continuous_exact_centerline_reuses_geometry_and_corrects_large_offset ... ok
+test research_road::tests::finite_support_uses_sensor_conditioned_mean_and_withholds_endpoint_crossing ... ok
+test research_road::tests::continuous_schmidt_centerline_reuses_cell_and_retains_shared_uncertainty ... ok
+test research_road::tests::zero_width_outlier_is_rejected_without_state_change ... ok
+test research_road::tests::corridor_matches_augmented_joseph_with_considered_calibration ... ok
+test research_road::tests::indefinite_joint_prior_and_reused_cells_are_rejected_without_mutation ... ok
+test research_road::tests::interval_quadrature_matches_independent_integration ... ok
+test research_road::tests::shared_map_uncertainty_is_not_reintroduced_as_independent_noise ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 53 filtered out; finished in 0.00s
+
+   Compiling sensor_fusion v0.1.0 (/private/tmp/navigation-schmidt-centerline/checkout/sensor_fusion)
+    Finished `release` profile [optimized] target(s) in 1.24s
+     Running tests/road_corridor.rs (/tmp/navigation-schmidt-centerline/target/release/deps/road_corridor-a810fc2b65e0197d)
+
+running 9 tests
+test pending_cross_block_uses_the_materialized_batch_transition ... ok
+test finite_support_rejection_and_failed_aperture_preserve_map_history_and_pending_covariance ... ok
+test gnss_delay_retry_commits_map_cross_covariance_and_cell_once ... ok
+test nhc_synchronized_lateral_requires_accepted_rear_axle_block ... ok
+test gnss_synchronized_lateral_requires_accepted_position_block ... ok
+test callback_reports_every_actual_aperture_and_eof_without_changing_baseline ... ok
+test schmidt_corridor_at_nhc_preserves_map_uncertainty_and_cell_history ... ok
+test repeated_queries_do_not_change_information_or_reset_pending_cross_covariance ... ok
+test absent_or_withheld_map_keeps_exact_original_covariance_cadence ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

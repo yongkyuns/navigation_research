@@ -1,0 +1,620 @@
+diff --git a/tools/src/bin/visualizer.rs b/tools/src/bin/visualizer.rs
+index 917304f..1004c68 100644
+--- a/tools/src/bin/visualizer.rs
++++ b/tools/src/bin/visualizer.rs
+@@ -52,6 +52,9 @@ struct Args {
+     /// Open the retained three-arm outage comparison in the egui map.
+     #[arg(long, value_name = "JSON", conflicts_with_all = ["generic_replay_dir", "logfile", "synthetic_motion_def", "profile_only"])]
+     outage_comparison: Option<PathBuf>,
++    /// Open retained observe-only trajectory-to-road registration diagnostics.
++    #[arg(long, value_name = "JSON", conflicts_with_all = ["generic_replay_dir", "logfile", "synthetic_motion_def", "profile_only", "outage_comparison"])]
++    profile_registration: Option<PathBuf>,
+     #[arg(long, alias = "synthetic-scenario")]
+     synthetic_motion_def: Option<PathBuf>,
+     #[arg(long, value_enum, default_value_t = SyntheticNoiseArg::Truth)]
+@@ -145,6 +148,9 @@ impl From<SyntheticNoiseArg> for SyntheticNoiseMode {
+ #[cfg(not(target_arch = "wasm32"))]
+ fn main() -> Result<()> {
+     let args = Args::parse();
++    if let Some(path) = &args.profile_registration {
++        return fusion_tools::visualizer::ui::profile_registration::run(path);
++    }
+     if let Some(path) = &args.outage_comparison {
+         return fusion_tools::visualizer::ui::outage_comparison::run(path);
+     }
+@@ -152,6 +158,10 @@ fn main() -> Result<()> {
+         && let Ok(exe) = std::env::current_exe()
+         && let Some(contents) = exe.parent().and_then(std::path::Path::parent)
+     {
++        let registration = contents.join("Resources/registration.json");
++        if registration.is_file() {
++            return fusion_tools::visualizer::ui::profile_registration::run(&registration);
++        }
+         let bundled = contents.join("Resources/comparison.json");
+         if bundled.is_file() {
+             return fusion_tools::visualizer::ui::outage_comparison::run(&bundled);
+diff --git a/tools/src/visualizer/ui.rs b/tools/src/visualizer/ui.rs
+index 53e9c1e..0de8d0d 100644
+--- a/tools/src/visualizer/ui.rs
++++ b/tools/src/visualizer/ui.rs
+@@ -17,6 +17,8 @@ mod maps;
+ mod orthogonal;
+ #[cfg(not(target_arch = "wasm32"))]
+ pub mod outage_comparison;
++#[cfg(not(target_arch = "wasm32"))]
++pub mod profile_registration;
+ mod pages;
+ mod plots;
+ mod preferences;
+diff --git a/tools/src/visualizer/ui/colors.rs b/tools/src/visualizer/ui/colors.rs
+index 8b39c63..e0f2469 100644
+--- a/tools/src/visualizer/ui/colors.rs
++++ b/tools/src/visualizer/ui/colors.rs
+@@ -69,6 +69,12 @@ pub(super) fn series_source(name: &str) -> Option<SeriesColor> {
+         Some(SeriesColor::Outage)
+     } else if name.starts_with("Navigation") || name.starts_with("navigation") {
+         Some(SeriesColor::Navigation)
++    } else if name.starts_with("Segment target") {
++        Some(SeriesColor::Barefoot)
++    } else if name.starts_with("Profile lateral target") {
++        Some(SeriesColor::RoadAided)
++    } else if name.starts_with("Profile 2D target") {
++        Some(SeriesColor::Gnss)
+     } else if name.starts_with("Barefoot") {
+         Some(SeriesColor::Barefoot)
+     } else if name.starts_with("Road-aided") {
+diff --git a/tools/src/visualizer/ui/maps.rs b/tools/src/visualizer/ui/maps.rs
+index 178ea47..f38c035 100644
+--- a/tools/src/visualizer/ui/maps.rs
++++ b/tools/src/visualizer/ui/maps.rs
+@@ -1034,6 +1034,9 @@ fn draw_map_source_legend(
+     let traces = &overlay.traces;
+     let color_scale = overlay.map_color.as_ref().map(|series| series.scale);
+     let palette = overlay.palette;
++    let registration = traces
++        .iter()
++        .any(|trace| trace.name.starts_with("Profile") || trace.name.starts_with("Segment target"));
+     let reference_label = if traces
+         .iter()
+         .any(|trace| trace.name.starts_with("Synthetic truth"))
+@@ -1053,14 +1056,30 @@ fn draw_map_source_legend(
+         ),
+         (
+             SeriesColor::RoadAided,
+-            if overlay.comparison_roads.is_some() {
++            if registration {
++                "Profile lateral target"
++            } else if overlay.comparison_roads.is_some() {
+                 "Native aided"
+             } else {
+                 "Road-aided"
+             },
+         ),
+-        (SeriesColor::Barefoot, "Barefoot aided"),
+-        (SeriesColor::Gnss, "Input GNSS"),
++        (
++            SeriesColor::Barefoot,
++            if registration {
++                "Segment target"
++            } else {
++                "Barefoot aided"
++            },
++        ),
++        (
++            SeriesColor::Gnss,
++            if registration {
++                "Profile 2D target"
++            } else {
++                "Input GNSS"
++            },
++        ),
+         (SeriesColor::Reference, reference_label),
+         (SeriesColor::Outage, "GNSS outage"),
+     ];
+diff --git a/tools/src/visualizer/ui/profile_registration.rs b/tools/src/visualizer/ui/profile_registration.rs
+new file mode 100644
+index 0000000..e7983eb
+--- /dev/null
++++ b/tools/src/visualizer/ui/profile_registration.rs
+@@ -0,0 +1,501 @@
++//! Observe-only trajectory-to-road registration diagnostic on the existing map.
++use anyhow::{Result, ensure};
++use eframe::egui;
++use egui_plot::{Plot, Points, VLine};
++use serde::Deserialize;
++use std::path::Path;
++use walkers::{HttpTiles, Map, MapMemory, Position, Tiles, lon_lat};
++
++use super::colors::{MapPalette, SeriesColor};
++use super::maps::{
++    BasemapTheme, TrackOverlay, draw_map_attribution, fitted_route_view, map_tiles_from_token,
++};
++use crate::visualizer::model::{MapCursorSample, Trace};
++use crate::visualizer::road_replay::RoadGeometry;
++use crate::visualizer::theme::{self, UiDensity, UiTheme};
++
++const NAMES: [&str; 4] = [
++    "Navigation baseline",
++    "Segment target",
++    "Profile lateral target",
++    "Profile 2D target",
++];
++const SOURCES: [SeriesColor; 4] = [
++    SeriesColor::Navigation,
++    SeriesColor::Barefoot,
++    SeriesColor::RoadAided,
++    SeriesColor::Gnss,
++];
++const METHODS: [&str; 4] = [
++    "segment",
++    "profile_lateral",
++    "profile_projected",
++    "profile_translation",
++];
++
++#[derive(Deserialize)]
++struct Input {
++    schema: String,
++    cases: Vec<Case>,
++}
++
++#[derive(Deserialize)]
++struct Case {
++    dataset: String,
++    mask: Option<[f64; 2]>,
++    samples: Vec<Sample>,
++    roads: Vec<RoadGeometry>,
++    metrics: serde_json::Value,
++    corners: Vec<Corner>,
++}
++impl Case {
++    fn label(&self) -> String {
++        let name = self.dataset.replace("-nominal", "");
++        if let Some(mask) = self.mask {
++            format!("{name} · {:.0}s mask", mask[1] - mask[0])
++        } else {
++            format!("{name} · full")
++        }
++    }
++}
++
++#[derive(Deserialize)]
++struct Sample {
++    epoch_s: f64,
++    published_s: f64,
++    baseline_lonlat: [f64; 2],
++    segment_lonlat: Option<[f64; 2]>,
++    profile_lateral_lonlat: Option<[f64; 2]>,
++    profile_translation_lonlat: Option<[f64; 2]>,
++    segment: Option<[f64; 2]>,
++    profile_lateral: Option<[f64; 2]>,
++    profile_projected: Option<[f64; 2]>,
++    profile_translation: Option<[f64; 2]>,
++    jumps: Option<Jumps>,
++    transition: Option<String>,
++    status: String,
++    full_rank_ratio: Option<f64>,
++    history_span_m: Option<f64>,
++    lookahead_used: bool,
++}
++impl Sample {
++    fn position(&self, index: usize) -> Option<[f64; 2]> {
++        match index {
++            0 => Some(self.baseline_lonlat),
++            1 => self.segment_lonlat,
++            2 => self.profile_lateral_lonlat,
++            _ => self.profile_translation_lonlat,
++        }
++    }
++    fn displacement(&self, index: usize) -> Option<[f64; 2]> {
++        [
++            self.segment,
++            self.profile_lateral,
++            self.profile_projected,
++            self.profile_translation,
++        ][index]
++    }
++}
++
++#[derive(Clone, Copy, Deserialize)]
++struct Jumps {
++    segment: Option<f64>,
++    profile_lateral: Option<f64>,
++    profile_projected: Option<f64>,
++    profile_translation: Option<f64>,
++}
++impl Jumps {
++    fn get(&self, index: usize) -> Option<f64> {
++        [
++            self.segment,
++            self.profile_lateral,
++            self.profile_projected,
++            self.profile_translation,
++        ][index]
++    }
++}
++
++#[derive(Deserialize)]
++struct Corner {
++    epoch_s: f64,
++    published_s: f64,
++    gap_s: f64,
++    adjacent: bool,
++    angle_deg: f64,
++    kind: String,
++    jumps: Jumps,
++}
++impl Corner {
++    fn severity(&self) -> f64 {
++        (0..4).filter_map(|i| self.jumps.get(i)).fold(0., f64::max)
++    }
++    fn label(&self) -> String {
++        format!(
++            "{:.1}s · {:.0}° · segment {:.2} m {}",
++            self.published_s,
++            self.angle_deg,
++            self.jumps.segment.unwrap_or(0.),
++            if self.kind == "Same segment estimate change" {
++                "· profile step"
++            } else if self.adjacent {
++                ""
++            } else {
++                "· re-entry"
++            }
++        )
++    }
++}
++
++#[derive(Clone, Copy, PartialEq, Eq, Hash)]
++enum Focus {
++    All,
++    Mask,
++    Corner(usize),
++}
++
++struct RegistrationApp {
++    cases: Vec<Case>,
++    selected: usize,
++    focus: Focus,
++    visible: [bool; 4],
++    plot_visible: [bool; 4],
++    cursor: f64,
++    plot_mode: usize,
++    show_metrics: bool,
++    show_plot: bool,
++    center: Position,
++    memory: MapMemory,
++    tiles: HttpTiles,
++    fit: bool,
++    traces: Vec<Trace>,
++}
++
++fn format_value(value: Option<f64>) -> String {
++    value.map_or("—".into(), |v| format!("{v:.2}"))
++}
++
++// Preserve extremes in full-drive plots while limiting redraw cost. A corner
++// or outage window retains its individual epoch samples.
++fn plot_envelope(points: Vec<[f64; 2]>) -> Vec<[f64; 2]> {
++    const MAX_POINTS: usize = 3000;
++    if points.len() <= MAX_POINTS {
++        return points;
++    }
++    let width = points.len().div_ceil(MAX_POINTS / 2);
++    let mut reduced = Vec::with_capacity(MAX_POINTS);
++    for chunk in points.chunks(width) {
++        let low = chunk.iter().min_by(|a, b| a[1].total_cmp(&b[1])).unwrap();
++        let high = chunk.iter().max_by(|a, b| a[1].total_cmp(&b[1])).unwrap();
++        if low[0] <= high[0] {
++            reduced.extend([*low, *high]);
++        } else {
++            reduced.extend([*high, *low]);
++        }
++    }
++    reduced
++}
++
++fn vector_text(value: Option<[f64; 2]>) -> String {
++    value.map_or("—".into(), |v| format!("{:+.2}, {:+.2}", v[0], v[1]))
++}
++
++impl RegistrationApp {
++    fn new(cases: Vec<Case>, tiles: HttpTiles) -> Self {
++        let selected = cases
++            .iter()
++            .position(|c| c.dataset.starts_with("covered-parking") && c.mask.is_none())
++            .unwrap_or(0);
++        let mut app = Self {
++            cases,
++            selected,
++            focus: Focus::All,
++            visible: [true, true, true, false],
++            plot_visible: [true, true, false, true],
++            cursor: 0.,
++            plot_mode: 0,
++            show_metrics: false,
++            show_plot: true,
++            center: lon_lat(0., 0.),
++            memory: MapMemory::default(),
++            tiles,
++            fit: true,
++            traces: Vec::new(),
++        };
++        app.select(selected);
++        app
++    }
++
++    fn select(&mut self, index: usize) {
++        self.selected = index;
++        self.focus = Focus::All;
++        self.cursor = self.cases[index]
++            .samples
++            .first()
++            .map(|s| s.published_s)
++            .unwrap_or(0.);
++        self.traces.clear();
++        let case = &self.cases[index];
++        for (i, name) in NAMES.iter().enumerate() {
++            let mut points = Vec::new();
++            let mut gap = true;
++            for sample in &case.samples {
++                if let Some(p) = sample.position(i) {
++                    points.push(p);
++                    gap = false;
++                } else if !gap {
++                    // Preserve missing map support even at the map renderer's
++                    // coarsest stride of eight samples.
++                    points.extend([[f64::NAN; 2]; 8]);
++                    gap = true;
++                }
++            }
++            self.traces.push(Trace {
++                name: (*name).into(),
++                points,
++            });
++        }
++        self.fit = true;
++    }
++
++    fn window(&self) -> Option<[f64; 2]> {
++        let case = &self.cases[self.selected];
++        match self.focus {
++            Focus::All => None,
++            Focus::Mask => case.mask,
++            Focus::Corner(i) => {
++                let c = &case.corners[i];
++                Some([c.epoch_s - c.gap_s.max(5.), c.epoch_s + 5.])
++            }
++        }
++    }
++}
++
++fn cursor_sample(rows: &[Sample], cursor: f64) -> Option<&Sample> {
++    let i = rows.partition_point(|s| s.published_s < cursor);
++    let a = i.checked_sub(1).and_then(|j| rows.get(j));
++    let b = rows.get(i);
++    match (a, b) {
++        (Some(x), Some(y)) => Some(
++            if (x.published_s - cursor).abs() < (y.published_s - cursor).abs() {
++                x
++            } else {
++                y
++            },
++        ),
++        (a, b) => a.or(b),
++    }
++}
++
++impl eframe::App for RegistrationApp {
++    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
++        egui::CentralPanel::default().show(ctx,|ui| {
++            ui.heading("Barefoot · trajectory-to-road displacement");
++            ui.horizontal_wrapped(|ui| {
++                let mut selected=self.selected;
++                egui::ComboBox::from_id_salt("profile_recording").selected_text(self.cases[selected].label())
++                    .show_ui(ui,|ui| {
++                        for (i,case) in self.cases.iter().enumerate(){ui.selectable_value(&mut selected,i,case.label());}
++                    });
++                if selected!=self.selected {self.select(selected);}
++                if ui.button("Fit full drive").clicked(){self.focus=Focus::All;self.fit=true;}
++                if self.cases[self.selected].mask.is_some()&&ui.button("Fit GNSS outage").clicked() {
++                    self.focus=Focus::Mask;self.fit=true;
++                }
++                let case=&self.cases[self.selected];
++                let mut focus=self.focus;
++                let caption=match focus{Focus::Corner(i)=>case.corners[i].label(),_=>"Inspect a corner / large step".into()};
++                egui::ComboBox::from_id_salt("profile_corners").selected_text(caption)
++                    .show_ui(ui,|ui| {
++                        for (i,event) in case.corners.iter().enumerate().filter(|(_,c)|c.angle_deg>=15.||c.kind!="Same directed way").take(40) {
++                            ui.selectable_value(&mut focus,Focus::Corner(i),event.label());
++                        }
++                    });
++                if focus!=self.focus {
++                    self.focus=focus;
++                    if let Focus::Corner(i)=focus {
++                        self.cursor=case.corners[i].published_s;
++                        self.plot_mode=3;
++                    }
++                    self.fit=true;
++                }
++                ui.toggle_value(&mut self.show_metrics,"Metrics");
++                ui.toggle_value(&mut self.show_plot,"Plots");
++            });
++            let case=&self.cases[self.selected];
++            let palette=MapPalette::new(true);
++            ui.horizontal_wrapped(|ui| {
++                for (i,name) in NAMES.iter().enumerate() {
++                    ui.checkbox(&mut self.visible[i],egui::RichText::new(*name).color(palette.source_color(SOURCES[i])));
++                }
++            });
++            ui.label("Observe-only · Colored targets show proposed map displacement. No navigation correction is applied.");
++            let key=if self.focus==Focus::Mask{"focus"}else{"full"};
++            let metrics=&case.metrics[key];
++            let d=&metrics["displacement"];
++            let sharp=&metrics["sharp_corners"];
++            ui.label(format!("{} · lateral profiles {}/{} moving admitted epochs · common adjacent corners {}/{}",
++                if self.focus==Focus::Mask{"Mask"}else{"Full recording"},
++                d["primary_paired"].as_u64().unwrap_or(0),d["available_segment"].as_u64().unwrap_or(0),
++                sharp["paired"].as_u64().unwrap_or(0),sharp["available_segment"].as_u64().unwrap_or(0)));
++            ui.label(format!("Common adjacent step P95 · segment {} m · lateral profile {} m · full 2D {} m",
++                format_value(metrics["adjacent_change"]["segment"]["p95"].as_f64()),
++                format_value(metrics["adjacent_change"]["profile_lateral"]["p95"].as_f64()),
++                format_value(metrics["adjacent_change"]["profile_translation"]["p95"].as_f64())));
++            let current=cursor_sample(&case.samples,self.cursor);
++            if self.show_metrics {
++            egui::ScrollArea::horizontal().id_salt("profile_metrics_scroll").show(ui,|ui|{
++                egui::Grid::new("registration_metrics").striped(true).show(ui,|ui|{
++                    for header in ["Method","RMS shift (m)","P95 step (m)","P95 corner step (m)","P95 re-entry corner (m)","Cursor shift E, N (m)"]{ui.label(header);}
++                    ui.end_row();
++                    for (i,method) in METHODS.iter().enumerate(){
++                        let label=["Segment","Lateral profile","2D projected lateral","Full 2D profile"][i];
++                        let color=match i{0=>palette.source_color(SeriesColor::Barefoot),1=>palette.source_color(SeriesColor::RoadAided),2=>egui::Color32::LIGHT_GRAY,_=>palette.source_color(SeriesColor::Gnss)};
++                        ui.colored_label(color,label);
++                        for (section,stat) in [("displacement","rms"),("adjacent_change","p95"),("sharp_corners","p95"),("reentry_corners","p95")]{
++                            ui.monospace(format_value(metrics[section][method][stat].as_f64()));
++                        }
++                        ui.monospace(vector_text(current.and_then(|s|s.displacement(i))));
++                        ui.end_row();
++                    }
++                });
++            });
++            }
++            if let Focus::Corner(i)=self.focus {
++                let event=&case.corners[i];
++                ui.label(format!("{} · {:.1}° · support interval {:.2} s · step segment / lateral / 2D {:.2} / {} / {} m",
++                    event.kind,event.angle_deg,event.gap_s,event.jumps.segment.unwrap_or(0.),
++                    format_value(event.jumps.profile_lateral),format_value(event.jumps.profile_translation)));
++            }
++            let first=case.samples.first().unwrap().published_s;
++            let last=case.samples.last().unwrap().published_s;
++            ui.horizontal_wrapped(|ui| {
++                ui.add(egui::Slider::new(&mut self.cursor,first..=last).text("Publication time (s)").fixed_decimals(2));
++                if let Some(s)=current {
++                    ui.small(format!("{} · history {} m · 2D rank ratio {}{}",
++                        s.status,format_value(s.history_span_m),s.full_rank_ratio.map_or("—".into(),|r|format!("{r:.3}")),
++                        if s.lookahead_used{" · upcoming geometry used"}else{""}));
++                }
++            });
++            let focus=self.window();
++            if self.show_plot {
++            ui.horizontal_wrapped(|ui| {
++                for (i,name) in ["Magnitude","East","North","Adjacent change"].iter().enumerate(){
++                    ui.selectable_value(&mut self.plot_mode,i,*name);
++                }
++                ui.checkbox(&mut self.plot_visible[2],"2D projected curve");
++                ui.checkbox(&mut self.plot_visible[3],"Full 2D curve");
++            });
++            let in_focus=|s:&Sample|focus.is_none_or(|w|w[0]<=s.epoch_s&&s.epoch_s<=w[1]);
++            let cursor_color=ui.visuals().text_color();
++            Plot::new(("profile_plot",self.selected,self.focus,self.plot_mode))
++                .height(165.)
++                .x_axis_label("Publication time (s)")
++                .y_axis_label(match self.plot_mode{0=>"Displacement (m)",1=>"East shift (m)",2=>"North shift (m)",_=>"Adjacent vector change (m)"})
++                .show(ui,|plot|{
++                    for i in 0..4 {
++                        if !self.plot_visible[i]{continue;}
++                        let color=match i{0=>palette.source_color(SeriesColor::Barefoot),1=>palette.source_color(SeriesColor::RoadAided),2=>egui::Color32::LIGHT_GRAY,_=>palette.source_color(SeriesColor::Gnss)};
++                        let points:Vec<[f64;2]>=case.samples.iter().filter(|s|in_focus(s)).filter_map(|s|{
++                            let value=if self.plot_mode==3{s.jumps.as_ref()?.get(i)?}
++                                      else{let d=s.displacement(i)?;match self.plot_mode{0=>d[0].hypot(d[1]),1=>d[0],_=>d[1]}};
++                            Some([s.published_s,value])
++                        }).collect();
++                        plot.points(Points::new(METHODS[i],plot_envelope(points)).color(color).radius(1.8));
++                    }
++                    if current.is_some_and(in_focus){plot.vline(VLine::new("Cursor",self.cursor).color(cursor_color));}
++                });
++            }
++            ui.separator();
++            let size=egui::vec2(ui.available_width(),(ui.available_height()-23.).max(80.));
++            if !ctx.will_discard()&&self.fit {
++                let focus_traces:Vec<_>=if let Some(w)=focus{
++                    (0..4).filter(|&i|self.visible[i]).map(|i|Trace{name:NAMES[i].into(),points:case.samples.iter()
++                        .filter(|s|w[0]<=s.epoch_s&&s.epoch_s<=w[1]).filter_map(|s|s.position(i)).collect()}).collect()
++                }else{Vec::new()};
++                let visible:Vec<_>=self.traces.iter().enumerate().filter(|(i,_)|self.visible[*i]).map(|(_,t)|t).collect();
++                let focused:Vec<_>=focus_traces.iter().collect();
++                if let Some((center,zoom))=fitted_route_view(if focus.is_some(){&focused}else{&visible},size){
++                    self.center=center;
++                    let _=self.memory.set_zoom(zoom);
++                    self.memory.follow_my_position();
++                    self.fit=false;
++                }
++            }
++            let cursors:Vec<_>=cursor_sample(&case.samples,self.cursor).map_or_else(Vec::new,|sample|{
++                (0..4).filter(|&i|self.visible[i]).filter_map(|i|sample.position(i).map(|p|MapCursorSample{
++                    trace_name:NAMES[i].into(),t_s:sample.published_s,lon_deg:p[0],lat_deg:p[1],yaw_deg:None
++                })).collect()
++            });
++            let attribution=self.tiles.attribution();
++            let basemap=BasemapTheme::new(UiTheme::Dark,&attribution);
++            let overlay=TrackOverlay{road_replay:None,comparison_roads:Some(&case.roads),palette:basemap.palette(),
++                traces:self.traces.iter().enumerate().filter(|(i,_)|self.visible[*i]).map(|(_,t)|t).collect(),
++                baseline_traces:Vec::new(),headings:Vec::new(),cursor_samples:cursors.iter().collect(),
++                road_events:Vec::new(),road_segments:Vec::new(),map_color:None,show_heading:false,
++                cursor_t_s:Some(self.cursor),selected_range:focus};
++            let response=ui.add_sized(size,Map::new(Some(&mut self.tiles),&mut self.memory,self.center)
++                .with_plugin(basemap).with_plugin(overlay).double_click_to_zoom(true));
++            draw_map_attribution(ui,response.rect,&attribution);
++            ui.small("Frozen OSM graph over geographic basemap · scroll to zoom, drag to pan");
++        });
++    }
++}
++
++pub fn run(path: &Path) -> Result<()> {
++    let mut input: Input = serde_json::from_str(&std::fs::read_to_string(path)?)?;
++    ensure!(
++        input.schema == "trajectory-profile-comparison-v1" && !input.cases.is_empty(),
++        "Invalid profile comparison"
++    );
++    ensure!(
++        input.cases.iter().all(|c| !c.samples.is_empty()
++            && c.samples
++                .windows(2)
++                .all(|w| w[0].published_s <= w[1].published_s)),
++        "Invalid samples"
++    );
++    // Large profile changes can also occur while the current road segment
++    // stays fixed; expose those failures alongside the geometric corners.
++    for case in &mut input.cases {
++        let mut steps: Vec<_> = case
++            .samples
++            .windows(2)
++            .filter_map(|w| {
++                let previous = &w[0];
++                let sample = &w[1];
++                let jumps = sample.jumps?;
++                if sample.transition.as_deref() != Some("Same segment") {
++                    return None;
++                }
++                Some(Corner {
++                    epoch_s: sample.epoch_s,
++                    published_s: sample.published_s,
++                    gap_s: sample.epoch_s - previous.epoch_s,
++                    adjacent: true,
++                    angle_deg: 0.,
++                    kind: "Same segment estimate change".into(),
++                    jumps,
++                })
++            })
++            .collect();
++        steps.sort_by(|a, b| b.severity().total_cmp(&a.severity()));
++        case.corners.extend(steps.into_iter().take(12));
++        case.corners
++            .sort_by(|a, b| b.severity().total_cmp(&a.severity()));
++    }
++    eframe::run_native(
++        "IMU/GNSS Filter Evaluation · road profile registration",
++        eframe::NativeOptions {
++            viewport: egui::ViewportBuilder::default().with_inner_size([1150., 780.]),
++            ..Default::default()
++        },
++        Box::new(move |cc| {
++            theme::apply(&cc.egui_ctx, UiDensity::Comfortable, UiTheme::Dark);
++            let token = std::env::var(super::MAPBOX_ACCESS_TOKEN_ENV).unwrap_or_default();
++            let tiles = map_tiles_from_token(&token, UiTheme::Dark, cc.egui_ctx.clone());
++            Ok(Box::new(RegistrationApp::new(input.cases, tiles)))
++        }),
++    )
++    .map_err(|e| anyhow::anyhow!("eframe error: {e}"))?;
++    Ok(())
++}
