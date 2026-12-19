@@ -1,0 +1,6 @@
+-r ../../routefusion_prototype/requirements-tested.txt
+osmium==4.3.2
+pyproj==3.8.0
+matplotlib==3.11.2
+pyvalhalla==3.9.3
+osrm-bindings==26.10.0
